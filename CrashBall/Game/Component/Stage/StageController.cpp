@@ -82,7 +82,7 @@ void StageController::Awake()
 		m_histCBufferInfo->SetVariable("BinWidth", BIN_WIDTH);
 		m_histCBufferInfo->SetVariable("NowFrame", Time::GetFrameCount());
 		// テクスチャ設定
-		cShader->GetShaderTextrueInfo("PaintTimeTex")->texture = Paint::GetPaintTimeTex();
+		cShader->GetShaderTextrueInfo("PaintTexture")->texture = Paint::GetPaintTexture();
 
 		// =========== PaintErase_CS =========== //
 		cShader = m_computShaderController->GetShader("PaintErase_CS");
@@ -93,13 +93,15 @@ void StageController::Awake()
 		// テクスチャ設定
 		// 書き換えテクスチャ
 		cShader->CreateRWTextureUAV("PaintTexture", Paint::GetPaintRenderTarget());
-		cShader->CreateRWTextureUAV("PaintTimeTex", Paint::GetPaintTimeRenderTarget());
 		// 構造化バッファ作成
 		cShader->CreateRWStructuredUAV("PartialCount", 1);
 		cShader->SetCpuData("PartialCount", m_partialCount);
 	}
 
 	m_modelRenderer->GetPixelShader()->GetShaderTextrueInfo("PaintTexture")->texture = Paint::GetPaintTexture();
+	m_modelRenderer->GetPixelShader()->GetConstatntBufferInfo("Colors")->SetVariable("gameColor", m_colors);
+	m_modelRenderer->GetPixelShader()->GetConstatntBufferInfo("Colors")->SetVariable("Size", 4096.0f);
+
 
 	Time::ResetFrameCount();
 }

@@ -28,24 +28,13 @@ namespace Paint
 		}
 	}
 
-	// ペイントテクスチャの取得
+	// ペイントテクスチャのの取得
 	inline ID3D11ShaderResourceView* GetPaintTexture()
 	{
 		IPaintTexture* paintTexture = ServiceLocator::Get<IPaintTexture>();
 		if (paintTexture != nullptr)
 		{
 			return paintTexture->GetPaintTexture();
-		}
-		else return nullptr;
-	}
-
-	// ペイント時間テクスチャのの取得
-	inline ID3D11ShaderResourceView* GetPaintTimeTex()
-	{
-		IPaintTexture* paintTexture = ServiceLocator::Get<IPaintTexture>();
-		if (paintTexture != nullptr)
-		{
-			return paintTexture->GetPaintTimeTex();
 		}
 		else return nullptr;
 	}
@@ -57,18 +46,6 @@ namespace Paint
 		if (paintTexture != nullptr)
 		{
 			return paintTexture->GetRenderTarget();
-		}
-		else return nullptr;
-
-	}
-
-	// ペイント時間テクスチャのレンダーターゲットの取得
-	inline ID3D11Texture2D* GetPaintTimeRenderTarget()
-	{
-		IPaintTexture* paintTexture = ServiceLocator::Get<IPaintTexture>();
-		if (paintTexture != nullptr)
-		{
-			return paintTexture->GetPaintTimeRenderTarget();
 		}
 		else return nullptr;
 

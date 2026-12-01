@@ -22,16 +22,16 @@ cbuffer TimeTexInfo : register(b2)
     uint time;
 }
 
-PSOutPut main(PSInput pin) : SV_Target0
+uint2 main(PSInput pin) : SV_Target0
 {
     PSOutPut pout;
     pout.color = Texture.Sample(TextureSampler, pin.texCoord) * pin.color;
-    if (pout.color.a <= 0.1f)
+    if (pout.color.a <= 0.5f)
     {
         discard;
     }
         
     pout.stamp.y = time;
     pout.stamp.x = id;
-    return pout;
+    return pout.stamp;
 }

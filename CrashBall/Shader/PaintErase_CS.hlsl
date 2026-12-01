@@ -1,8 +1,6 @@
 #include "CalcPaint.hlsli"
 
-RWTexture2D<float4> PaintTexture : register(u0);    // ペイントテクスチャ
-
-RWTexture2D<uint2> PaintTimeTex : register(u1);     // ペイント時間テクスチャ
+RWTexture2D<uint2> PaintTexture : register(u1); // ペイント時間テクスチャ
 
 RWStructuredBuffer<uint> PartialCount : register(u2);   // 一部消去ビンカウント用
 
@@ -17,7 +15,7 @@ cbuffer EraseInfo : register(b1)
 [numthreads(32, 32, 1)]
 void main( uint3 DTid : SV_DispatchThreadID )
 {   
-    uint2 stamp = PaintTimeTex[DTid.xy];
+    uint2 stamp = PaintTexture[DTid.xy];
     
     if(stamp.y > 0)
     {
@@ -40,8 +38,7 @@ void main( uint3 DTid : SV_DispatchThreadID )
         // 消去
         if(erase)
         {
-            PaintTexture[DTid.xy] = float4(0, 0, 0, 0);
-            PaintTimeTex[DTid.xy] = uint2(0, 0);
+            PaintTexture[DTid.xy] = uint2(0, 0);
         }
     }
 }

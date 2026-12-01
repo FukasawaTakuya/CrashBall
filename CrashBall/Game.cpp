@@ -335,16 +335,13 @@ void Game::Render()
     }
 
     SimpleMath::Matrix gameView = m_sceneManager->GetCamera()->GetView();
-    SimpleMath::Matrix gameProj = m_gameViewTexture->GetCamera()->GetProj();
+    SimpleMath::Matrix gameProj = m_sceneManager->GetCamera()->GetProj();
 
     SimpleMath::Matrix debugView = m_debugCamera->GetComponent<Camera>()->GetView();
     SimpleMath::Matrix debugProj = m_gameViewTexture->GetCamera()->GetProj();
 
-    m_modelRendererManager->RenderMask(context, m_state.get(), gameView, gameProj,
-        m_shadowMapManager->GetLightDirection(),
-        m_shadowMapManager->GetView(),
-        m_shadowMapManager->GetProj(),
-        m_shadowMapManager->GetShadowMap());
+    // マスクの描画
+    m_modelRendererManager->RenderMask(context, m_state.get(), gameView, gameProj);
 
     // エディタが有効なら
     if (m_editGuiManager->GetIsActive())

@@ -97,22 +97,6 @@ void BallController::Update(const GameContext& gameContext)
 }
 
 /**
- * \brief 描画
- * 
- * \param renderContext 描画用のコンテキスト
- */
-void BallController::Render(const RenderContext& renderContext)
-{
-	// 描画管理クラスのインターフェース
-	IModelRendererManager* rendererManager
-		= renderContext.modelRendererManager;
-
-	// 描画
-	m_renderer->Render(renderContext);
-}
-
-
-/**
  * \brief 回転の加算
  * 
  */

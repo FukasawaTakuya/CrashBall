@@ -103,7 +103,7 @@ struct RWStructuredResource
 	Microsoft::WRL::ComPtr<ID3D11UnorderedAccessView> uav;	// UAV本体
 	Microsoft::WRL::ComPtr<ID3D11Buffer> buffer;			// バッファ本体
 	UnorderedAccessViewInfo info;							// UAV情報
-	Microsoft::WRL::ComPtr<ID3D11Buffer> stagingBuffer[5];	// ステージングバッファ
+	Microsoft::WRL::ComPtr<ID3D11Buffer> stagingBuffer[3];	// ステージングバッファ
 
 private:
 	std::function<void(ID3D11Device1*)> createUAVCmd	// UAV作成依頼保持用
@@ -131,7 +131,7 @@ struct RWShaderTextrueResource
 	uint32_t registerSlot;
 
 	Microsoft::WRL::ComPtr<ID3D11UnorderedAccessView> uav;		// UAV本体
-	Microsoft::WRL::ComPtr<ID3D11Texture2D> stagingtexture[5];	// ステージングテクスチャ
+	Microsoft::WRL::ComPtr<ID3D11Texture2D> stagingtexture[3];	// ステージングテクスチャ
 
 private:
 	std::function<void(ID3D11Device1*)> createUAVCmd			// UAV作成依頼保持用

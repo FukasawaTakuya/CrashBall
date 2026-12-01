@@ -24,13 +24,12 @@ struct PaintCommand
  /**
   * \brief ペイントテクスチャ
   */
-class  PaintTexture : 
-	public IPaintTexture
+class  PaintTexture : public IPaintTexture
 {
 private:
 
-	static constexpr float TEXTURE_SIZE = 4096.0f;
-	static constexpr float INKSPRITE_SCALE = 0.08f;
+	static constexpr float TEXTURE_SIZE = 4096.0f * 1.0f;
+	static constexpr float INKSPRITE_SCALE = 0.08f * 1.0f;
 
 	const std::string PIXEL_SHADER_NAME = "PaintTexture_PS";
 
@@ -46,7 +45,6 @@ private:
 	float m_inkSpriteHeight;
 
 	MyRenderTexture* m_paintTexture;// ペイント時間打ち込み用テクスチャ
-	MyRenderTexture* m_paintTimeTex;// ペイント時間打ち込み用テクスチャ
 
 	std::unique_ptr<Shader> m_pixelShader;	// ピクセルシェーダー
 
@@ -93,17 +91,11 @@ public:
 		return m_paintTexture->GetShaderResourceView();
 	}
 
-	// ペイント時間テクスチャの取得
-	ID3D11ShaderResourceView* GetPaintTimeTex() const override
-	{
-		return m_paintTimeTex->GetShaderResourceView();
-	}
-
 	// レンダーターゲットの取得
-	ID3D11Texture2D* GetRenderTarget() const override { return m_paintTexture->GetRenderTarget(); }
-
-	// ペイント時間テクスチャのレンダーターゲットの取得
-	ID3D11Texture2D* GetPaintTimeRenderTarget() const override { return m_paintTimeTex->GetRenderTarget(); }
+	ID3D11Texture2D* GetRenderTarget() const override 
+	{ 
+		return m_paintTexture->GetRenderTarget(); 
+	}
 
 	// スプライトの設定
 	void SetInkSpirte(

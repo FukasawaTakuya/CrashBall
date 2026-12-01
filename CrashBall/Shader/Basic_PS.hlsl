@@ -44,8 +44,8 @@ float4 main(PSInput pin) : SV_TARGET
     float3 lightdire = -normalize(LightDirection);
     float NdotL = dot(lightdire, pin.Normal);
     
-   // float3 LightColor = float3(1, 1, 1) * lerp(0.8, 1.0, saturate(NdotL));
-    float3 LightColor = float3(1, 1, 1) * lerp(0.5, 0.925f, step(-0.4f, NdotL));
+    //float3 LightColor = float3(1, 1, 1) * lerp(0.8, 1.0, saturate(NdotL));
+    float3 LightColor = float3(1, 1, 1) * lerp(0.6f, 1.0f, step(-0.4f, NdotL));
      
     // xyは-1~1の座標、zが光源視点の深度
     float3 lightcoord = pin.LightPosition.xyz / pin.LightPosition.w;
@@ -62,15 +62,15 @@ float4 main(PSInput pin) : SV_TARGET
     float bias = 0.001f;
     // 影
     float shadow;
-    shadow = lightcoord.z - bias > shadowDepth ? 0.5f : 1.0f;
+    shadow = lightcoord.z - bias > shadowDepth ? 0.6f : 1.0f;
     
     // UV範囲内チェック
-    shadow = step(shadowUV.x, 1.0f) * shadow;
-    shadow = step(0.0f, shadowUV.x) * shadow;
-    shadow = step(shadowUV.y, 1.0f) * shadow;
-    shadow = step(0.0f, shadowUV.y) * shadow;
+    shadow = shadowUV.x <= 1.0f ? shadow : 1.0f;
+    shadow = shadowUV.x >= 0.0f ? shadow : 1.0f;
+    shadow = shadowUV.y <= 1.0f ? shadow : 1.0f;
+    shadow = shadowUV.y >= 0.0f ? shadow : 1.0f;
     
-    pout.xyz *= shadow;
+    pout.xyz *= shadow * LightColor;
     
     // マスクUV
     float2 maskUV = pin.Position.xy / MaskSize;

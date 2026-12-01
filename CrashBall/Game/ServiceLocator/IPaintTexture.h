@@ -36,12 +36,8 @@ public:
 
 	virtual ID3D11ShaderResourceView* GetPaintTexture() const = 0;
 
-	virtual ID3D11ShaderResourceView* GetPaintTimeTex() const = 0;
-
 	virtual ID3D11Texture2D* GetRenderTarget() const = 0;
 	
-	virtual ID3D11Texture2D* GetPaintTimeRenderTarget() const = 0;
-
 
 	// 内部実装
 private:

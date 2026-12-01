@@ -20,7 +20,7 @@
                 {
                     "name": "localRotate",
                     "data": {
-                        "x": -0.0,
+                        "x": 0.0,
                         "y": 0.0,
                         "z": 0.0
                     }
@@ -125,7 +125,7 @@
                 },
                 {
                     "name": "powerUpRate",
-                    "data": 50000.0
+                    "data": 10000.0
                 },
                 {
                     "name": "pFloorMeshGetter",

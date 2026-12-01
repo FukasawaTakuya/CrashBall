@@ -21,9 +21,7 @@ using namespace DirectX;
 PaintTexture::PaintTexture(RenderTextureMangaer* renderTextureManager)
 	:  m_pixelShader(std::make_unique<Shader>())
 {
-	m_paintTexture = renderTextureManager->CreateCustomRenderTexture(DXGI_FORMAT_B8G8R8A8_UNORM, false);
-	m_paintTimeTex = renderTextureManager->CreateCustomRenderTexture(DXGI_FORMAT_R16G16_UINT, false);
-	m_paintTimeTex->SizeResources(TEXTURE_SIZE, TEXTURE_SIZE);
+	m_paintTexture = renderTextureManager->CreateCustomRenderTexture(DXGI_FORMAT_R16G16_UINT, false);
 	m_paintTexture->SizeResources(TEXTURE_SIZE, TEXTURE_SIZE);
 }
 
@@ -56,10 +54,6 @@ void PaintTexture::ClearPaint()
 		m_paintTexture->GetRenderTargetView(),
 		clearColor);
 
-	m_context->ClearRenderTargetView(
-		m_paintTimeTex->GetRenderTargetView(),
-		clearColor);
-
 	m_paintCommands.clear();
 }
 
@@ -73,12 +67,14 @@ void PaintTexture::Draw(
 	DirectX::SpriteBatch* spriteBatch,
 	DirectX::CommonStates* states)
 {
+	//ID3D11RenderTargetView* renderTargetView[]
+	//	= { m_paintTexture->GetRenderTargetView(),
+	//		m_paintTimeTex->GetRenderTargetView(), };
 	ID3D11RenderTargetView* renderTargetView[]
-		= { m_paintTexture->GetRenderTargetView(),
-			m_paintTimeTex->GetRenderTargetView(), };
+		= { m_paintTexture->GetRenderTargetView()};
 
 	// レンダーターゲットの設定
-	m_context->OMSetRenderTargets(2, renderTargetView, nullptr);
+	m_context->OMSetRenderTargets(1, renderTargetView, nullptr);
 	// ビューポートの設定
 	auto viewPort = m_paintTexture->GetViewPort();
 	m_context->RSSetViewports(1, &viewPort);
@@ -135,11 +131,14 @@ void PaintTexture::CreateBlendState(
 
 	states->AlphaBlend()->GetDesc(&blendDesc);
 
-	blendDesc.IndependentBlendEnable = TRUE;
+	//blendDesc.IndependentBlendEnable = TRUE;
 
-	blendDesc.RenderTarget[1].BlendEnable = FALSE;
-	blendDesc.RenderTarget[1].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+	auto& rt = blendDesc.RenderTarget[0];
 
-	device->CreateBlendState(&blendDesc, m_paintBlendState.ReleaseAndGetAddressOf());
+	rt.BlendEnable = FALSE;
+
+	device->CreateBlendState(
+		&blendDesc,
+		m_paintBlendState.ReleaseAndGetAddressOf());
 }
 

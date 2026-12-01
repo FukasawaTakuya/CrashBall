@@ -4,13 +4,7 @@
 static const float toleranceSqrt = 0.01f * 0.01f;
 
 // 塗装テクスチャ
-Texture2D PaintTexture : register(t0);
-
-// 判定用の色
-cbuffer Colors : register(b0)
-{
-    float4 gameColor[TEAM_NUM];
-};
+Texture2D<uint2> PaintTexture : register(t0);
 
 // 出力
 struct CSOutput
@@ -34,17 +28,8 @@ void main(uint3 DTid : SV_DispatchThreadID, uint gi : SV_GroupIndex)
     GroupMemoryBarrierWithGroupSync();
     
     // 色の判定
-    int id = TEAM_NUM;
-    float4 color = PaintTexture.Load(int3(DTid.xy, 0));
-    [unroll]
-    for (int i = 0; i < TEAM_NUM; i++)
-    {
-        float delta = gameColor[i] - color;
-        // 色との距離を判定
-        int ans = step(dot(delta, delta), toleranceSqrt);
-        // idを更新
-        id = i * ans + id * (1 - ans);
-    }
+    uint2 stamp = PaintTexture.Load(int3(DTid.xy, 0));
+    int id = stamp.x + step(stamp.y, 1) * TEAM_NUM;
     
     // グループ内のピクセル数の合算
     if (id < TEAM_NUM)

@@ -10,6 +10,13 @@ cbuffer ConstBuffer : register(b0)
     float2 MaskSize;        // マスクのサイズ
 }
 
+// 判定用の色
+cbuffer Colors : register(b1)
+{
+    float4 gameColor[8];
+    float Size;
+};
+
 // モデルのテクスチャ
 Texture2D Texture : register(t0);
 
@@ -17,7 +24,7 @@ Texture2D Texture : register(t0);
 Texture2D<float> ShadowMap : register(t1);
 
 // 塗装テクスチャ
-Texture2D PaintTexture : register(t2);
+Texture2D<uint2> PaintTexture : register(t2);
 
 // マスク
 Texture2D Mask : register(t3);
@@ -41,7 +48,12 @@ float4 main(PSInput pin) : SV_TARGET
     pout *= DiffuseColor;
     
     // ペイントカラー
-    float4 paint = PaintTexture.Sample(Sampler, pin.Texcoord);
+    //float4 paint = PaintTexture.Sample(Sampler, pin.Texcoord);
+    int2 uv = pin.Texcoord * Size;
+    float4 paint = gameColor[PaintTexture.Load(int3(uv, 0)).x];
+    
+    if (PaintTexture.Load(int3(uv, 0)).y == 0)
+        paint = float4(0, 0, 0, 0);
         
     pout.r = paint.r + pout.r * (1 - paint.a);
     pout.g = paint.g + pout.g * (1 - paint.a);
@@ -51,8 +63,8 @@ float4 main(PSInput pin) : SV_TARGET
     float3 lightdire = -normalize(LightDirection);
     float NdotL = dot(lightdire, pin.Normal);
     
-    float3 LightColor = float3(1, 1, 1) * lerp(0.8, 1.0, saturate(NdotL));
-    //float3 LightColor = float3(1, 1, 1) * lerp(0.5, 0.925f, step(-0.4f, NdotL));
+    //float3 LightColor = float3(1, 1, 1) * lerp(0.8, 1.0, saturate(NdotL));
+    float3 LightColor = float3(1, 1, 1) * lerp(0.6f, 1.0f, step(-0.4f, NdotL));
     
     // xyは-1~1の座標、zが光源視点の深度
     float3 lightcoord = pin.LightPosition.xyz / pin.LightPosition.w;
@@ -66,16 +78,16 @@ float4 main(PSInput pin) : SV_TARGET
     float shadowDepth = ShadowMap.Sample(Sampler, shadowUV).r;
 
     // 調整値
-    float bias = 0.001f;
+    float bias = 0.0003f;
     // 影
     float shadow;
-    shadow = lightcoord.z - bias > shadowDepth ? 0.5f : 1.0f;
+    shadow = lightcoord.z - bias > shadowDepth ? 0.6f : 1.0f;
     
     // UV範囲内チェック
-    shadow = step(shadowUV.x, 1.0f) * shadow;
-    shadow = step(0.0f, shadowUV.x) * shadow;
-    shadow = step(shadowUV.y, 1.0f) * shadow;
-    shadow = step(0.0f, shadowUV.y) * shadow;
+    shadow = shadowUV.x <= 1.0f ? shadow : 1.0f;
+    shadow = shadowUV.x >= 0.0f ? shadow : 1.0f;
+    shadow = shadowUV.y <= 1.0f ? shadow : 1.0f;
+    shadow = shadowUV.y >= 0.0f ? shadow : 1.0f;
     
     pout.xyz *= shadow;
     

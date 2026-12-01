@@ -1,6 +1,6 @@
 #include "CalcPaint.hlsli"
 
-Texture2D<uint2> PaintTimeTex : register(t0); // ペイント時間テクスチャ
+Texture2D<uint2> PaintTexture : register(t0); // ペイント時間テクスチャ
 
 RWStructuredBuffer<uint> Hist : register(u0); // ヒストグラム
 
@@ -17,7 +17,7 @@ void main(uint3 DTid : SV_DispatchThreadID, uint gi : SV_GroupIndex)
     GroupMemoryBarrierWithGroupSync();
     
     // タイムスタンプを取得
-    uint2 stamp = PaintTimeTex.Load(int3(DTid.xy, 0));
+    uint2 stamp = PaintTexture.Load(int3(DTid.xy, 0));
     if(stamp.y > 0 && NowFrame > stamp.y)
     {
         uint bin = CalcBin(stamp);

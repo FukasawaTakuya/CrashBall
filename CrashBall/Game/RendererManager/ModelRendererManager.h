@@ -83,11 +83,7 @@ public:
 		ID3D11DeviceContext1* context,
 		DirectX::CommonStates* state,
 		const DirectX::SimpleMath::Matrix& view,
-		const DirectX::SimpleMath::Matrix& proj,
-		const DirectX::SimpleMath::Vector3& lightDire,
-		const DirectX::SimpleMath::Matrix& lightView,
-		const DirectX::SimpleMath::Matrix& lightProj,
-		ID3D11ShaderResourceView* shadowMap);
+		const DirectX::SimpleMath::Matrix& proj);
 
 	void CreateMask();
 

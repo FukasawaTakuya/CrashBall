@@ -64,9 +64,6 @@ public:
 	// XV
 	void Update(const GameContext& gameContext) override;
 
-	// •`‰æ
-	void Render(const RenderContext& renderContext) override;
-
 	// ‰ñ“]‚Ì‰ÁZ
 	void AddRotate();
 

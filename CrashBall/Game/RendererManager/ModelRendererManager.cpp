@@ -155,20 +155,12 @@ void ModelRendererManager::RenderDepth(
  * \param state コモンステート
  * \param view ビュー行列
  * \param proj プロジェクション行列
- * \param lightDire 光の方向
- * \param lightView	光源視点のビュー行列
- * \param lightProj 光源視点のプロジェクション行列
- * \param shadowMap シャドウマップ
  */
 void ModelRendererManager::RenderMask(
 	ID3D11DeviceContext1* context,
 	DirectX::CommonStates* state,
 	const DirectX::SimpleMath::Matrix& view,
-	const DirectX::SimpleMath::Matrix& proj,
-	const DirectX::SimpleMath::Vector3& lightDire,
-	const DirectX::SimpleMath::Matrix& lightView,
-	const DirectX::SimpleMath::Matrix& lightProj,
-	ID3D11ShaderResourceView* shadowMap)
+	const DirectX::SimpleMath::Matrix& proj)
 {
 	m_mask->Begin(context);
 
@@ -187,7 +179,7 @@ void ModelRendererManager::RenderMask(
 			renderCommand.pixelShader,
 			SimpleMath::Vector3::Zero,
 			SimpleMath::Matrix::Identity,
-			lightProj,
+			SimpleMath::Matrix::Identity,
 			nullptr,
 			nullptr,
 			state,
