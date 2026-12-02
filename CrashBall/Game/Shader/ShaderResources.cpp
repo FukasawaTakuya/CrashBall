@@ -81,7 +81,7 @@ void RWShaderTextrueResource::DoUavCreateCmd(ID3D11Device1* device)
 }
 
 /**
- * \brief UAV作成以来の発行
+ * \brief UAV作成依頼の発行
  *
  * \param textrue2D テクスチャ
  * \param rwTexPtr RWShaderTextrueのポインタを保持する構造体
@@ -106,15 +106,8 @@ void RWShaderTextrueResource::SubmitUAVCreateCmd(
 			texDesc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
 			texDesc.MiscFlags = 0;
 
-			device->CreateTexture2D(&texDesc, nullptr, stagingtexture[0].ReleaseAndGetAddressOf());
-			device->CreateTexture2D(&texDesc, nullptr, stagingtexture[1].ReleaseAndGetAddressOf());
-			device->CreateTexture2D(&texDesc, nullptr, stagingtexture[2].ReleaseAndGetAddressOf());
-
 			// ポインタを渡す
 			rwTexPtr->uav = uav.Get();
-			rwTexPtr->stagingtexture[0] = stagingtexture[0].Get();
-			rwTexPtr->stagingtexture[1] = stagingtexture[1].Get();
-			rwTexPtr->stagingtexture[2] = stagingtexture[2].Get();
 		};
 }
 
@@ -145,14 +138,7 @@ void RWShaderTextrueResource::SubmitUAVCreateCmdWithCopy(
 			texDesc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
 			texDesc.MiscFlags = 0;
 
-			device->CreateTexture2D(&texDesc, nullptr, stagingtexture[0].ReleaseAndGetAddressOf());
-			device->CreateTexture2D(&texDesc, nullptr, stagingtexture[1].ReleaseAndGetAddressOf());
-			device->CreateTexture2D(&texDesc, nullptr, stagingtexture[2].ReleaseAndGetAddressOf());
-
 			// ポインタを渡す
 			rwTexPtr->uav = uav.Get();
-			rwTexPtr->stagingtexture[0] = stagingtexture[0].Get();
-			rwTexPtr->stagingtexture[1] = stagingtexture[1].Get();
-			rwTexPtr->stagingtexture[2] = stagingtexture[2].Get();
 		};
 }

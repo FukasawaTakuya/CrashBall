@@ -41,6 +41,10 @@
             "isActive": true,
             "properties": [
                 {
+                    "name": "isTrigger",
+                    "data": true
+                },
+                {
                     "name": "radius",
                     "data": 80.0
                 },

@@ -34,6 +34,7 @@ private:
 
 	// プロパティの設定
 	BeginProperty()
+		AddProperty(m_isTrigger, PropertyType::Bool)
 		AddProperty(m_meshData, PropertyType::String)
 		AddProperty(m_layerMaskType, PropertyType::Enum)
 	EndProperty()

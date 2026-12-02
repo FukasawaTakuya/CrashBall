@@ -41,6 +41,10 @@
             "isActive": true,
             "properties": [
                 {
+                    "name": "isTrigger",
+                    "data": true
+                },
+                {
                     "name": "meshData",
                     "data": "Resources/Mesh/GPTStage.json"
                 },

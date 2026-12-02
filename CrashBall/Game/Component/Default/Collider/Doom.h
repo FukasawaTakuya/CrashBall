@@ -12,7 +12,7 @@
 #include "Game/Component/Default/Collider/Collider.h"
 
 /**
- * @brief
+ * @brief 内側に押し出す球
  */
 class  Doom : public Collider {
 
@@ -24,6 +24,7 @@ private:
 
 	// プロパティの設定
 	BeginProperty()
+		AddProperty(m_isTrigger, PropertyType::Bool)
 		AddProperty(m_radius, PropertyType::Float)
 		AddProperty(m_layerMaskType, PropertyType::Enum)
 	EndProperty()

@@ -20,7 +20,7 @@
                 {
                     "name": "localRotate",
                     "data": {
-                        "x": 0.0,
+                        "x": -0.0,
                         "y": 0.0,
                         "z": 0.0
                     }
@@ -40,6 +40,10 @@
             "id": 67,
             "isActive": true,
             "properties": [
+                {
+                    "name": "isTrigger",
+                    "data": true
+                },
                 {
                     "name": "meshData",
                     "data": "Resources/Mesh/GPTStage.json"
@@ -110,8 +114,8 @@
                 {
                     "name": "shaders[0].groupNum",
                     "data": {
-                        "x": 128.0,
-                        "y": 128.0,
+                        "x": 256.0,
+                        "y": 256.0,
                         "z": 1.0
                     }
                 },
@@ -126,8 +130,8 @@
                 {
                     "name": "shaders[1].groupNum",
                     "data": {
-                        "x": 128.0,
-                        "y": 128.0,
+                        "x": 256.0,
+                        "y": 256.0,
                         "z": 1.0
                     }
                 },
@@ -142,8 +146,8 @@
                 {
                     "name": "shaders[2].groupNum",
                     "data": {
-                        "x": 128.0,
-                        "y": 128.0,
+                        "x": 256.0,
+                        "y": 256.0,
                         "z": 1.0
                     }
                 },

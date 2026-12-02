@@ -71,8 +71,12 @@ void CollisionManager::Update()
 					col1->OnCollisionStay(col2);
 					col2->OnCollisionStay(col1);
 
-					// 衝突解決
-					Collision::ResolveCollision(collsionInfo);
+					// どちらもトリガーフラグが立っていれば衝突解決
+					if (col1->GetIsTrigger() && col2->GetIsTrigger())
+					{
+						// 衝突解決
+						Collision::ResolveCollision(collsionInfo);
+					}
 				}
 				else 
 				{

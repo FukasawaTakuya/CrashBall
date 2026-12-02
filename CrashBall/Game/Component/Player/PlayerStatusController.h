@@ -27,15 +27,17 @@ private:
 	DirectX::SimpleMath::Color m_defaultAmbient;	// デフォルトのアンビエントカラー
 	DirectX::SimpleMath::Color m_attackAmbient;		// 攻撃中の時のアンビエントカラー
 
-	int m_attackCost		= 0;	// 攻撃コスト
-	float m_minAttackPower	= 0.0f;	// 最低攻撃力
-	float m_powerUpRate		= 1.0f;	// 強化倍率
+	int m_attackCost;		// 攻撃コスト
+	int m_eraseCount;		// ペイント消去数
+	float m_minAttackPower;	// 最低攻撃力
+	float m_powerUpRate;	// 強化倍率
 
 	const StageController* m_pFloorMeshGetter = nullptr;	// 床メッシュ取得コンポーネント
 
 	// プロパティの設定
 	BeginProperty()
 		AddProperty(m_attackCost, PropertyType::Int)
+		AddProperty(m_eraseCount, PropertyType::Int)
 		AddProperty(m_minAttackPower, PropertyType::Float)
 		AddProperty(m_powerUpRate, PropertyType::Float)
 		AddProperty(m_pFloorMeshGetter, PropertyType::Component)
@@ -78,6 +80,9 @@ public:
 
 	// 攻撃コストを取得
 	int GetAttacckCost() const { return m_attackCost; }
+
+	// ペイント消去数を取得
+	int GetEraseCount() const { return m_eraseCount; }
 
 	// デフォルトのアンビエントカラーの取得
 	DirectX::SimpleMath::Color GetDefaultAmbient() const

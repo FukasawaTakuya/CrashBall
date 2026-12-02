@@ -131,7 +131,6 @@ struct RWShaderTextrueResource
 	uint32_t registerSlot;
 
 	Microsoft::WRL::ComPtr<ID3D11UnorderedAccessView> uav;		// UAV本体
-	Microsoft::WRL::ComPtr<ID3D11Texture2D> stagingtexture[3];	// ステージングテクスチャ
 
 private:
 	std::function<void(ID3D11Device1*)> createUAVCmd			// UAV作成依頼保持用

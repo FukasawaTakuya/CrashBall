@@ -111,6 +111,11 @@ void MyModel::Draw(
 			pixelShader->GetShaderTextrueInfo("Mask")->texture = mask->GetShaderResourceView();
 			pixelShader->GetShaderTextrueInfo("Depth")->texture = mask->GetDepthStencilSrv();
 		}
+		else
+		{
+			pixelShader->GetShaderTextrueInfo("Mask")->texture = nullptr;
+			pixelShader->GetShaderTextrueInfo("Depth")->texture = nullptr;
+		}
 
 		for (auto& submesh : m_submeshList)
 		{

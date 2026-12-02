@@ -93,7 +93,7 @@ void PlayerMoveState::Update(const GameContext& gameContext)
         playerStatusController->GetCanAttack() && !playerStatusController->GetGoAttack())
     {
         // 面消費
-        playerController->GetPaintConsumer()->ConsumePaint(playerStatusController->GetAttacckCost());
+        playerController->GetPaintConsumer()->ErasePaint(0, playerStatusController->GetEraseCount());
 
         // イージングの設定
         m_ambient.Set(

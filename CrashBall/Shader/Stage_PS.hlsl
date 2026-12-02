@@ -48,7 +48,6 @@ float4 main(PSInput pin) : SV_TARGET
     pout *= DiffuseColor;
     
     // ペイントカラー
-    //float4 paint = PaintTexture.Sample(Sampler, pin.Texcoord);
     int2 uv = pin.Texcoord * Size;
     float4 paint = gameColor[PaintTexture.Load(int3(uv, 0)).x];
     

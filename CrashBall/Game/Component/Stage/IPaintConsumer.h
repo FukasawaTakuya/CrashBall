@@ -1,5 +1,5 @@
 ﻿/*****************************************************************//**
- * \file   IPaintConsumer.h
+ * \file   IPaintEraser.h
  * \brief  面の消費のインターフェース 
  * 
  * \author 深沢拓矢
@@ -11,23 +11,23 @@
 /**
  * \brief 面の消費のインターフェース 
  */
-class  IPaintConsumer {
+class  IPaintEraser {
 
 	// メンバ関数の宣言 -------------------------------------------------
 	// コンストラクタ/デストラクタ
 public:
 
 	// コンストラクタ
-	IPaintConsumer() = default;
+	IPaintEraser() = default;
 
 	// デストラクタ
-	~IPaintConsumer() = default;
+	~IPaintEraser() = default;
 
 	// 操作
 public:
 
 	// 面の消費
-	virtual void ConsumePaint(int consumePaintNum) = 0;
+	virtual void ErasePaint(int id, int eraseNum) = 0;
 
 	// 取得/設定
 public:

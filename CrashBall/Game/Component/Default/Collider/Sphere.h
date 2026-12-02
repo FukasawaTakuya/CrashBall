@@ -14,8 +14,7 @@
  /**
  * \brief 球コライダー
  */
-class Sphere
-	: public Collider
+class Sphere : public Collider
 {
 
 	// メンバ変数の宣言 -----------------------------------------------
@@ -25,6 +24,7 @@ private:
 
 	// プロパティの設定
 	BeginProperty()
+		AddProperty(m_isTrigger, PropertyType::Bool)
 		AddProperty(m_radius, PropertyType::Float)
 		AddProperty(m_layerMaskType, PropertyType::Enum)
 	EndProperty()

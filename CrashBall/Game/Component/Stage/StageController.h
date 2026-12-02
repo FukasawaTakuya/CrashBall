@@ -27,12 +27,12 @@
 class  StageController : 
 	public Component,			// 基底コンポーネント
 	public IFloorMeshGetter,	// 床メッシュ関連情報取得
-	public IPaintConsumer		// ペイント消費
+	public IPaintEraser		// ペイント消費
 {
 	static constexpr int TEAM_NUM = 8;			// チーム数
 	static constexpr int BIN_NUM = 128;			// ビン数
 	static constexpr int BIN_WIDTH = 400;		// ビンの幅
-	static constexpr int CONSUM_NUM = 35000;	// 消費ペイント数
+	static constexpr int CONSUM_NUM = 70000;	// 消費ペイント数
 
 	// メンバ変数の宣言 -----------------------------------------------
 private:
@@ -109,8 +109,8 @@ public:
 	// 描画
 	void Render(const RenderContext& renderContext) override;
 
-	// ペイント消費
-	void ConsumePaint(int id) override;
+	// ペイント消去
+	void ErasePaint(int id, int eraseNum) override;
 
 	// 取得/設定
 public:

@@ -100,7 +100,7 @@ void StageController::Awake()
 
 	m_modelRenderer->GetPixelShader()->GetShaderTextrueInfo("PaintTexture")->texture = Paint::GetPaintTexture();
 	m_modelRenderer->GetPixelShader()->GetConstatntBufferInfo("Colors")->SetVariable("gameColor", m_colors);
-	m_modelRenderer->GetPixelShader()->GetConstatntBufferInfo("Colors")->SetVariable("Size", 4096.0f);
+	m_modelRenderer->GetPixelShader()->GetConstatntBufferInfo("Colors")->SetVariable("Size", 4096.0f * 2.0f);
 
 
 	Time::ResetFrameCount();
@@ -162,13 +162,13 @@ void StageController::Render(const RenderContext& renderContext)
 
 
 /**
- * \brief 面の消費
+ * \brief ペイント消去
  * 
- * \param 消費する面の数
+ * \param id ID
+ * \param eraseValue 消去するピクセル数
  */
-void StageController::ConsumePaint(int id)
+void StageController::ErasePaint(int id, int eraseNum)
 {
-	int eraseNum = CONSUM_NUM;
 	int partial = 0;
 	int eraseBin;
 	// 消去する便を求める(0を後でidに変える)
@@ -186,7 +186,7 @@ void StageController::ConsumePaint(int id)
 	auto cShader = m_computShaderController->GetShader("PaintErase_CS");
 	// 定数バッファの設定
 	auto cbuffer = cShader->GetConstatntBufferInfo("EraseInfo");
-	cbuffer->SetVariable("EraseBin", eraseBin);
+	cbuffer->SetVariable("EraseBin", eraseBin + id * BIN_NUM);
 	cbuffer->SetVariable("PartialNum", partial);
 	cShader->GetConstatntBufferInfo("HistInfo")->SetVariable("NowFrame", Time::GetFrameCount());
 	// シェーダー更新トリガーを起こす

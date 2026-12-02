@@ -28,8 +28,8 @@ class  PaintTexture : public IPaintTexture
 {
 private:
 
-	static constexpr float TEXTURE_SIZE = 4096.0f * 1.0f;
-	static constexpr float INKSPRITE_SCALE = 0.08f * 1.0f;
+	static constexpr float TEXTURE_SIZE = 4096.0f * 2.0f;
+	static constexpr float INKSPRITE_SCALE = 0.08f * 2.0f;
 
 	const std::string PIXEL_SHADER_NAME = "PaintTexture_PS";
 

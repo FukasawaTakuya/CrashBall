@@ -16,9 +16,6 @@ Texture2D Texture : register(t0);
 // シャドウマップ
 Texture2D<float> ShadowMap : register(t1);
 
-// 塗装テクスチャ
-Texture2D PaintTexture : register(t2);
-
 // マスク
 Texture2D Mask : register(t3);
 

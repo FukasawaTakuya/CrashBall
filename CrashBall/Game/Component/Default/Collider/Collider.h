@@ -50,6 +50,8 @@ protected:
 
 	Transform* m_transform = nullptr;	// トランスフォーム
 
+	bool m_isTrigger = true;	// トリガーフラグ
+
 	// コンストラクタ/デストラクタ
 public:
 
@@ -100,6 +102,9 @@ public:
 	// トランスフォームの取得
 	Transform* GetTransform() const { return m_transform; }
 
+	// トリガーフラグの取得
+	bool GetIsTrigger() const { return m_isTrigger; }
+
 	// トランスフォームの取得
 	void SetTransform(Transform* transfrom) { m_transform = transfrom; }
 
@@ -114,5 +119,8 @@ public:
 
 	// 衝突から抜けた時の処理の設定
 	void SetOnCollisionExitCmd(CollisionCmd cmd)  { m_onCollisionExitCmd.push_back(cmd); }
+
+	// トリガーフラグの設定
+	void SetIsTrigger(bool isTrigger) {	m_isTrigger = isTrigger; }
 };
 

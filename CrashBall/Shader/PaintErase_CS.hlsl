@@ -7,7 +7,7 @@ RWStructuredBuffer<uint> PartialCount : register(u2);   // 一部消去ビンカ
 // 消去用定数バッファ
 cbuffer EraseInfo : register(b1)
 {
-    uint EraseBin;   // 消去処理
+    uint EraseBin;   // 消去対象ビン
     uint PartialNum; // 一部消去ピクセル数
     int pad[2];
 }

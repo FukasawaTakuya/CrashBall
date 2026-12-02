@@ -91,7 +91,7 @@ public:
 	}
 	
 	// 面消費インターフェースの取得
-	IPaintConsumer* GetPaintConsumer() const
+	IPaintEraser* GetPaintConsumer() const
 	{
 		return m_pStageController;
 	}

@@ -20,7 +20,7 @@
                 {
                     "name": "localRotate",
                     "data": {
-                        "x": 0.0,
+                        "x": -0.0,
                         "y": 0.0,
                         "z": 0.0
                     }
@@ -40,6 +40,10 @@
             "id": 76,
             "isActive": true,
             "properties": [
+                {
+                    "name": "isTrigger",
+                    "data": true
+                },
                 {
                     "name": "radius",
                     "data": 80.0
