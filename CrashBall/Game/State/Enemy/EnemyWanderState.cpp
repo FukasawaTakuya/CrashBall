@@ -17,8 +17,8 @@ using namespace DirectX;
  * \brief コンストラクタ
  * 
  */
-EnemyWanderState::EnemyWanderState(const EnemyStateContext& stateContext)
-	: EnemyStateBase(stateContext)
+EnemyWanderState::EnemyWanderState(EnemyController* owner)
+	: EnemyStateBase(owner)
 {
 }
 
@@ -36,7 +36,12 @@ EnemyWanderState::~EnemyWanderState()
  */
 void EnemyWanderState::OnEnter()
 {
-	m_timer = m_stateContext.enemyController->GetDirectionChangeInterval();
+	IGameObject* ownerObj = m_owner->GetGameObject();
+
+	m_rigidbody = ownerObj->GetComponent<Rigidbody>();
+	m_transform = ownerObj->GetComponent<Transform>();
+
+	m_timer = m_owner->GetDirectionChangeInterval();
 }
 
 /**
@@ -46,17 +51,15 @@ void EnemyWanderState::OnEnter()
  */
 void EnemyWanderState::Update(const GameContext& gameContext)
 {
-	Transform* transform = m_stateContext.trasnform;
-	Rigidbody* rigidbody = m_stateContext.rigidbody;
-	const EnemyController* enemyController = m_stateContext.enemyController;
+	const EnemyController* enemyController = m_owner;
 
 	m_timer += Time::GetElapsedTime();
 
 	// 加速度のリセット
-	rigidbody->ResetAccel();
+	m_rigidbody->ResetAccel();
 
 	// 水平移動のみを正規化して取得
-	SimpleMath::Vector3 direction = rigidbody->GetVelocity();
+	SimpleMath::Vector3 direction = m_rigidbody->GetVelocity();
 	direction.y = 0.0f;
 	direction.Normalize();
 
@@ -67,7 +70,7 @@ void EnemyWanderState::Update(const GameContext& gameContext)
 	{
 		// 円の中心
 		SimpleMath::Vector3 circleCenter =
-			transform->GetWorldPosition() + direction * enemyController->GetDirectionCircleDistance();
+			m_transform->GetWorldPosition() + direction * enemyController->GetDirectionCircleDistance();
 
 		// 円の角度を更新
 		float circleRadian = Random::Range(0.0f, XM_2PI);
@@ -77,7 +80,7 @@ void EnemyWanderState::Update(const GameContext& gameContext)
 			SimpleMath::Vector3(std::cos(circleRadian), 0.0f, std::sin(circleRadian)) * enemyController->GetDirectionCircleRadius();
 
 		// 進行方向を更新
-		accelDirection = XMVector3Normalize(circlePoint - transform->GetWorldPosition());
+		accelDirection = XMVector3Normalize(circlePoint - m_transform->GetWorldPosition());
 
 		// 進行方向を水平移動のみにする
 		accelDirection.y = 0.0f;

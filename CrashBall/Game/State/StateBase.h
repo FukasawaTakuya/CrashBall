@@ -29,7 +29,7 @@ protected:
 public:
 
 	// コンストラクタ
-	StateBase() = default;
+	StateBase(Owner* owner) : m_owner(owner) {};
 
 	// デストラクタ
 	virtual ~StateBase() = default;

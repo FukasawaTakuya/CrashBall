@@ -25,6 +25,9 @@ private:
 	// データメンバの宣言 -----------------------------------------------
 private:
 
+	Transform* m_transform;
+	Rigidbody* m_rigidbody;
+
 	float m_directionCircleRadian = 0.0f;	// 加速方向を決めるための円の角度
 
 	float m_timer = 0.0f;					// 加速方向決定用のタイマー
@@ -34,7 +37,7 @@ private:
 public:
 
 	// コンストラクタ
-	EnemyWanderState(const EnemyStateContext& stateContext);
+	EnemyWanderState(EnemyController* owner);
 
 	// デストラクタ
 	~EnemyWanderState();

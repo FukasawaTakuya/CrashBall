@@ -75,10 +75,8 @@ public:
 		if (it != m_states.end()) return;
 
 		// ステートの生成
-		std::unique_ptr<StateBase<Owner>> state = std::make_unique<State>(std::forward<Args>(args)...);
+		std::unique_ptr<StateBase<Owner>> state = std::make_unique<State>(m_owner, std::forward<Args>(args)...);
 
-		// オーナーを設定
-		state->SetOwner(m_owner);
 		// ステートマシンを設定
 		state->SetStateMachine(this);
 

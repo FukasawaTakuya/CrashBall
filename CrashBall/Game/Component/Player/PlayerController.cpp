@@ -25,7 +25,6 @@ RegisterComponent(PlayerController)
  */
 PlayerController::PlayerController(IGameObject* gameObject)
 	: Component(gameObject)
-	//, m_stateMachine(std::make_unique<StateMachine<PlayerController>>(this))
 {
 }
 
@@ -65,8 +64,8 @@ void PlayerController::Start(const GameContext& gameContext)
 	};
 
 	// ステートの生成
-	m_stateMachine->CreateState<PlayerMoveState>(stateContext);
-	m_stateMachine->CreateState<PlayerAttackState>(stateContext);
+	m_stateMachine->CreateState<PlayerMoveState>();
+	m_stateMachine->CreateState<PlayerAttackState>();
 
 	// 初期のステートのセット
 	m_stateMachine->ChangeState<PlayerMoveState>();

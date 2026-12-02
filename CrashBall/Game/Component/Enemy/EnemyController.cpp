@@ -45,7 +45,7 @@ void EnemyController::Awake()
 	};
 
 	// ステートの生成
-	m_stateMachine->CreateState<EnemyWanderState>(stateContext);
+	m_stateMachine->CreateState<EnemyWanderState>();
 
 	// 初期ステートの設定
 	m_stateMachine->ChangeState<EnemyWanderState>();

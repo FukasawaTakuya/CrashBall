@@ -20,19 +20,13 @@ class  PlayerStateBase : public StateBase<PlayerController>{
 	// データメンバの宣言 -----------------------------------------------
 protected:
 
-	PlayerStateContext m_stateContext;	// プレイヤーステート用のコンテキスト
-
 	// メンバ関数の宣言 -------------------------------------------------
 	// コンストラクタ/デストラクタ
 public:
 
-	// デフォルトコンストラクタ
-	PlayerStateBase() = default;
-
 	// コンストラクタ
-	PlayerStateBase(const PlayerStateContext& stateContext)
-		: m_stateContext(stateContext)
-	{}
+	PlayerStateBase(PlayerController* owner) 
+		: StateBase<PlayerController>(owner) {};
 
 	// デストラクタ
 	~PlayerStateBase() = default;

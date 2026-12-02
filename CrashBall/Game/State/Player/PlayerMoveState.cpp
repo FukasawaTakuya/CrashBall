@@ -19,11 +19,19 @@ using namespace DirectX;
  * \brief コンストラクタ.
  * 
  */
-PlayerMoveState::PlayerMoveState(const PlayerStateContext& stateContext)
-    : PlayerStateBase(stateContext)
+PlayerMoveState::PlayerMoveState(PlayerController* owner)
+    : PlayerStateBase(owner)
 {
     m_targetCameraController
-        = stateContext.playerController->GetCamera()->GetGameObject()->GetComponent<TargetCameraController>();
+        = m_owner->GetCamera()->GetGameObject()->GetComponent<TargetCameraController>();
+
+    IGameObject* ownerObj = m_owner->GetGameObject();
+
+    // コンポーネント取得
+    m_rigidbody = ownerObj->GetComponent<Rigidbody>();
+    m_playerStatusController = ownerObj->GetComponent<PlayerStatusController>();
+    m_modelRenderer = ownerObj->GetComponent<ModelRenderer>();
+    m_ballController = ownerObj->GetComponent<BallController>();
 }
 
 /**
@@ -46,12 +54,12 @@ void PlayerMoveState::OnEnter()
     // イージングの設定
     m_ambient.Set(
         Ease::Linear,
-        m_stateContext.modelRenderer->GetAmbientColor(),
-        m_stateContext.playerStatusController->GetDefaultAmbient(),
+        m_modelRenderer->GetAmbientColor(),
+        m_playerStatusController->GetDefaultAmbient(),
         0.5f);
 
     // 攻撃実行フラグを下げる
-    m_stateContext.playerStatusController->SetGoAttack(false);
+    m_playerStatusController->SetGoAttack(false);
 
     m_targetCameraController->SetZoomRate(1.0f);
 
@@ -65,14 +73,8 @@ void PlayerMoveState::OnEnter()
  */
 void PlayerMoveState::Update(const GameContext& gameContext)
 {
-    // 物理演算コンポーネント
-    Rigidbody* rigidbody = m_stateContext.rigidbody;
     // プレイヤー操作コンポーネント
-    PlayerController* playerController = m_stateContext.playerController;
-    // プレイヤーステータス操作コンポーネント
-    PlayerStatusController* playerStatusController = m_stateContext.playerStatusController;
-    // モデル描画コンポーネント
-    ModelRenderer* modelRenderer = m_stateContext.modelRenderer;
+    PlayerController* playerController = m_owner;
 
     SimpleMath::Vector3 moveValue = SimpleMath::Vector3(
         Input::GetInputState(InputAction::MoveX).value,
@@ -82,34 +84,34 @@ void PlayerMoveState::Update(const GameContext& gameContext)
     moveValue.Normalize();
 
     // 地上にいる場合
-    if (m_stateContext.ballController->GetIsGround())
+    if (m_ballController->GetIsGround())
     {
-        rigidbody->Accel(playerController->GetCamera()->GetHorizontalRight() * moveValue.x * playerController->GetAcceleration());
-        rigidbody->Accel(playerController->GetCamera()->GetHorizontalForward() * moveValue.z * playerController->GetAcceleration());
+        m_rigidbody->Accel(playerController->GetCamera()->GetHorizontalRight() * moveValue.x * playerController->GetAcceleration());
+        m_rigidbody->Accel(playerController->GetCamera()->GetHorizontalForward() * moveValue.z * playerController->GetAcceleration());
     }
 
     // スペースキーが押されたとき攻撃が可能なら攻撃ステートに遷移
     if (Input::GetInputState(InputAction::Attack).isTrigger &&
-        playerStatusController->GetCanAttack() && !playerStatusController->GetGoAttack())
+        m_playerStatusController->GetCanAttack() && !m_playerStatusController->GetGoAttack())
     {
         // 面消費
-        playerController->GetPaintConsumer()->ErasePaint(0, playerStatusController->GetEraseCount());
+        playerController->GetPaintConsumer()->ErasePaint(0, m_playerStatusController->GetEraseCount());
 
         // イージングの設定
         m_ambient.Set(
             Ease::Linear,
-            modelRenderer->GetAmbientColor(),
-            playerStatusController->GetAttackAmbient(),
+            m_modelRenderer->GetAmbientColor(),
+            m_playerStatusController->GetAttackAmbient(),
             0.5f);
 
-        playerStatusController->SetGoAttack(true);
+        m_playerStatusController->SetGoAttack(true);
     }
 
     // アンビエントカラーの設定
     m_ambient.DoEase(Time::GetElapsedTime());
-    modelRenderer->SetAmbientColor(m_ambient.GetValue());
+    m_modelRenderer->SetAmbientColor(m_ambient.GetValue());
 
-    if (playerStatusController->GetGoAttack())
+    if (m_playerStatusController->GetGoAttack())
     {
         if (!m_ambient.IsEase())
         {
@@ -118,17 +120,17 @@ void PlayerMoveState::Update(const GameContext& gameContext)
             // 音の再生
             gameContext.soundManager->RegisterPlaySeCommand("Attack");
             // 攻撃フラグを設定
-            playerStatusController->SetIsAttack(true);
+            m_playerStatusController->SetIsAttack(true);
         }
         else
         {
-            rigidbody->SetVelocity(SimpleMath::Vector3::Zero);
+            m_rigidbody->SetVelocity(SimpleMath::Vector3::Zero);
         }
     }
 
     // 速度制限
-	if (rigidbody->GetVelocity().Length() > playerController->GetMaxSpeed())
-		rigidbody->SetVelocity(XMVector3Normalize(rigidbody->GetVelocity()) * playerController->GetMaxSpeed());
+	if (m_rigidbody->GetVelocity().Length() > playerController->GetMaxSpeed())
+		m_rigidbody->SetVelocity(XMVector3Normalize(m_rigidbody->GetVelocity()) * playerController->GetMaxSpeed());
 }
 
 /**

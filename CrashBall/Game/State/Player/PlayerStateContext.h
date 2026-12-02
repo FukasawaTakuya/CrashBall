@@ -16,11 +16,11 @@
 
 struct PlayerStateContext
 {
-	Rigidbody* rigidbody;
-	Transform* transform;
-	ModelRenderer* modelRenderer;
-	BallController* ballController;
+	Rigidbody*				rigidbody;
+	Transform*				transform;
+	ModelRenderer*			modelRenderer;
+	BallController*			ballController;
 	PlayerStatusController* playerStatusController;
-	PlayerController* playerController;
-	const GameContext* gameContext;
+	PlayerController*		playerController;
+	const GameContext*		gameContext;
 };

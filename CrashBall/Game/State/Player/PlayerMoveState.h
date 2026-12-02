@@ -23,13 +23,21 @@ private:
 
 	// ターゲットカメラ操作
 	TargetCameraController* m_targetCameraController;
+	// 物理演算
+	Rigidbody* m_rigidbody;
+	// プレイヤーステータス操作
+	PlayerStatusController* m_playerStatusController;
+	// モデル描画
+	ModelRenderer* m_modelRenderer;
+	// ボール操作
+	BallController* m_ballController;
 
 	// メンバ関数の宣言 -------------------------------------------------
 	// コンストラクタ/デストラクタ
 public:
 
 	// コンストラクタ
-	PlayerMoveState(const PlayerStateContext& stateContext);
+	PlayerMoveState(PlayerController* owner);
 
 	// デストラクタ
 	~PlayerMoveState();

@@ -23,16 +23,13 @@ public:
 	// データメンバの宣言 -----------------------------------------------
 protected:
 
-	EnemyStateContext m_stateContext;	// 敵ステート用のコンテキスト
-
 	// メンバ関数の宣言 -------------------------------------------------
 	// コンストラクタ/デストラクタ
 public:
 
 	// コンストラクタ
-	EnemyStateBase(const EnemyStateContext& stateContext)
-		: m_stateContext(stateContext)
-	{}
+	EnemyStateBase(EnemyController* owner)
+	: StateBase<EnemyController>(owner) {}
 
 	// デストラクタ
 	~EnemyStateBase() = default;
