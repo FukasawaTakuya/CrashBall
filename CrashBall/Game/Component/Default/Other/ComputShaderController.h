@@ -30,15 +30,15 @@ class  ComputShaderController : public Component {
 
 	// プロパティの設定
 	BeginProperty()
-		AddProperty(m_shaders[0].computShaderKey, PropertyType::String)
-		AddProperty(m_shaders[0].groupNum, PropertyType::Vector3)
-		AddProperty(m_shaders[0].updateEnable, PropertyType::Bool)
-		AddProperty(m_shaders[1].computShaderKey, PropertyType::String)
-		AddProperty(m_shaders[1].groupNum, PropertyType::Vector3)
-		AddProperty(m_shaders[1].updateEnable, PropertyType::Bool)
-		AddProperty(m_shaders[2].computShaderKey, PropertyType::String)
-		AddProperty(m_shaders[2].groupNum, PropertyType::Vector3)
-		AddProperty(m_shaders[2].updateEnable, PropertyType::Bool)
+		AddProperty(m_shaders[0].computShaderKey,	PropertyType::String)
+		AddProperty(m_shaders[0].groupNum,			PropertyType::Vector3)
+		AddProperty(m_shaders[0].updateEnable,		PropertyType::Bool)
+		AddProperty(m_shaders[1].computShaderKey,	PropertyType::String)
+		AddProperty(m_shaders[1].groupNum,			PropertyType::Vector3)
+		AddProperty(m_shaders[1].updateEnable,		PropertyType::Bool)
+		AddProperty(m_shaders[2].computShaderKey,	PropertyType::String)
+		AddProperty(m_shaders[2].groupNum,			PropertyType::Vector3)
+		AddProperty(m_shaders[2].updateEnable,		PropertyType::Bool)
 	EndProperty()
 
 	// コンポーネント名の設定

@@ -49,27 +49,18 @@ PlayerAttackState::PlayerAttackState(PlayerController* owner)
 				// 攻撃フラグを設定
 				m_playerStatusController->SetIsAttack(false);
 				// 効果音
-				//m_stateContext.gameContext->soundManager->RegisterPlaySeCommand("Crash");
+				// gameContext->soundManager->RegisterPlaySeCommand("Crash");
 				// ヒットフラグを上げる
 				m_isHit = true;
 
-				SimpleMath::Vector3 hitDire = XMVector3Normalize(m_rigidbody->GetVelocity());
-				other->GetGameObject()->GetComponent<Rigidbody>()->AddVelocity(
-					SimpleMath::Vector3(
-						hitDire.x * 3.0f,
-						10.0f,
-						hitDire.z * 3.0f));
+				// ヒットストップ
+				// タイマーをセット
+				m_hitStopTimer.Set(Ease::Linear, 0.0f, 1.0f, m_owner->GetHitStopTime());
+				Time::SetTimeScale(0.0f);
 
-				// 敵の体力が残っているならヒットストップ
-				if (enemyController->GetHp() > 0)
-				{
-					// タイマーをセット
-					m_hitStopTimer.Set(Ease::Linear, 0.0f, 1.0f, m_owner->GetHitStopTime());
-					Time::SetTimeScale(0.0f);
+				// カメラをズーム
+				m_targetCameraController->SetZoomRate(0.6f);
 
-					// カメラをズーム
-					m_targetCameraController->SetZoomRate(0.6f);
-				}
 			}
 		});
 

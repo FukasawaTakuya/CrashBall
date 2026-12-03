@@ -36,7 +36,7 @@ void FadeChageScreen::Awake()
 {
 	ChangeSceneScreen::Awake();
 
-	m_alpha.Initialize([](float start, float end, float t) { return std::lerp(start, end, t); });
+	m_easeAlpha.Initialize([](float start, float end, float t) { return std::lerp(start, end, t); });
 }
 
 
@@ -57,11 +57,11 @@ void FadeChageScreen::Start(const GameContext& gameContext)
  */
 void FadeChageScreen::Update(const GameContext& gameContext)
 {
-	m_alpha.DoEase(Time::GetUnscaleElapsedTime());
+	m_easeAlpha.DoEase(Time::GetUnscaleElapsedTime());
 
-	m_spriteRenderer->SetAlpha(m_alpha.GetValue());
+	m_spriteRenderer->SetAlpha(m_easeAlpha.GetValue());
 
-	if (!m_alpha.IsEase())
+	if (!m_easeAlpha.IsEase())
 	{
 		if (m_isIn)
 		{
@@ -92,7 +92,7 @@ void FadeChageScreen::SceneIn()
 	if (!m_isIn && !m_isOut)
 	{
 		m_isIn = true;
-		m_alpha.Set(Ease::Linear, 1.0f, 0.0f, m_changeTime);
+		m_easeAlpha.Set(Ease::Linear, 1.0f, 0.0f, m_changeTime);
 	}
 }
 
@@ -105,7 +105,7 @@ void FadeChageScreen::SceneOut(const std::string& nextScene)
 	if (!m_isIn && !m_isOut)
 	{
 		m_isOut = true;
-		m_alpha.Set(Ease::Linear, 0.0f, 1.0f, m_changeTime);
+		m_easeAlpha.Set(Ease::Linear, 0.0f, 1.0f, m_changeTime);
 		m_nextScene = nextScene;
 	}
 }

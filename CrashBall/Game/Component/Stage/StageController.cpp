@@ -13,6 +13,7 @@
 #include "Game/PaintTexture/Paint.h"
 
 #include "Game/Framework/Time.h"
+#include "Game/Component/Enemy/EnemyController.h"
 
 using namespace DirectX;
 
@@ -44,7 +45,7 @@ void StageController::Awake()
 	m_gameColor = Scriptable::GetScriptableObject<GameColor>();
 
 	m_colors[0] = m_gameColor->m_playerColor;
-	m_colors[1] = m_gameColor->m_enemyColor;
+	m_colors[1] = m_gameColor->m_enemyColor[0];
 	m_colors[2] = { 0,0,0,0 };
 	m_colors[3] = { 0,0,0,0 };
 	m_colors[4] = { 0,0,0,0 };
@@ -125,7 +126,11 @@ void StageController::Start(const GameContext& gameContext)
 			// 衝突オブジェクトが敵の時の処理
 			else if (tag == ObjectTag::Enemy)
 			{
-				PaintFace(m_gameColor->m_enemyColor, 1);
+				// 敵が睡眠状態でないなら塗る
+				if (!other->GetGameObject()->GetComponent<EnemyController>()->GetIsSleep())
+				{
+					PaintFace(m_gameColor->m_enemyColor[0], 1);
+				}
 			}
 		});
 

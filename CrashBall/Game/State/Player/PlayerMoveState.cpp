@@ -50,9 +50,9 @@ void PlayerMoveState::OnEnter()
 {
     using namespace SimpleMath;
     // イージングの初期化
-    m_diffuse.Initialize([&](const Color& start, const Color& end, float t) { return Color::Lerp(start, end, t); });
+    m_easeDiffuse.Initialize([&](const Color& start, const Color& end, float t) { return Color::Lerp(start, end, t); });
     // イージングの設定
-    m_diffuse.Set(
+    m_easeDiffuse.Set(
         Ease::Linear,
         m_modelRenderer->GetDiffuseColor(),
         m_playerStatusController->GetDefaultDiffuse(),
@@ -98,7 +98,7 @@ void PlayerMoveState::Update(const GameContext& gameContext)
         playerController->GetPaintConsumer()->ErasePaint(0, m_playerStatusController->GetEraseCount());
 
         // イージングの設定
-        m_diffuse.Set(
+        m_easeDiffuse.Set(
             Ease::Linear,
             m_modelRenderer->GetDiffuseColor(),
             m_playerStatusController->GetAttackDiffuse(),
@@ -108,12 +108,12 @@ void PlayerMoveState::Update(const GameContext& gameContext)
     }
 
     // アンビエントカラーの設定
-    m_diffuse.DoEase(Time::GetElapsedTime());
-    m_modelRenderer->SetDiffuseColor(m_diffuse.GetValue());
+    m_easeDiffuse.DoEase(Time::GetElapsedTime());
+    m_modelRenderer->SetDiffuseColor(m_easeDiffuse.GetValue());
 
     if (m_playerStatusController->GetGoAttack())
     {
-        if (!m_diffuse.IsEase())
+        if (!m_easeDiffuse.IsEase())
         {
             // ステートの遷移
             m_pStateMachine->ChangeState<PlayerAttackState>();

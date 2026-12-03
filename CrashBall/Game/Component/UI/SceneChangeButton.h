@@ -23,7 +23,7 @@ class  SceneChangeButton : public ButtonController {
 
 	ChangeSceneScreen* m_changeScreen = nullptr;
 
-	Easing<DirectX::SimpleMath::Vector2> m_scale;	// スケールのイージング
+	Easing<DirectX::SimpleMath::Vector2> m_easeScale;	// スケールのイージング
 	DirectX::SimpleMath::Vector2 m_defaultScale;	// デフォルトスケール
 	float m_easeTime = 0.7f;						// イージングタイム
 

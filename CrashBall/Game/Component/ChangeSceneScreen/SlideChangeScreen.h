@@ -17,7 +17,7 @@ class  SlideChangeScreen : public ChangeSceneScreen {
 
 	// メンバ変数の宣言 -------------------------------------------------
 
-	Easing<float> m_fillAmount;
+	Easing<float> m_easeFillAmount;
 
 	// コンポーネント名の設定
 	SetCompName("SlideChangeScreen")

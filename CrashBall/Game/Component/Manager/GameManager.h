@@ -26,7 +26,7 @@ private:
 	GameTimer*				m_pGameTimer		= nullptr;	// ゲームタイマー
 	ChangeSceneScreen*		m_changeSceneScreen	= nullptr;	// シーン遷移スクリーン
 
-	Easing<float> m_timeScale;
+	Easing<float> m_easeTimeScale;
 
 	// プロパティの設定
 	BeginProperty()

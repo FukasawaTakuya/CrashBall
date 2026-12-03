@@ -31,16 +31,16 @@ void SceneChangeButton::Awake()
 
 	m_defaultScale = m_rectTransform->GetLocalScale();
 
-	m_scale.Initialize([](const Vector2& s, const Vector2& e, float t) { return Vector2::Lerp(s, e, t); });
+	m_easeScale.Initialize([](const Vector2& s, const Vector2& e, float t) { return Vector2::Lerp(s, e, t); });
 
 	m_onFocusEnterCommand = [this]()
 		{
-			m_scale.Set(Ease::OutCubic, m_rectTransform->GetLocalScale(), m_defaultScale * 1.2f, m_easeTime);
+			m_easeScale.Set(Ease::OutCubic, m_rectTransform->GetLocalScale(), m_defaultScale * 1.2f, m_easeTime);
 		};
 
 	m_onFocusExitCommand = [this]()
 		{
-			m_scale.Set(Ease::OutCubic, m_rectTransform->GetLocalScale(), m_defaultScale, m_easeTime);
+			m_easeScale.Set(Ease::OutCubic, m_rectTransform->GetLocalScale(), m_defaultScale, m_easeTime);
 		};
 
 	m_onPushCommand = [this]()
@@ -48,7 +48,7 @@ void SceneChangeButton::Awake()
 			m_changeScreen->SceneOut(m_nextSceneName);
 		};
 
-	m_scale.Set(Ease::OutCubic, m_rectTransform->GetLocalScale(), m_defaultScale, 0.0f);
+	m_easeScale.Set(Ease::OutCubic, m_rectTransform->GetLocalScale(), m_defaultScale, 0.0f);
 }
 
 /**
@@ -70,7 +70,7 @@ void SceneChangeButton::Update(const GameContext& gameContext)
 {
 	ButtonController::Update(gameContext);
 	
-	m_scale.DoEase(Time::GetUnscaleElapsedTime());
+	m_easeScale.DoEase(Time::GetUnscaleElapsedTime());
 
-	m_rectTransform->SetLocalScale(m_scale.GetValue());
+	m_rectTransform->SetLocalScale(m_easeScale.GetValue());
 }

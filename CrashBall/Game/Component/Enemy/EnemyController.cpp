@@ -13,6 +13,7 @@
 #include "Game/Component/Ball/BallController.h"
 
 #include "Game/ScriptableObject/Scriptable.h"
+#include "Game/Framework/Time.h"
 
 using namespace DirectX;
 
@@ -57,9 +58,15 @@ void EnemyController::Awake()
 	m_ballController = GetGameObject()->GetComponent<BallController>();
 
 	//GetGameObject()->GetComponent<ModelRenderer>()->SetDiffuseColor(
-	//	Scriptable::GetScriptableObject<GameColor>()->m_enemyColor
-	//);
+	//	Scriptable::GetScriptableObject<GameColor>()->m_enemyColor);
 
+	// イージングンの初期化
+	using namespace DirectX::SimpleMath;
+	m_easeDiffuse.Initialize([&](const Color& start, const Color& end, float t) { return Color::Lerp(start, end, t); });
+	m_easeDiffuse.Set(
+		Ease::Linear,
+		Scriptable::GetScriptableObject<GameColor>()->m_enemyColor[0],
+		Scriptable::GetScriptableObject<GameColor>()->m_enemyColor[0], 0.0f);
 }
 
 /**
@@ -73,9 +80,7 @@ void EnemyController::Start(const GameContext& gameContext)
 	// 移動速度を0に設定
 	m_rigidbody->SetVelocity(SimpleMath::Vector3::Zero);
 
-	m_prevMeshCount = 0;
-
-	m_subHp = 0;
+	m_isSleep = false;
 }
 
 /**
@@ -85,27 +90,44 @@ void EnemyController::Start(const GameContext& gameContext)
  */
 void EnemyController::Update(const GameContext& gameContext)
 {
-	// ステートの更新
-	if (m_stateMachine != nullptr)
-		m_stateMachine->Update(gameContext);
-
-	// 地上にいるとき
-	if (m_ballController->GetIsGround())
+	// 睡眠状態ではないとき
+	if (!m_isSleep)
 	{
-		// 壁回避
-		AvoidWall();
-		// 加速
-		m_rigidbody->Accel(m_accelDirection * m_acceleration);
+		// ステートの更新
+		if (m_stateMachine != nullptr)
+			m_stateMachine->Update(gameContext);
+
+		// 地上にいるとき
+		if (m_ballController->GetIsGround())
+		{
+			// 壁回避
+			AvoidWall();
+			// 加速
+			m_rigidbody->Accel(m_accelDirection * m_acceleration);
+		}
+	}
+	else
+	{
+		m_revivalTimer += Time::GetElapsedTime();
+		// 復帰時間が過ぎたら
+		if (m_revivalTimer >= m_revivalTime)
+		{
+			// 色を元に戻す
+			SimpleMath::Color enemyColor =
+				Scriptable::GetScriptableObject<GameColor>()->m_enemyColor[0];
+			m_easeDiffuse.Set(Ease::Linear, m_modelRenderer->GetDiffuseColor(), enemyColor, 1.0f);
+
+			// 睡眠状態フラグを下げる
+			m_isSleep = false;
+
+			// 体力回復
+			m_hp = m_maxHp;
+		}
+
 	}
 
-	// 面の数に応じてHP強化
-	if (m_hp > 0)
-	{
-		int currentMeshCount = m_pStageController->GetEnemyMeshCount();
-		m_subHp += ((float)currentMeshCount - (float)m_prevMeshCount) / 3000.0f;
-		m_maxHp += ((float)currentMeshCount - (float)m_prevMeshCount) / 3000.0f;
-		m_prevMeshCount = currentMeshCount;
-	}
+	m_easeDiffuse.DoEase(Time::GetElapsedTime());
+	m_modelRenderer->SetDiffuseColor(m_easeDiffuse.GetValue());
 }
 
 /**
@@ -115,13 +137,17 @@ void EnemyController::Update(const GameContext& gameContext)
  */
 void EnemyController::Damage(float damage)
 {
-	m_subHp -= damage;
-
-	if (m_subHp < 0)
+	m_hp--;
+	if (m_hp <= 0)
 	{
-		m_hp += m_subHp;
-		m_subHp = 0;
-		m_hp = std::clamp(m_hp, 0.0f, m_maxHp);
+		m_isSleep = true;
+		m_revivalTimer = 0.0f;
+
+		// イージングのセット
+		m_easeDiffuse.Set(
+			Ease::Linear, 
+			m_modelRenderer->GetDiffuseColor(), 
+			m_sleepDiffuse, 1.0f);
 	}
 }
 

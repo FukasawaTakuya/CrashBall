@@ -34,7 +34,7 @@ SlideChangeScreen::SlideChangeScreen(IGameObject* gameObejct)
 void SlideChangeScreen::Awake()
 {
 	ChangeSceneScreen::Awake();
-	m_fillAmount.Initialize([](float start, float end, float t) { return std::lerp(start, end, t); });
+	m_easeFillAmount.Initialize([](float start, float end, float t) { return std::lerp(start, end, t); });
 }
 
 /**
@@ -54,11 +54,11 @@ void SlideChangeScreen::Start(const GameContext& gameContext)
  */
 void SlideChangeScreen::Update(const GameContext& gameContext)
 {
-	m_fillAmount.DoEase(Time::GetUnscaleElapsedTime());
+	m_easeFillAmount.DoEase(Time::GetUnscaleElapsedTime());
 
-	m_spriteRenderer->SetFillAmount(m_fillAmount.GetValue());
+	m_spriteRenderer->SetFillAmount(m_easeFillAmount.GetValue());
 
-	if (!m_fillAmount.IsEase())
+	if (!m_easeFillAmount.IsEase())
 	{
 		if (m_isIn)
 		{
@@ -81,7 +81,7 @@ void SlideChangeScreen::SceneIn()
 	if (!m_isIn && !m_isOut)
 	{
 		m_isIn = true;
-		m_fillAmount.Set(Ease::OutCubic, 1.0f, 0.0f, 0.5f);
+		m_easeFillAmount.Set(Ease::OutCubic, 1.0f, 0.0f, 0.5f);
 	}
 }
 
@@ -94,7 +94,7 @@ void SlideChangeScreen::SceneOut(const std::string& nextScene)
 	if (!m_isIn && !m_isOut)
 	{
 		m_isOut = true;
-		m_fillAmount.Set(Ease::OutCubic, 0.0f, 1.0f, 0.5f);
+		m_easeFillAmount.Set(Ease::OutCubic, 0.0f, 1.0f, 0.5f);
 		m_nextScene = nextScene;
 	}
 }

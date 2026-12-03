@@ -15,7 +15,7 @@ class  GameColor : public ScriptableComponent {
 public:
 
 	DirectX::SimpleMath::Color m_playerColor;
-	DirectX::SimpleMath::Color m_enemyColor;
+	DirectX::SimpleMath::Color m_enemyColor[3];
 	DirectX::SimpleMath::Color m_defaultFaceColor;
 	DirectX::SimpleMath::Color m_attackGaugeColor;
 	DirectX::SimpleMath::Color m_attackGaugeTrackColor;
@@ -23,7 +23,9 @@ public:
 private:
 	BeginProperty()
 		AddProperty(m_playerColor, PropertyType::Color)
-		AddProperty(m_enemyColor, PropertyType::Color)
+		AddProperty(m_enemyColor[0], PropertyType::Color)
+		AddProperty(m_enemyColor[1], PropertyType::Color)
+		AddProperty(m_enemyColor[2], PropertyType::Color)
 		AddProperty(m_defaultFaceColor, PropertyType::Color)
 		AddProperty(m_attackGaugeColor, PropertyType::Color)
 		AddProperty(m_attackGaugeTrackColor, PropertyType::Color)

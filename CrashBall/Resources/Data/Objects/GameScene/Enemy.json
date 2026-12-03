@@ -117,6 +117,23 @@
             "isActive": true,
             "properties": [
                 {
+                    "name": "maxHp",
+                    "data": 3
+                },
+                {
+                    "name": "revivalTime",
+                    "data": 15.0
+                },
+                {
+                    "name": "sleepDiffuse",
+                    "data": {
+                        "a": 1.0,
+                        "b": 0.5729537010192871,
+                        "g": 0.5729537010192871,
+                        "r": 0.5729537010192871
+                    }
+                },
+                {
                     "name": "acceleration",
                     "data": 40.0
                 },
@@ -131,10 +148,6 @@
                 {
                     "name": "avoidDoomStrongForce",
                     "data": 8.0
-                },
-                {
-                    "name": "maxHp",
-                    "data": 200.0
                 },
                 {
                     "name": "directionCircleDistance",

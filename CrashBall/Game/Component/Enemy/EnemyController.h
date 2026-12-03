@@ -10,11 +10,12 @@
 
 #include "Game/Component/Default/Component.h"
 #include "Game/Component/Ball/BallController.h"
-#include "Game/State/StateMachine.h"
 #include "Game/Component/Default/Collider/Doom.h"
 #include "Game/Component/Stage/IFloorMeshGetter.h"
 #include "Game/Component/Stage/StageController.h"
 
+#include "Game/State/StateMachine.h"
+#include "Game/Common/Easing.h"
 
 /**
  * \brief 敵操作コンポーネント
@@ -33,10 +34,14 @@ private:
 
 	DirectX::SimpleMath::Vector3 m_accelDirection;	// 加速行方向
 
-	float m_maxHp;				// 最大体力
-	float m_hp = m_maxHp;		// 体力
-	float m_subHp = 0;			// 強化用の体力
-	int m_prevMeshCount = 0;	// 前フレームの塗られた面の数
+	int m_maxHp;			// 最大体力
+	int m_hp = m_maxHp;		// 体力
+	float m_revivalTime;	// 復帰時間
+	float m_revivalTimer;	// 復帰タイマー
+	bool m_isSleep;			// 睡眠フラグ
+	DirectX::SimpleMath::Color m_sleepDiffuse;	// 睡眠中のディヒューズ色
+	Easing<DirectX::SimpleMath::Color> m_easeDiffuse;
+
 
 	float m_acceleration;			// 加速度
 	float m_avoidDoomDistance;		// 壁を検知する距離
@@ -51,20 +56,21 @@ private:
 	const Doom* m_pDoom = nullptr;
 	const StageController* m_pStageController = nullptr;
 
-	bool m_isSleep;		// 睡眠状態
 
 	// プロパティの設定
 	BeginProperty()
-		AddProperty(m_acceleration, PropertyType::Float)
-		AddProperty(m_avoidDoomDistance, PropertyType::Float)
-		AddProperty(m_avoidDoomWeakForce, PropertyType::Float)
-		AddProperty(m_avoidDoomStrongForce, PropertyType::Float)
-		AddProperty(m_maxHp, PropertyType::Float)
-		AddProperty(m_directionCircleDistance, PropertyType::Float)
-		AddProperty(m_directionCircleRadius, PropertyType::Float)
-		AddProperty(m_directionChageInterval, PropertyType::Float)
-		AddProperty(m_pDoom, PropertyType::Component)
-		AddProperty(m_pStageController, PropertyType::Component)
+		AddProperty(m_maxHp,					PropertyType::Int)
+		AddProperty(m_revivalTime,				PropertyType::Float)
+		AddProperty(m_sleepDiffuse,				PropertyType::Color)
+		AddProperty(m_acceleration,				PropertyType::Float)
+		AddProperty(m_avoidDoomDistance,		PropertyType::Float)
+		AddProperty(m_avoidDoomWeakForce,		PropertyType::Float)
+		AddProperty(m_avoidDoomStrongForce,		PropertyType::Float)
+		AddProperty(m_directionCircleDistance,	PropertyType::Float)
+		AddProperty(m_directionCircleRadius,	PropertyType::Float)
+		AddProperty(m_directionChageInterval,	PropertyType::Float)
+		AddProperty(m_pDoom,					PropertyType::Component)
+		AddProperty(m_pStageController,			PropertyType::Component)
 	EndProperty()
 
 	// コンポーネント名の設定
@@ -103,7 +109,7 @@ public:
 	DirectX::SimpleMath::Vector3 GetAccelDirection() const { return m_accelDirection; }
 
 	// 体力の取得
-	float GetHp() const { return m_hp + m_subHp; }
+	float GetHp() const { return m_hp ; }
 	// 最大体力の取得
 	float GetMaxHP() const { return m_maxHp; }
 
@@ -113,6 +119,8 @@ public:
 	float GetDirectionCircleRadius()	const { return m_directionCircleRadius; }
 	// 加速方向を変える間隔の取得
 	float GetDirectionChangeInterval()	const { return m_directionChageInterval; }
+
+	bool GetIsSleep() const { return m_isSleep; }
 
 	// 加速方向の設定
 	void SetAccelDirection(DirectX::SimpleMath::Vector3 direction) { m_accelDirection = direction; }

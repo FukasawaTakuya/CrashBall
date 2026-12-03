@@ -11,6 +11,9 @@
 
 #include "Game/Framework/Time.h"
 
+#include <ScreenGrab.h>
+#include <wincodec.h>
+
 using namespace DirectX;
 
 /**
@@ -23,6 +26,8 @@ PaintTexture::PaintTexture(RenderTextureMangaer* renderTextureManager)
 {
 	m_paintTexture = renderTextureManager->CreateCustomRenderTexture(DXGI_FORMAT_R16G16_UINT, false);
 	m_paintTexture->SizeResources(TEXTURE_SIZE, TEXTURE_SIZE);
+
+	CoInitializeEx(nullptr, COINIT_MULTITHREADED);
 }
 
 /**

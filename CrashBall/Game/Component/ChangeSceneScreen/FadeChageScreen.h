@@ -17,7 +17,7 @@ class  FadeChageScreen : public ChangeSceneScreen {
 
 	// メンバ変数の宣言 -------------------------------------------------
 
-	Easing<float> m_alpha;
+	Easing<float> m_easeAlpha;
 
 
 	// コンポーネント名の設定
