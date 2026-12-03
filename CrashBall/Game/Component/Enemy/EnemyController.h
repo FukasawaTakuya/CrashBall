@@ -51,6 +51,8 @@ private:
 	const Doom* m_pDoom = nullptr;
 	const StageController* m_pStageController = nullptr;
 
+	bool m_isSleep;		// 睡眠状態
+
 	// プロパティの設定
 	BeginProperty()
 		AddProperty(m_acceleration, PropertyType::Float)

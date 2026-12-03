@@ -35,6 +35,44 @@ PlayerAttackState::PlayerAttackState(PlayerController* owner)
 
 	// 初期化
 	m_hitStopTimer.Initialize([](float start, float end, float t) { return std::lerp(start, end, t); });
+
+	// 衝突した瞬間の処理
+	m_owner->GetGameObject()->GetComponent<Sphere>()->SetOnCollisionEnterCmd([&, this](Collider* other)
+		{
+			// 敵のコライダーと衝突したとき攻撃ステートなら
+			if (other->GetGameObject()->GetTag() == ObjectTag::Enemy &&
+				m_pStateMachine->GetCurrentStateType() == typeid(PlayerAttackState))
+			{
+				EnemyController* enemyController = other->GetGameObject()->GetComponent<EnemyController>();
+				// ダメージ処理
+				enemyController->Damage(m_playerStatusController->GetAttackPower());
+				// 攻撃フラグを設定
+				m_playerStatusController->SetIsAttack(false);
+				// 効果音
+				//m_stateContext.gameContext->soundManager->RegisterPlaySeCommand("Crash");
+				// ヒットフラグを上げる
+				m_isHit = true;
+
+				SimpleMath::Vector3 hitDire = XMVector3Normalize(m_rigidbody->GetVelocity());
+				other->GetGameObject()->GetComponent<Rigidbody>()->AddVelocity(
+					SimpleMath::Vector3(
+						hitDire.x * 3.0f,
+						10.0f,
+						hitDire.z * 3.0f));
+
+				// 敵の体力が残っているならヒットストップ
+				if (enemyController->GetHp() > 0)
+				{
+					// タイマーをセット
+					m_hitStopTimer.Set(Ease::Linear, 0.0f, 1.0f, m_owner->GetHitStopTime());
+					Time::SetTimeScale(0.0f);
+
+					// カメラをズーム
+					m_targetCameraController->SetZoomRate(0.6f);
+				}
+			}
+		});
+
 }
 
 /**
@@ -51,37 +89,6 @@ PlayerAttackState::~PlayerAttackState()
  */
 void PlayerAttackState::OnEnter()
 {
-	// 衝突した瞬間の処理
-	m_owner->GetGameObject()->GetComponent<Sphere>()->SetOnCollisionEnterCmd([this](Collider* other)
-		{
-			// 敵のコライダーと衝突したとき攻撃ステートなら
-			if (other->GetGameObject()->GetTag() == ObjectTag::Enemy &&
-				m_pStateMachine->GetCurrentStateType() == typeid(PlayerAttackState))
-			{
-				EnemyController* enemyController = other->GetGameObject()->GetComponent<EnemyController>();
-				// ダメージ処理
-				enemyController->Damage(m_playerStatusController->GetAttackPower());
-				// 攻撃フラグを設定
-				m_playerStatusController->SetIsAttack(false);
-				// 効果音
-				//m_stateContext.gameContext->soundManager->RegisterPlaySeCommand("Crash");
-				// ヒットフラグを上げる
-				m_isHit = true;
-
-				// 敵の体力が残っているならヒットストップ
-				if (enemyController->GetHp() > 0)
-				{
-					// タイマーをセット
-					m_hitStopTimer.Set(Ease::Linear, 0.0f, 1.0f, m_owner->GetHitStopTime());
-					Time::SetTimeScale(0.0f);
-
-					// カメラをズーム
-					m_targetCameraController->SetZoomRate(0.6f);
-				}
-			}
-		});
-
-
 	m_timer = 0.0f;
 	m_isHit = false;
 }

@@ -29,7 +29,6 @@ private:
 	std::string m_modelKey;				// モデルのキー
 
 	DirectX::SimpleMath::Color m_diffuseColor;	// ディフーズ色
-	DirectX::SimpleMath::Color m_ambientColor;	// アンビエント色
 
 	std::unique_ptr<Shader> m_vertexShader;		// 頂点シェーダ
 	std::unique_ptr<Shader> m_pixelShader;		// ピクセルシェーダ
@@ -42,7 +41,6 @@ private:
 		AddProperty(m_vertexShaderKey,	PropertyType::String)
 		AddProperty(m_pixelShaderKey,	PropertyType::String)
 		AddProperty(m_diffuseColor,	PropertyType::Color)
-		AddProperty(m_ambientColor,	PropertyType::Color)
 	EndProperty()
 
 	// コンポーネント名の設定
@@ -95,11 +93,6 @@ public:
 	{
 		return m_diffuseColor;
 	}
-	// アンビエントカラーの取得
-	DirectX::SimpleMath::Color GetAmbientColor() const
-	{
-		return m_ambientColor;
-	}
 
 	// モデルの取得
 	MyModel* GetModel() const
@@ -124,11 +117,6 @@ public:
 		m_diffuseColor = color;
 	}
 
-	// アンビエントライトカラーの設定
-	void SetAmbientColor(const DirectX::SimpleMath::Color& color)
-	{
-		m_ambientColor = color;
-	}
 
 	// 内部実装
 private:

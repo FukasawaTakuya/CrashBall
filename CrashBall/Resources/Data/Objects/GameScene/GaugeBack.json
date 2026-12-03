@@ -1,0 +1,81 @@
+{
+    "name": "GaugeBack",
+    "tag": "Default",
+    "id": 39,
+    "isActive": true,
+    "components": [
+        {
+            "compName": "RectTransform",
+            "id": 0,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "localPosition",
+                    "data": {
+                        "x": 0.0,
+                        "y": 29.0
+                    }
+                },
+                {
+                    "name": "localRotate",
+                    "data": 0.0
+                },
+                {
+                    "name": "localScale",
+                    "data": {
+                        "x": 0.9449999928474426,
+                        "y": 0.3400000035762787
+                    }
+                },
+                {
+                    "name": "origin",
+                    "data": 1
+                }
+            ]
+        },
+        {
+            "compName": "SpriteRenderer",
+            "id": 97,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "spriteKey",
+                    "data": "Gauge"
+                },
+                {
+                    "name": "color",
+                    "data": {
+                        "a": 1.0,
+                        "b": 0.0,
+                        "g": 0.0,
+                        "r": 0.0
+                    }
+                },
+                {
+                    "name": "spriteScale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "name": "layerDepth",
+                    "data": 0.09000000357627869
+                },
+                {
+                    "name": "fillOrigin",
+                    "data": 3
+                },
+                {
+                    "name": "fillAmount",
+                    "data": 1.0
+                },
+                {
+                    "name": "spriteEffects",
+                    "data": 0
+                }
+            ]
+        }
+    ],
+    "children": null
+}

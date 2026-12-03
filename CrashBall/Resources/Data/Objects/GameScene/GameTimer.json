@@ -57,11 +57,11 @@
                 },
                 {
                     "name": "layerDepth",
-                    "data": 1.0
+                    "data": 0.10000000149011612
                 },
                 {
                     "name": "fontKey",
-                    "data": "makinas"
+                    "data": "k-font"
                 }
             ]
         },

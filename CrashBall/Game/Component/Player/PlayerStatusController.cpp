@@ -29,7 +29,7 @@ void PlayerStatusController::Awake()
 {
 	ModelRenderer* modelRenderer = GetGameObject()->GetComponent<ModelRenderer>();
 
-	m_defaultAmbient = modelRenderer->GetAmbientColor();
+	m_defaultDiffuse = modelRenderer->GetDiffuseColor();
 }
 
 /**

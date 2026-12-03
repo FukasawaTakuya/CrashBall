@@ -55,6 +55,12 @@ void CollisionManager::Update()
 				CollisionInfo collsionInfo = m_isCollsionTable->IsCollision(col1, col2);
 				if (collsionInfo.isCollsion)
 				{
+					// どちらもトリガーフラグが立っていれば衝突解決
+					if (col1->GetIsTrigger() && col2->GetIsTrigger())
+					{
+						// 衝突解決
+						Collision::ResolveCollision(collsionInfo);
+					}
 
 					// 対象と衝突状態でなければEnter処理
 					if (!col1->IsCollideObject(col2))
@@ -70,13 +76,6 @@ void CollisionManager::Update()
 					// 衝突中の処理
 					col1->OnCollisionStay(col2);
 					col2->OnCollisionStay(col1);
-
-					// どちらもトリガーフラグが立っていれば衝突解決
-					if (col1->GetIsTrigger() && col2->GetIsTrigger())
-					{
-						// 衝突解決
-						Collision::ResolveCollision(collsionInfo);
-					}
 				}
 				else 
 				{

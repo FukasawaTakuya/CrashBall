@@ -20,6 +20,12 @@ using namespace DirectX;
 EnemyWanderState::EnemyWanderState(EnemyController* owner)
 	: EnemyStateBase(owner)
 {
+	IGameObject* ownerObj = m_owner->GetGameObject();
+
+	m_rigidbody = ownerObj->GetComponent<Rigidbody>();
+	m_transform = ownerObj->GetComponent<Transform>();
+
+	m_timer = m_owner->GetDirectionChangeInterval();
 }
 
 /**
@@ -36,12 +42,6 @@ EnemyWanderState::~EnemyWanderState()
  */
 void EnemyWanderState::OnEnter()
 {
-	IGameObject* ownerObj = m_owner->GetGameObject();
-
-	m_rigidbody = ownerObj->GetComponent<Rigidbody>();
-	m_transform = ownerObj->GetComponent<Transform>();
-
-	m_timer = m_owner->GetDirectionChangeInterval();
 }
 
 /**
@@ -51,7 +51,7 @@ void EnemyWanderState::OnEnter()
  */
 void EnemyWanderState::Update(const GameContext& gameContext)
 {
-	const EnemyController* enemyController = m_owner;
+	EnemyController* enemyController = m_owner;
 
 	m_timer += Time::GetElapsedTime();
 

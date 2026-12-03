@@ -62,7 +62,6 @@ float4 main(PSInput pin) : SV_TARGET
     float3 lightdire = -normalize(LightDirection);
     float NdotL = dot(lightdire, pin.Normal);
     
-    //float3 LightColor = float3(1, 1, 1) * lerp(0.8, 1.0, saturate(NdotL));
     float3 LightColor = float3(1, 1, 1) * lerp(0.6f, 1.0f, step(-0.4f, NdotL));
     
     // xyは-1~1の座標、zが光源視点の深度

@@ -90,7 +90,7 @@ public:
 	void SetVelocity(DirectX::SimpleMath::Vector3 velo) { m_velocity = velo; }
 
 	// 速度の加算
-	void AddVelocity(DirectX::SimpleMath::Vector3 velo) { m_velocity += velo; }
+	void AddVelocity(const DirectX::SimpleMath::Vector3& velo) { m_velocity += velo; }
 
 	// 加速度のリセット
 	void ResetAccel() { m_accel = DirectX::SimpleMath::Vector3::Zero; }

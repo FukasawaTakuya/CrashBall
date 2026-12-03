@@ -19,7 +19,7 @@ class  PlayerMoveState : public PlayerStateBase {
 	// メンバ変数の宣言 -----------------------------------------------
 private:
 
-	Easing<DirectX::SimpleMath::Color> m_ambient;
+	Easing<DirectX::SimpleMath::Color> m_diffuse;
 
 	// ターゲットカメラ操作
 	TargetCameraController* m_targetCameraController;
