@@ -32,7 +32,7 @@ private:
 	ModelRenderer* m_modelRenderer	 = nullptr;		// モデル描画コンポーネントのキャッシュ
 	BallController* m_ballController = nullptr;		// ボール操作コンポーネントのキャッシュ
 
-	DirectX::SimpleMath::Vector3 m_accelDirection;	// 加速行方向
+	int m_enemyID = 0;	// 敵のID
 
 	int m_maxHp;			// 最大体力
 	int m_hp = m_maxHp;		// 体力
@@ -40,9 +40,9 @@ private:
 	float m_revivalTimer;	// 復帰タイマー
 	bool m_isSleep;			// 睡眠フラグ
 	DirectX::SimpleMath::Color m_sleepDiffuse;	// 睡眠中のディヒューズ色
-	Easing<DirectX::SimpleMath::Color> m_easeDiffuse;
+	Easing<DirectX::SimpleMath::Color> m_easeDiffuse; // ディヒューズ色のイージング
 
-
+	DirectX::SimpleMath::Vector3 m_accelDirection;	// 加速行方向
 	float m_acceleration;			// 加速度
 	float m_avoidDoomDistance;		// 壁を検知する距離
 	float m_avoidDoomWeakForce;		// 壁回避力(弱)
@@ -59,6 +59,7 @@ private:
 
 	// プロパティの設定
 	BeginProperty()
+		AddProperty(m_enemyID,					PropertyType::Int)
 		AddProperty(m_maxHp,					PropertyType::Int)
 		AddProperty(m_revivalTime,				PropertyType::Float)
 		AddProperty(m_sleepDiffuse,				PropertyType::Color)
@@ -120,7 +121,13 @@ public:
 	// 加速方向を変える間隔の取得
 	float GetDirectionChangeInterval()	const { return m_directionChageInterval; }
 
+	// 睡眠状態フラグの取得
 	bool GetIsSleep() const { return m_isSleep; }
+
+	int GetEnemyID() const { return m_enemyID; }
+
+	// 色の取得
+	DirectX::SimpleMath::Color GetEnemyColor() const;
 
 	// 加速方向の設定
 	void SetAccelDirection(DirectX::SimpleMath::Vector3 direction) { m_accelDirection = direction; }

@@ -131,6 +131,11 @@ void PlayerMoveState::Update(const GameContext& gameContext)
     // 速度制限
 	if (m_rigidbody->GetVelocity().Length() > playerController->GetMaxSpeed())
 		m_rigidbody->SetVelocity(XMVector3Normalize(m_rigidbody->GetVelocity()) * playerController->GetMaxSpeed());
+
+    BoundingFrustum frustum; 
+    BoundingSphere sphere;
+
+    frustum.Intersects(sphere);
 }
 
 /**

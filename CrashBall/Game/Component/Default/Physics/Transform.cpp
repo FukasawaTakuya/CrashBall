@@ -82,5 +82,4 @@ void Transform::UpdateWarldMat() const
 
 	// ワールド行列
 	m_world = (scale * rotate * trans);
-
 }

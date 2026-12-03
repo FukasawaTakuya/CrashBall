@@ -46,8 +46,8 @@ void StageController::Awake()
 
 	m_colors[0] = m_gameColor->m_playerColor;
 	m_colors[1] = m_gameColor->m_enemyColor[0];
-	m_colors[2] = { 0,0,0,0 };
-	m_colors[3] = { 0,0,0,0 };
+	m_colors[2] = m_gameColor->m_enemyColor[1];
+	m_colors[3] = m_gameColor->m_enemyColor[2];
 	m_colors[4] = { 0,0,0,0 };
 	m_colors[5] = { 0,0,0,0 };
 	m_colors[6] = { 0,0,0,0 };
@@ -126,10 +126,11 @@ void StageController::Start(const GameContext& gameContext)
 			// 衝突オブジェクトが敵の時の処理
 			else if (tag == ObjectTag::Enemy)
 			{
+				EnemyController* enemyController = other->GetGameObject()->GetComponent<EnemyController>();
 				// 敵が睡眠状態でないなら塗る
-				if (!other->GetGameObject()->GetComponent<EnemyController>()->GetIsSleep())
+				if (!enemyController->GetIsSleep())
 				{
-					PaintFace(m_gameColor->m_enemyColor[0], 1);
+					PaintFace(enemyController->GetEnemyColor(), enemyController->GetEnemyID() + 1);
 				}
 			}
 		});

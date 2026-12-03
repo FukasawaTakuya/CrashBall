@@ -1,0 +1,180 @@
+{
+    "name": "Enemy1",
+    "tag": "Enemy",
+    "id": 40,
+    "isActive": true,
+    "components": [
+        {
+            "compName": "Transform",
+            "id": 100,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "localPosition",
+                    "data": {
+                        "x": 0.0,
+                        "y": 9.0,
+                        "z": -25.0
+                    }
+                },
+                {
+                    "name": "localRotate",
+                    "data": {
+                        "x": 0.6958561539649963,
+                        "y": 1.0195481777191162,
+                        "z": 0.5303502678871155
+                    }
+                },
+                {
+                    "name": "localScale",
+                    "data": {
+                        "x": 2.0,
+                        "y": 2.0,
+                        "z": 2.0
+                    }
+                }
+            ]
+        },
+        {
+            "compName": "ModelRenderer",
+            "id": 101,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "modelKey",
+                    "data": "Enemy"
+                },
+                {
+                    "name": "vertexShaderKey",
+                    "data": "Basic_VS"
+                },
+                {
+                    "name": "pixelShaderKey",
+                    "data": "Basic_PS"
+                },
+                {
+                    "name": "diffuseColor",
+                    "data": {
+                        "a": 1.0,
+                        "b": 0.20140324532985687,
+                        "g": 0.9928825497627258,
+                        "r": 0.4661685526371002
+                    }
+                }
+            ]
+        },
+        {
+            "compName": "Rigidbody",
+            "id": 102,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "gravityAcceleration",
+                    "data": 25.799999237060547
+                },
+                {
+                    "name": "friction",
+                    "data": 1.2000000476837158
+                },
+                {
+                    "name": "mass",
+                    "data": 1.0
+                },
+                {
+                    "name": "isDynamic",
+                    "data": true
+                }
+            ]
+        },
+        {
+            "compName": "Sphere",
+            "id": 103,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "isTrigger",
+                    "data": true
+                },
+                {
+                    "name": "radius",
+                    "data": 0.5
+                },
+                {
+                    "name": "layerMaskType",
+                    "data": 2
+                }
+            ]
+        },
+        {
+            "compName": "BallController",
+            "id": 104,
+            "isActive": true,
+            "properties": null
+        },
+        {
+            "compName": "EnemyController",
+            "id": 105,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "enemyID",
+                    "data": 2
+                },
+                {
+                    "name": "maxHp",
+                    "data": 3
+                },
+                {
+                    "name": "revivalTime",
+                    "data": 15.0
+                },
+                {
+                    "name": "sleepDiffuse",
+                    "data": {
+                        "a": 1.0,
+                        "b": 0.5729537010192871,
+                        "g": 0.5729537010192871,
+                        "r": 0.5729537010192871
+                    }
+                },
+                {
+                    "name": "acceleration",
+                    "data": 40.0
+                },
+                {
+                    "name": "avoidDoomDistance",
+                    "data": 5.0
+                },
+                {
+                    "name": "avoidDoomWeakForce",
+                    "data": 1.5
+                },
+                {
+                    "name": "avoidDoomStrongForce",
+                    "data": 8.0
+                },
+                {
+                    "name": "directionCircleDistance",
+                    "data": 4.5
+                },
+                {
+                    "name": "directionCircleRadius",
+                    "data": 10.0
+                },
+                {
+                    "name": "directionChageInterval",
+                    "data": 1.5
+                },
+                {
+                    "name": "pDoom",
+                    "data": 76
+                },
+                {
+                    "name": "pStageController",
+                    "data": 68
+                }
+            ]
+        }
+    ],
+    "children": null
+}

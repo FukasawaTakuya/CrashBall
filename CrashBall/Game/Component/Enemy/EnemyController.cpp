@@ -57,16 +57,15 @@ void EnemyController::Awake()
 	m_modelRenderer = GetGameObject()->GetComponent<ModelRenderer>();
 	m_ballController = GetGameObject()->GetComponent<BallController>();
 
-	//GetGameObject()->GetComponent<ModelRenderer>()->SetDiffuseColor(
-	//	Scriptable::GetScriptableObject<GameColor>()->m_enemyColor);
+	GetGameObject()->GetComponent<ModelRenderer>()->SetDiffuseColor(GetEnemyColor());
 
 	// イージングンの初期化
 	using namespace DirectX::SimpleMath;
 	m_easeDiffuse.Initialize([&](const Color& start, const Color& end, float t) { return Color::Lerp(start, end, t); });
 	m_easeDiffuse.Set(
 		Ease::Linear,
-		Scriptable::GetScriptableObject<GameColor>()->m_enemyColor[0],
-		Scriptable::GetScriptableObject<GameColor>()->m_enemyColor[0], 0.0f);
+		GetEnemyColor(),
+		GetEnemyColor(), 0.0f);
 }
 
 /**
@@ -112,10 +111,7 @@ void EnemyController::Update(const GameContext& gameContext)
 		// 復帰時間が過ぎたら
 		if (m_revivalTimer >= m_revivalTime)
 		{
-			// 色を元に戻す
-			SimpleMath::Color enemyColor =
-				Scriptable::GetScriptableObject<GameColor>()->m_enemyColor[0];
-			m_easeDiffuse.Set(Ease::Linear, m_modelRenderer->GetDiffuseColor(), enemyColor, 1.0f);
+			m_easeDiffuse.Set(Ease::Linear, m_modelRenderer->GetDiffuseColor(), GetEnemyColor(), 1.0f);
 
 			// 睡眠状態フラグを下げる
 			m_isSleep = false;
@@ -149,6 +145,11 @@ void EnemyController::Damage(float damage)
 			m_modelRenderer->GetDiffuseColor(), 
 			m_sleepDiffuse, 1.0f);
 	}
+}
+
+DirectX::SimpleMath::Color EnemyController::GetEnemyColor() const
+{
+	return Scriptable::GetScriptableObject<GameColor>()->m_enemyColor[m_enemyID];
 }
 
 /**

@@ -15,6 +15,7 @@
 #include "Game/Framework/SceneManegement.h"
 #include "Game/Framework/Input.h"
 #include "Game/Component/Default/Physics/RectTransform.h"
+#include "Game/IDGenerator/ComponentIDGenerator.h"
 
 /**
  * \brief コンストラクタ
@@ -74,12 +75,14 @@ void ObjectListGui::Update(ISceneEditer* sceneEditer)
             GameObject* obj = sceneEditer->CreateNewGameObject(m_newObejctName);
             if (m_isCreate3dObject)
             {
-                obj->AddComponent<Transform>();
+                Transform* trans = obj->AddComponent<Transform>();
+                trans->SetID(ComponentIDGenerator::GetID());
                 m_isCreate3dObject = false;
             }
             else if (m_isCreate2dObject)
             {
-                obj->AddComponent<RectTransform>();
+                RectTransform* rect = obj->AddComponent<RectTransform>();
+                rect->SetID(ComponentIDGenerator::GetID());
                 m_isCreate2dObject = false;
             }
             m_newObejctName = "";

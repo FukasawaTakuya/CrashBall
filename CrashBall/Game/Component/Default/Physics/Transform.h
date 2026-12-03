@@ -163,7 +163,7 @@ public:
 	}
 
 	// 回転の設定
-	void SetRotate(DirectX::SimpleMath::Quaternion quaternion)
+	void SetRotate(const DirectX::SimpleMath::Quaternion& quaternion)
 	{
 		m_localRotate = quaternion;
 		m_isDirty = true;
