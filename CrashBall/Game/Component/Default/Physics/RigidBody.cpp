@@ -31,6 +31,8 @@ Rigidbody::Rigidbody(IGameObject* gameObject)
 void Rigidbody::Awake()
 {
 	m_transform = GetGameObject()->GetComponent<Transform>();
+
+	m_velocity = SimpleMath::Vector3::Zero;
 }
 
 /**

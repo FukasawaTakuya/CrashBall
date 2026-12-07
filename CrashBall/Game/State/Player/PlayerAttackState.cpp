@@ -60,7 +60,6 @@ PlayerAttackState::PlayerAttackState(PlayerController* owner)
 
 				// カメラをズーム
 				m_targetCameraController->SetZoomRate(0.6f);
-
 			}
 		});
 

@@ -59,36 +59,6 @@ void Mesh::Start(const GameContext& gameContext)
 	}
 }
 
-/**
- * \brief データの読み込み
- *
- * \param filename データのファイル名
- */
-void Mesh::LoadJson(const std::string& fileName)
-{
-	std::ifstream ifs(fileName);
-
-	if (!ifs.is_open()) {
-		return;
-	}
-
-	m_meshData = fileName;
-
-	SimpleMath::Vector3 scale = m_transform->GetWorldScale();
-
-	json data;
-
-	ifs >> data;
-
-	for (auto& face : data["Face"])
-	{
-		m_faces.push_back(
-			std::make_unique<Triangle>(face, scale)
-		);
-	}
-
-	ifs.close();
-}
 
 /**
  * \brief 回転

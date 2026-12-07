@@ -40,14 +40,17 @@ MiniMap::~MiniMap()
  */
 void MiniMap::Awake()
 {
-	// レンダーテクスチャの作成
-	m_renderTextrue = RenderTexture::CreateRenderTexture();
+	if (m_renderTextrue == nullptr)
+	{
+		// レンダーテクスチャの作成
+		m_renderTextrue = RenderTexture::CreateRenderTexture();
+		// サイズの設定
+		m_renderTextrue->SizeResources(m_size, m_size);
 
-	// サイズの設定
-	m_renderTextrue->SizeResources(m_size, m_size);
+		// カメラの設定
+		m_renderTextrue->SetCamera(m_pSubCamera);
+	}
 
-	// カメラの設定
-	m_renderTextrue->SetCamera(m_pSubCamera);
 
 	// コンポーネントのキャッシュの取得
 	m_spriteRenderer = GetGameObject()->GetComponent<SpriteRenderer>();

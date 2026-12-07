@@ -63,9 +63,6 @@ public:
 	// コライダーの描画
 	void DrawCollider() override {}
 
-	// データの読み込み
-	void LoadJson(const std::string& fileName);
-
 	// 回転
 	void Rotate();
 

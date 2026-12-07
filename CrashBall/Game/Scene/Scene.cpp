@@ -140,6 +140,7 @@ Scene::Scene(IJsonDataManager* jsonDataManager)
  */
 void Scene::Awake()
 {
+	m_collisionManager->ClearCollisionCmd();
 	m_worldObject->Awake();
 }
 

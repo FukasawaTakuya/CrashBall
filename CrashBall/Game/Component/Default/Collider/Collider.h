@@ -42,9 +42,9 @@ protected:
 
 	LayerMaskType m_layerMaskType = LayerMaskType::Default;			// レイヤーマスク
 
-	std::vector<CollisionCmd> m_onCollisionEnterCmd = { [](Collider*) {} };	// 衝突開始命令
-	std::vector<CollisionCmd> m_onCollisionStayCmd  = { [](Collider*) {} };	// 衝突継続命令
-	std::vector<CollisionCmd> m_onCollisionExitCmd  = { [](Collider*) {} };	// 衝突終了命令
+	std::vector<CollisionCmd> m_onCollisionEnterCmd;	// 衝突開始命令
+	std::vector<CollisionCmd> m_onCollisionStayCmd;	// 衝突継続命令
+	std::vector<CollisionCmd> m_onCollisionExitCmd;	// 衝突終了命令
 
 	std::unordered_set<Collider*> m_collideObject;	// 衝突しているオブジェクト
 
@@ -90,6 +90,9 @@ public:
 
 	// 衝突しているオブジェクトが存在するか調べる
 	bool IsNoneCollideObject();
+
+	// 衝突時実行命令のクリア
+	void ClearCollisionCmd();
 
 	// 取得/設定
 public:

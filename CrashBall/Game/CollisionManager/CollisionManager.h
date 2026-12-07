@@ -39,6 +39,9 @@ public:
 
 	void Update();
 
+	// Õ“Ë–½—ß‚ÌƒNƒŠƒA
+	void ClearCollisionCmd();
+
 	// æ“¾/İ’è
 public:
 

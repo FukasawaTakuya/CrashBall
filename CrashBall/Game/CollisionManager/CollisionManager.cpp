@@ -95,3 +95,15 @@ void CollisionManager::Update()
 	}
 }
 
+/**
+ * \brief 衝突時命令のクリア
+ * 
+ */
+void CollisionManager::ClearCollisionCmd()
+{
+	for (auto& col : m_colliders)
+	{
+		col->ClearCollisionCmd();
+	}
+}
+

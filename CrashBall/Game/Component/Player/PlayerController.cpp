@@ -51,18 +51,6 @@ void PlayerController::Start(const GameContext& gameContext)
 
 	m_stateMachine->ClearState();
 
-	// プレイヤーステート用のコンテキスト
-	PlayerStateContext stateContext
-	{
-		GetGameObject()->GetComponent<Rigidbody>(),
-		GetGameObject()->GetComponent<Transform>(),
-		GetGameObject()->GetComponent<ModelRenderer>(),
-		GetGameObject()->GetComponent<BallController>(),
-		GetGameObject()->GetComponent<PlayerStatusController>(),
-		this,
-		&gameContext
-	};
-
 	// ステートの生成
 	m_stateMachine->CreateState<PlayerMoveState>();
 	m_stateMachine->CreateState<PlayerAttackState>();

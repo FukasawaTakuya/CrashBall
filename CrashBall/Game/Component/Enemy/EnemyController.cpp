@@ -38,12 +38,7 @@ EnemyController::EnemyController(IGameObject* gameObject)
  */
 void EnemyController::Awake()
 {
-	// 敵ステート用のコンテキスト
-	EnemyStateContext stateContext{
-			GetGameObject()->GetComponent<Transform>(),
-			GetGameObject()->GetComponent<Rigidbody>(),
-			this
-	};
+	m_stateMachine->ClearState();
 
 	// ステートの生成
 	m_stateMachine->CreateState<EnemyWanderState>();
@@ -57,9 +52,10 @@ void EnemyController::Awake()
 	m_modelRenderer = GetGameObject()->GetComponent<ModelRenderer>();
 	m_ballController = GetGameObject()->GetComponent<BallController>();
 
-	GetGameObject()->GetComponent<ModelRenderer>()->SetDiffuseColor(GetEnemyColor());
+	// ディヒューズ色の設定
+	m_modelRenderer->SetDiffuseColor(GetEnemyColor());
 
-	// イージングンの初期化
+	// イージングの初期化
 	using namespace DirectX::SimpleMath;
 	m_easeDiffuse.Initialize([&](const Color& start, const Color& end, float t) { return Color::Lerp(start, end, t); });
 	m_easeDiffuse.Set(

@@ -35,10 +35,6 @@ Collider::Collider(
 void Collider::Awake()
 {
 	m_transform = GetGameObject()->GetComponent<Transform>();
-
-	m_onCollisionEnterCmd = { [](Collider*) {} };
-	m_onCollisionStayCmd = { [](Collider*) {} };
-	m_onCollisionExitCmd = { [](Collider*) {} };
 }
 
 /**
@@ -119,4 +115,16 @@ bool Collider::IsCollideObject(Collider* collider) const
 bool Collider::IsNoneCollideObject()
 {
 	return m_collideObject.empty();
+}
+
+/**
+ * \brief 衝突時実行命令のクリア
+ * 
+ */
+void Collider::ClearCollisionCmd()
+{
+	m_onCollisionEnterCmd.clear();
+	m_onCollisionStayCmd.clear();
+	m_onCollisionExitCmd.clear();
+	m_collideObject.clear();
 }

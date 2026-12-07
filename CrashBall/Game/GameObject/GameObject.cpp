@@ -155,7 +155,6 @@ void GameObject::ReloadData()
 		{
 			m_data->get_to(*this);
 		}
-		Awake();
 	}
 
 	for (auto& child : m_children)

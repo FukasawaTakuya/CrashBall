@@ -86,8 +86,11 @@ void PlayerMoveState::Update(const GameContext& gameContext)
     // 地上にいる場合
     if (m_ballController->GetIsGround())
     {
-        m_rigidbody->Accel(playerController->GetCamera()->GetHorizontalRight() * moveValue.x * playerController->GetAcceleration());
-        m_rigidbody->Accel(playerController->GetCamera()->GetHorizontalForward() * moveValue.z * playerController->GetAcceleration());
+        // 入力方向に加速
+        m_rigidbody->Accel(playerController->GetCamera()->GetHorizontalRight() * 
+            moveValue.x * playerController->GetAcceleration());
+        m_rigidbody->Accel(playerController->GetCamera()->GetHorizontalForward() * 
+            moveValue.z * playerController->GetAcceleration());
     }
 
     // スペースキーが押されたとき攻撃が可能なら攻撃ステートに遷移
