@@ -22,7 +22,7 @@ private:
 
 	std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;	// スプライトバッチ
 
-	std::vector<TextRenderCommand> m_renderCommad;	// 描画命令コンテナ
+	std::vector<TextRenderCommand> m_renderCommand;	// 描画命令コンテナ
 
 	std::vector<TextRenderCommand> m_debugRenderCommad;	// デバッグ描画命令コンテナ
 
@@ -39,6 +39,7 @@ public:
 	// 操作
 public:
 
+	// 描画
 	void Render(DirectX::SpriteBatch* spriteBatch);
 
 	// 描画命令の登録
@@ -67,6 +68,12 @@ public:
 
 	// 取得/設定
 public:
+
+	// 描画命令の取得
+	const std::vector<TextRenderCommand>& GetRenderCommand() const override
+	{
+		return m_renderCommand;
+	}
 
 	// 内部実装
 private:

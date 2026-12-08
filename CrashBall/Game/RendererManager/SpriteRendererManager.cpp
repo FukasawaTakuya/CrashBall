@@ -27,13 +27,13 @@ SpriteRendererManager::~SpriteRendererManager()
 void SpriteRendererManager::Render(DirectX::SpriteBatch* spriteBatch)
 {
 	// 描画命令のソート
-	std::ranges::sort(m_renderCommad, 
+	std::ranges::sort(m_renderCommand, 
 		[](SpriteRenderCommand& cmd1, SpriteRenderCommand& cmd2)
 		{
 			return cmd1.layerDepth < cmd2.layerDepth;
 		});
 
-	for (auto& renderCommand : m_renderCommad)
+	for (auto& renderCommand : m_renderCommand)
 	{
 		if (renderCommand.pSprite == nullptr) continue;
 
@@ -107,7 +107,7 @@ void SpriteRendererManager::RegisterRenderCommand(
 	DirectX::SpriteEffects spriteEffects,
 	float layerDepth)
 {
-	m_renderCommad.emplace_back(
+	m_renderCommand.emplace_back(
 		pSprite, 
 		position,
 		srcRect,
@@ -121,7 +121,7 @@ void SpriteRendererManager::RegisterRenderCommand(
 
 void SpriteRendererManager::ClearRenderCommand()
 {
-	m_renderCommad.clear();
+	m_renderCommand.clear();
 }
 
 /**

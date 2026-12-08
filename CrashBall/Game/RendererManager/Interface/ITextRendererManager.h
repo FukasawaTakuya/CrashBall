@@ -2,6 +2,7 @@
 
 #include <string>
 #include <SimpleMath.h>
+#include <vector>
 
 struct TextRenderCommand
 {
@@ -14,7 +15,6 @@ struct TextRenderCommand
 	float layerDepth;						// 描画順
 	std::wstring text;						// テキスト
 };
-
 
 /**
  * \brief テキスト描画管理クラスのインターフェース
@@ -65,6 +65,9 @@ public:
 			std::format(fmt, std::forward<Args>(args)...)
 		);
 	}
+
+	// 描画命令の取得
+	virtual const std::vector<TextRenderCommand>& GetRenderCommand() const = 0;
 
 	// 内部実装
 private:

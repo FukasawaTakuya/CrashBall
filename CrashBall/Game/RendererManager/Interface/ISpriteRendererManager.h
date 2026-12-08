@@ -12,6 +12,7 @@
 #include <DirectXMath.h>
 #include <DirectXColors.h>
 #include <SpriteBatch.h>
+#include <vector>
 
 // •`‰æ–½—ß
 struct SpriteRenderCommand
@@ -69,9 +70,11 @@ public:
 		DirectX::SpriteEffects spriteEffects,
 		float layerDepth) = 0;
 
-
 	// æ“¾/İ’è
 public:
+
+	// •`‰æ–½—ß‚Ìæ“¾
+	virtual const std::vector<SpriteRenderCommand>& GetRenderCommand() const = 0;
 
 	// “à•”À‘•
 private:

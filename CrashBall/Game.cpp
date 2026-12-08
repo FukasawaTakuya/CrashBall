@@ -58,6 +58,7 @@ void Game::Initialize(HWND window, int width, int height)
     m_spriteRendererManager     = std::make_unique<SpriteRendererManager>();
     m_modelRendererManager      = std::make_unique<ModelRendererManager>();
     m_textRendererManager       = std::make_unique<TextRendererManager>();
+    m_uiRenderManager           = std::make_unique<UIRendererManager>();
     m_shaderManager             = std::make_unique<ShaderManager>();
     m_skyboxRenderManager       = std::make_unique<SkyboxRenderManager>();
 
@@ -317,6 +318,9 @@ void Game::Render()
     // ペイントテクスチャの描画
     m_paintTextrue->Draw(m_spriteBatch.get(), m_state.get());
 
+    // 描画命令の構築
+    m_uiRenderManager->BuildRenderCommand(m_spriteRendererManager.get(), m_textRendererManager.get());
+
     // 元のビューポート
     auto defaultViewport = m_deviceResources->GetScreenViewport();
     // 元のレンダーターゲット
@@ -390,14 +394,16 @@ void Game::DoRenderCommand(
 {
     DoRenderCommandNoneSprite(view, proj, context);
 
-    // スプライト関連描画開始
-    m_spriteBatch->Begin(SpriteSortMode_FrontToBack, m_state->AlphaBlend());
-    // スプライトの描画
-    m_spriteRendererManager->Render(m_spriteBatch.get());
-    // テキストの描画
-    m_textRendererManager->Render(m_spriteBatch.get());
-    // スプライト関連描画終了
-    m_spriteBatch->End();
+    //// スプライト関連描画開始
+    //m_spriteBatch->Begin(SpriteSortMode_FrontToBack, m_state->AlphaBlend());
+    //// スプライトの描画
+    //m_spriteRendererManager->Render(m_spriteBatch.get());
+    //// テキストの描画
+    //m_textRendererManager->Render(m_spriteBatch.get());
+    //// スプライト関連描画終了
+    //m_spriteBatch->End();
+
+    m_uiRenderManager->Render(m_spriteBatch.get(), m_state.get());
 }
 
 /**
@@ -458,6 +464,7 @@ void Game::Clear()
     m_primitiveRendererManager->ClearRenderCommand();
     m_spriteRendererManager->ClearRenderCommand();
     m_textRendererManager->ClearnRenderCommand();
+    m_uiRenderManager->ClearRenderCommnad();
     m_skyboxRenderManager->ClearRenderCommand();
 }
 #pragma endregion

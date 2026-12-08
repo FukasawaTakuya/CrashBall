@@ -37,11 +37,9 @@ TextRendererManager::~TextRendererManager()
 void TextRendererManager::Render(DirectX::SpriteBatch* spriteBatch)
 {
 	// テキスト描画
-	for (auto& renderCommand : m_renderCommad)
+	for (auto& renderCommand : m_renderCommand)
 	{
 		if (renderCommand.pSpriteFont == nullptr) continue;
-		if (renderCommand.color.w == 0.0f)
-			int x = 0;
 
 		renderCommand.pSpriteFont->DrawString(
 			spriteBatch,
@@ -94,7 +92,7 @@ void TextRendererManager::RegisterRenderCommand(
 	float layerDepth,
 	const std::wstring& text)
 {
-	m_renderCommad.emplace_back(
+	m_renderCommand.emplace_back(
 		pSpriteFont,
 		position,
 		color,
@@ -128,7 +126,7 @@ void TextRendererManager::DebugRender(
  */
 void TextRendererManager::ClearnRenderCommand()
 {
-	m_renderCommad.clear();
+	m_renderCommand.clear();
 	m_debugRenderCommad.clear();
 }
 

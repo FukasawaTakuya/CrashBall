@@ -424,6 +424,10 @@
     </ClInclude>
     <ClInclude Include="Game\RendererManager\SpriteRendererManager.h" />
     <ClInclude Include="Game\RendererManager\TextRendererManager.h" />
+    <ClInclude Include="Game\RendererManager\UIRendererManager.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
     <ClInclude Include="Game\RenderTexture\MyRenderTexture.h" />
     <ClInclude Include="Game\RenderTexture\RenderTexture.h">
       <SubType>
@@ -666,6 +670,7 @@
     <ClCompile Include="Game\RendererManager\SkyboxRenderManager.cpp" />
     <ClCompile Include="Game\RendererManager\SpriteRendererManager.cpp" />
     <ClCompile Include="Game\RendererManager\TextRendererManager.cpp" />
+    <ClCompile Include="Game\RendererManager\UIRendererManager.cpp" />
     <ClCompile Include="Game\RenderTexture\MyRenderTexture.cpp" />
     <ClCompile Include="Game\RenderTexture\RenderTextureManager.cpp" />
     <ClCompile Include="Game\ResourceManager\ModelManager.cpp" />

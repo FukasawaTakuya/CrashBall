@@ -17,6 +17,7 @@
 #include "Game/RendererManager/ModelRendererManager.h"
 #include "Game/RendererManager/SpriteRendererManager.h"
 #include "Game/RendererManager/TextRendererManager.h"
+#include "Game/RendererManager/UIRendererManager.h"
 #include "Game/RendererManager/SkyboxRenderManager.h"
 
 #include "Game/ResourceManager/ModelManager.h"
@@ -85,6 +86,7 @@ private:
     std::unique_ptr<PrimitiveRendererManager>   m_primitiveRendererManager;     // プリミティブ描画管理
     std::unique_ptr<SpriteRendererManager>      m_spriteRendererManager;        // スプライト描画管理
     std::unique_ptr<TextRendererManager>        m_textRendererManager;          // テキスト描画管理
+    std::unique_ptr<UIRendererManager>          m_uiRenderManager;              // UI描画管理
     std::unique_ptr<SkyboxRenderManager>        m_skyboxRenderManager;          // スカイボックス描画管理
 
     std::unique_ptr<SoundPlayer>                m_soundPlayer;                  // サウンド再生

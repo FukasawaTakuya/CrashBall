@@ -20,7 +20,7 @@ private:
 
 	std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;	// スプライトバッチ
 
-	std::vector<SpriteRenderCommand> m_renderCommad;		// 描画命令コンテナ
+	std::vector<SpriteRenderCommand> m_renderCommand;		// 描画命令コンテナ
 
 	// メンバ関数の宣言 -------------------------------------------------
 	// コンストラクタ/デストラクタ
@@ -70,6 +70,12 @@ public:
 
 	// 取得/設定
 public:
+
+	// 描画命令の取得
+	const std::vector<SpriteRenderCommand>& GetRenderCommand() const override
+	{
+		return m_renderCommand;
+	}
 
 	// 内部実装
 private:
