@@ -32,11 +32,13 @@ private:
 	float m_acceleration;	// 加速度 
 	float m_maxSpeed;		// 最大速度
 
-	const Transform* m_pEnemyTransform	= nullptr;	// 敵のトランスフォームコンポーネント
+	const Transform* m_targetEenmy	= nullptr;	// 敵のトランスフォームコンポーネント
 	const Camera*	 m_pCamera			= nullptr;	// カメラのポインタ
 	StageController* m_pStageController = nullptr;	// 面消費用
 
 	std::unique_ptr<StateMachine<PlayerController>> m_stateMachine;	// ステートマシン
+
+	std::array<Transform*, 3> m_pEnemyTransforms{ nullptr };
 
 	// プロパティの設定
 	BeginProperty()
@@ -45,9 +47,11 @@ private:
 		AddProperty(m_hitStopTime,			PropertyType::Float)
 		AddProperty(m_acceleration,			PropertyType::Float)
 		AddProperty(m_maxSpeed,				PropertyType::Float)
-		AddProperty(m_pEnemyTransform,		PropertyType::Component)
 		AddProperty(m_pCamera,				PropertyType::Component)
 		AddProperty(m_pStageController,		PropertyType::Component)
+		AddProperty(m_pEnemyTransforms[0],	PropertyType::Component)
+		AddProperty(m_pEnemyTransforms[1],	PropertyType::Component)
+		AddProperty(m_pEnemyTransforms[2],	PropertyType::Component)
 	EndProperty()
 
 	// コンポーネント名の設定
@@ -79,15 +83,20 @@ public:
 public:
 
 	// カメラのポインタの取得
-	const Camera* GetCamera() 
+	const Camera* GetCamera() const
 	{ 
 		return m_pCamera; 
 	}
 
 	// 敵のトランスフォームの取得
-	const Transform* GetEnemyTransform()
+	const Transform* GetTargetEnemyTransform() const
 	{ 
-		return m_pEnemyTransform; 
+		return m_targetEenmy; 
+	}
+
+	const std::array<Transform*, 3>& GetEnemyTransforms() const
+	{
+		return m_pEnemyTransforms;
 	}
 	
 	// 面消費インターフェースの取得
@@ -111,9 +120,9 @@ public:
 	void SetCamera(const Camera* pCamera) { m_pCamera = pCamera; }
 
 	// 敵のトランスフォームの設定
-	void SetEnemyTransform(Transform* enemyTransform)
+	void SetTargetEnemyTransform(Transform* enemyTransform)
 	{
-		m_pEnemyTransform = enemyTransform;
+		m_targetEenmy = enemyTransform;
 	}
 
 	// 内部実装

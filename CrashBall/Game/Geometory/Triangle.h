@@ -4,8 +4,6 @@
 #include "Plane.h"
 #include "Game/Component/Default/Collider/Sphere.h"
 
-using namespace nlohmann;
-
 /**
  * @brief ŽOŠpŒ`
  */

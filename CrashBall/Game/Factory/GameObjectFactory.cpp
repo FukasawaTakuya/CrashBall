@@ -65,8 +65,7 @@ std::unique_ptr<GameObject> GameObjectFactory::CreateObjectFromJson(
 	for (auto& jsonComp : data["components"])
 	{
 		auto compPtr = obj->AddComponent(
-			ComponentFactory::CreataFromJson(jsonComp["compName"], obj.get())
-		);
+			ComponentFactory::CreataFromJson(jsonComp["compName"], obj.get()));
 
 		jsonComp.get_to<Component>(*compPtr);
 

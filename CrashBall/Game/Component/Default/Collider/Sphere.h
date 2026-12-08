@@ -60,6 +60,9 @@ public:
 	// ”¼Œa‚Ìæ“¾
 	float GetRadius() const { return m_radius * m_transform->GetMaxScale(); }
 
+	// ’†S‚Ìæ“¾
+	DirectX::SimpleMath::Vector3 GetCenter() const { return m_transform->GetWorldPosition(); }
+
 	// ”¼Œa‚Ìİ’è
 	void SetRadius(float radius) { m_radius = radius; }
 

@@ -460,6 +460,7 @@ void DeviceResources::Present()
     {
         // Recommended to always use tearing if supported when using a sync interval of 0.
         hr = m_swapChain->Present(0, DXGI_PRESENT_ALLOW_TEARING);
+        //hr = m_swapChain->Present(1, 0);
     }
     else
     {

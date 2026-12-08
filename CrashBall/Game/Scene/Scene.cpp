@@ -92,6 +92,7 @@ Scene::Scene(IJsonDataManager* jsonDataManager)
 			{
 				// ID検索
 				auto it = components.find(*static_cast<int*>(prop.data));
+				int i = *static_cast<int*>(prop.data);
 				// 見つかれば設定
 				if (it != components.end())
 				{

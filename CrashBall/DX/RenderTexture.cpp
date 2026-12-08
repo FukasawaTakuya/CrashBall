@@ -137,7 +137,7 @@ void RenderTexture::SizeResources(size_t width, size_t height)
         m_device->CreateTexture2D(
             &depthDesc,
             nullptr,
-            m_depthStencilTexture.ReleaseAndGetAddressOf()));
+            m_depthStencilBuffer.ReleaseAndGetAddressOf()));
 
     // 深度ステンシルビュー
     D3D11_DEPTH_STENCIL_VIEW_DESC dsvDesc = {};
@@ -146,7 +146,7 @@ void RenderTexture::SizeResources(size_t width, size_t height)
     dsvDesc.Texture2D.MipSlice = 0;
     ThrowIfFailed(
         m_device->CreateDepthStencilView(
-            m_depthStencilTexture.Get(),
+            m_depthStencilBuffer.Get(),
             &dsvDesc,
         m_depthSetncilView.ReleaseAndGetAddressOf()));
 
@@ -157,7 +157,7 @@ void RenderTexture::SizeResources(size_t width, size_t height)
     srvDesc.Texture2D.MipLevels = 1;
     ThrowIfFailed(
         m_device->CreateShaderResourceView(
-        m_depthStencilTexture.Get(),
+        m_depthStencilBuffer.Get(),
         &srvDesc,
         m_depthStencilSrv.ReleaseAndGetAddressOf()));
 

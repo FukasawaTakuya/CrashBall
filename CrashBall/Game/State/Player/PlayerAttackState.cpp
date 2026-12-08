@@ -98,7 +98,7 @@ void PlayerAttackState::Update(const GameContext& gameContext)
 	{
 		// 攻撃方向
 		SimpleMath::Vector3 attackDirection
-			= playerController->GetEnemyTransform()->GetWorldPosition() - m_transform->GetWorldPosition();
+			= playerController->GetTargetEnemyTransform()->GetWorldPosition() - m_transform->GetWorldPosition();
 		attackDirection.Normalize();
 
 		// 速度の設定

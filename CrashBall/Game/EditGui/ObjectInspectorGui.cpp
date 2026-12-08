@@ -414,6 +414,8 @@ void ObjectInspectorGui::DrawComponent(const PropertyInfo& property)
 			// コンポーネントを検索して見つかれば割り当てる
 			*static_cast<Component**>(property.data) 
 			 = (*(GameObject**)payload->Data)->GetComponent(property.propTypeId);
+
+			OutputDebugStringA(std::format("{}", property.propTypeId.name()).c_str());
 		}
 	}
 }

@@ -34,6 +34,12 @@ MyModel::MyModel()
  * \param states コモンステート
  * \param vertexShader 頂点シェーダ
  * \param pixelShader ピクセルシェーダ
+ * \param lightDire ライト方向
+ * \param lightView ライトのビュー行列
+ * \param lightProj ライトのプロジェクション行列
+ * \param shadowMap シャドウマップ
+ * \param mask マスク
+ * \param states コモンステート
  * \param context デバイスコンテキスト
  */
 void MyModel::Draw(
@@ -173,7 +179,7 @@ void MyModel::Draw(
 /**
  * \brief モデルの作成
  * 
- * \param filepath
+ * \param filepath ファイルパス
  */
 void MyModel::Create(
 	ID3D11Device1* device,

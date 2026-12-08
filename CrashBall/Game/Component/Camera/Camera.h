@@ -122,6 +122,11 @@ public:
 		return right;
 	}
 
+	DirectX::SimpleMath::Matrix GetWorld() const
+	{
+		return m_transform->GetWorld();
+	}
+
 	// ビュー行列の設定
 	void SetView(const DirectX::SimpleMath::Matrix& view)
 	{

@@ -50,8 +50,6 @@ void EditButton::Update(
     // プレイモード切り替え
     if (ImGui::Button("Play"))
     {
-        //sceneEditer->Awake();
-        //sceneEditer->Start();
         m_editModeChanger->SetEditMode(false);
     }
 

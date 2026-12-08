@@ -49,6 +49,11 @@ void Plane::SetPlane(
 	SetPlane(normal, point1);
 }
 
+/**
+ * \brief 回転
+ * 
+ * \param rotate 回転行列
+ */
 void Plane::Rotate(DirectX::SimpleMath::Matrix rotate)
 {
 	// 平面情報の再定義
