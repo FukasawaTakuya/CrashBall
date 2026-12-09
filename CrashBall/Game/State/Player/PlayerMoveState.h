@@ -57,4 +57,7 @@ private:
 	// “à•”À‘•
 private:
 
+	// “G‚Ì’Tõ
+	void FindTargetEnemy();
+
 };

@@ -1,0 +1,100 @@
+{
+    "name": "Reticle",
+    "tag": "Default",
+    "id": 42,
+    "isActive": true,
+    "components": [
+        {
+            "compName": "RectTransform",
+            "id": 112,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "localPosition",
+                    "data": {
+                        "x": 0.0,
+                        "y": 0.0
+                    }
+                },
+                {
+                    "name": "localRotate",
+                    "data": 0.0
+                },
+                {
+                    "name": "localScale",
+                    "data": {
+                        "x": 0.6000000238418579,
+                        "y": 0.6000000238418579
+                    }
+                },
+                {
+                    "name": "origin",
+                    "data": 1
+                }
+            ]
+        },
+        {
+            "compName": "SpriteRenderer",
+            "id": 113,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "spriteKey",
+                    "data": "Reticle"
+                },
+                {
+                    "name": "pixelShaderKey",
+                    "data": "Sprite_PS"
+                },
+                {
+                    "name": "color",
+                    "data": {
+                        "a": 1.0,
+                        "b": 1.0,
+                        "g": 1.0,
+                        "r": 1.0
+                    }
+                },
+                {
+                    "name": "spriteScale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "name": "layerDepth",
+                    "data": 0.0
+                },
+                {
+                    "name": "fillOrigin",
+                    "data": 3
+                },
+                {
+                    "name": "fillAmount",
+                    "data": 1.0
+                },
+                {
+                    "name": "spriteEffects",
+                    "data": 0
+                }
+            ]
+        },
+        {
+            "compName": "ReticleController",
+            "id": 114,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "pPlayerController",
+                    "data": 59
+                },
+                {
+                    "name": "pCamera",
+                    "data": 74
+                }
+            ]
+        }
+    ],
+    "children": null
+}

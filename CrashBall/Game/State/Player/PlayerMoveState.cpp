@@ -76,6 +76,12 @@ void PlayerMoveState::Update(const GameContext& gameContext)
     // プレイヤー操作コンポーネント
     PlayerController* playerController = m_owner;
 
+    if (!m_playerStatusController->GetGoAttack())
+    {
+        // 敵の探索
+        FindTargetEnemy();
+    }
+
     SimpleMath::Vector3 moveValue = SimpleMath::Vector3(
         Input::GetInputState(InputAction::MoveX).value,
         0.0f,
@@ -97,41 +103,6 @@ void PlayerMoveState::Update(const GameContext& gameContext)
     if (Input::GetInputState(InputAction::Attack).isTrigger &&
         m_playerStatusController->GetCanAttack() && !m_playerStatusController->GetGoAttack())
     {
-        playerController->SetTargetEnemyTransform(nullptr);
-
-        // カメラ
-        const Camera* camera = playerController->GetCamera();
-        // 位置
-        SimpleMath::Vector3 position = m_owner->GetGameObject()->
-            GetComponent<Transform>()->GetWorldPosition();
-        // 敵との距離
-        float distanceSquared = 10000.0f;
-        // 敵が視界内にいるか判定
-        for (auto enemyTransform : playerController->GetEnemyTransforms())
-        {
-            if (enemyTransform == nullptr) continue;
-
-            BoundingFrustum frustum;
-            BoundingSphere sphere;
-
-            // 半径の設定
-            sphere.Radius = enemyTransform->GetGameObject()->GetComponent<Sphere>()->GetRadius();
-            // 位置の設定
-            sphere.Center = enemyTransform->GetWorldPosition();
-
-            // 視錐台
-            BoundingFrustum::CreateFromMatrix(frustum, camera->GetProj(), true);
-            frustum.Transform(frustum, camera->GetView().Invert());
-
-            float distSquared = (position - enemyTransform->GetWorldPosition()).LengthSquared();
-            // 敵が視錐台内にいるか判定
-            if (frustum.Contains(sphere) && distanceSquared > distSquared)
-            {
-                playerController->SetTargetEnemyTransform(enemyTransform);
-                distanceSquared = distSquared;
-            }
-        }
-
         if (playerController->GetTargetEnemyTransform())
         {
             // 面消費
@@ -180,4 +151,49 @@ void PlayerMoveState::Update(const GameContext& gameContext)
  */
 void PlayerMoveState::OnExit()
 {
+}
+
+/**
+ * \brief 敵の探索
+ * 
+ */
+void PlayerMoveState::FindTargetEnemy()
+{
+    // プレイヤー操作コンポーネント
+    PlayerController* playerController = m_owner;
+
+    playerController->SetTargetEnemyTransform(nullptr);
+
+    // カメラ
+    const Camera* camera = playerController->GetCamera();
+    // 位置
+    SimpleMath::Vector3 position = m_owner->GetGameObject()->
+        GetComponent<Transform>()->GetWorldPosition();
+    // 敵との距離
+    float distanceSquared = 10000.0f;
+    // 敵が視界内にいるか判定
+    for (auto enemyTransform : playerController->GetEnemyTransforms())
+    {
+        if (enemyTransform == nullptr) continue;
+
+        BoundingFrustum frustum;
+        BoundingSphere sphere;
+
+        // 半径の設定
+        sphere.Radius = enemyTransform->GetGameObject()->GetComponent<Sphere>()->GetRadius();
+        // 位置の設定
+        sphere.Center = enemyTransform->GetWorldPosition();
+
+        // 視錐台
+        BoundingFrustum::CreateFromMatrix(frustum, camera->GetProj(), true);
+        frustum.Transform(frustum, camera->GetView().Invert());
+
+        float distSquared = (position - enemyTransform->GetWorldPosition()).LengthSquared();
+        // 敵が視錐台内にいるか判定
+        if (frustum.Contains(sphere) && distanceSquared > distSquared)
+        {
+            playerController->SetTargetEnemyTransform(enemyTransform);
+            distanceSquared = distSquared;
+        }
+    }
 }
