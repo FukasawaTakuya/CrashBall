@@ -38,7 +38,7 @@ private:
 
 	std::unique_ptr<StateMachine<PlayerController>> m_stateMachine;	// ステートマシン
 
-	std::array<Transform*, 3> m_pEnemyTransforms{ nullptr };
+	std::array<GameObject*, 3> m_pEnemies{ nullptr };
 
 	// プロパティの設定
 	BeginProperty()
@@ -49,9 +49,9 @@ private:
 		AddProperty(m_maxSpeed,				PropertyType::Float)
 		AddProperty(m_pCamera,				PropertyType::Component)
 		AddProperty(m_pStageController,		PropertyType::Component)
-		AddProperty(m_pEnemyTransforms[0],	PropertyType::Component)
-		AddProperty(m_pEnemyTransforms[1],	PropertyType::Component)
-		AddProperty(m_pEnemyTransforms[2],	PropertyType::Component)
+		AddProperty(m_pEnemies[0],			PropertyType::GameObject)
+		AddProperty(m_pEnemies[1],			PropertyType::GameObject)
+		AddProperty(m_pEnemies[2],			PropertyType::GameObject)
 	EndProperty()
 
 	// コンポーネント名の設定
@@ -94,9 +94,9 @@ public:
 		return m_targetEenmy; 
 	}
 
-	const std::array<Transform*, 3>& GetEnemyTransforms() const
+	const std::array<GameObject*, 3>& GetEnemies() const
 	{
-		return m_pEnemyTransforms;
+		return m_pEnemies;
 	}
 	
 	// 面消費インターフェースの取得

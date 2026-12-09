@@ -97,9 +97,15 @@ void PlayerMoveState::Update(const GameContext& gameContext)
             moveValue.x * playerController->GetAcceleration());
         m_rigidbody->Accel(playerController->GetCamera()->GetHorizontalForward() * 
             moveValue.z * playerController->GetAcceleration());
+
+        if (Input::GetKeyTrigger(Keyboard::LeftShift))
+        {
+            m_rigidbody->AddVelocity(
+                SimpleMath::Vector3(0.0f, 16.0f, 0.0f));
+        }
     }
 
-    // スペースキーが押されたとき攻撃が可能なら攻撃ステートに遷移
+    // 攻撃ボタンが押されたとき攻撃が可能なら攻撃ステートに遷移
     if (Input::GetInputState(InputAction::Attack).isTrigger &&
         m_playerStatusController->GetCanAttack() && !m_playerStatusController->GetGoAttack())
     {
@@ -118,6 +124,7 @@ void PlayerMoveState::Update(const GameContext& gameContext)
             m_playerStatusController->SetGoAttack(true);
         }
     }
+
 
     // アンビエントカラーの設定
     m_easeDiffuse.DoEase(Time::GetElapsedTime());
@@ -172,15 +179,18 @@ void PlayerMoveState::FindTargetEnemy()
     // 敵との距離
     float distanceSquared = 10000.0f;
     // 敵が視界内にいるか判定
-    for (auto enemyTransform : playerController->GetEnemyTransforms())
+    for (auto enemy : playerController->GetEnemies())
     {
-        if (enemyTransform == nullptr) continue;
+        if (enemy == nullptr) continue;
 
         BoundingFrustum frustum;
         BoundingSphere sphere;
 
+        // 敵のトランスフォーム
+        Transform* enemyTransform = enemy->GetComponent<Transform>();
+
         // 半径の設定
-        sphere.Radius = enemyTransform->GetGameObject()->GetComponent<Sphere>()->GetRadius();
+        sphere.Radius = enemy->GetComponent<Sphere>()->GetRadius();
         // 位置の設定
         sphere.Center = enemyTransform->GetWorldPosition();
 
@@ -188,6 +198,7 @@ void PlayerMoveState::FindTargetEnemy()
         BoundingFrustum::CreateFromMatrix(frustum, camera->GetProj(), true);
         frustum.Transform(frustum, camera->GetView().Invert());
 
+        // 距離
         float distSquared = (position - enemyTransform->GetWorldPosition()).LengthSquared();
         // 敵が視錐台内にいるか判定
         if (frustum.Contains(sphere) && distanceSquared > distSquared)

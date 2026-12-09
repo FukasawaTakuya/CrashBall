@@ -412,7 +412,7 @@ void Collision::ResolveCollision(CollisionInfo collisionInfo)
 		float overlap = resolve.overlap;
 
 		// 座標の補正
-		transform1->Translate(direction * overlap * isDynamic1 / dynamicSum);
+		transform1->Translate( direction * overlap * isDynamic1 / dynamicSum);
 		transform2->Translate(-direction * overlap * isDynamic2 / dynamicSum);
 
 		// 速度の補正
@@ -420,23 +420,46 @@ void Collision::ResolveCollision(CollisionInfo collisionInfo)
 		SimpleMath::Vector3 vn2;
 		SimpleMath::Vector3 vt1;
 		SimpleMath::Vector3 vt2;
+
+		// 速度方向
+		SimpleMath::Vector3 vdirection;
+
+		// 速度修正を行うかどうか
+		bool isVecosityResolve = false;
+
 		if (rigidbody1 != nullptr)
 		{
 			vn1 = rigidbody1->GetVelocity().Dot(direction) * direction;
 			vt1 = rigidbody1->GetVelocity() - vn1;
+
+			// 補正方向と速度方向が反対なら補正する
+			SimpleMath::Vector3 vdirection = XMVector3Normalize(rigidbody1->GetVelocity());
+			isVecosityResolve = 
+				 vdirection.Dot(direction) < 0.0f &&
+				(vdirection - direction).Length() > 1.5f;
 		}
 		if (rigidbody2 != nullptr)
 		{
 			vn2 = rigidbody2->GetVelocity().Dot(direction) * direction;
 			vt2 = rigidbody2->GetVelocity() - vn2;
+
+			// 補正方向と速度方向が反対なら補正する
+			SimpleMath::Vector3 vdirection = XMVector3Normalize(rigidbody2->GetVelocity());
+			isVecosityResolve = 
+				 vdirection.Dot(-direction) < 0.0f &&
+				(vdirection - -direction).Length() > 1.5f;
 		}
-		if (rigidbody1)
+
+		if (isVecosityResolve)
 		{
-			rigidbody1->SetVelocity(vn2 + vt1);
-		}
-		if (rigidbody2)
-		{
-			rigidbody2->SetVelocity(vn1 + vt2);
+			if (rigidbody1)
+			{
+				rigidbody1->SetVelocity(vn2 + vt1);
+			}
+			if (rigidbody2)
+			{
+				rigidbody2->SetVelocity(vn1 + vt2);
+			}
 		}
 	}
 }
