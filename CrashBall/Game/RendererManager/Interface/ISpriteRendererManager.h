@@ -14,10 +14,13 @@
 #include <SpriteBatch.h>
 #include <vector>
 
+#include "Game/Shader/Shader.h"
+
 // 描画命令
 struct SpriteRenderCommand
 {
 	ID3D11ShaderResourceView* pSprite;		// スプライト
+	Shader* pixelShader;					// ピクセルシェーダー
 	DirectX::SimpleMath::Vector2 position;	// 描画位置
 	RECT srcRect;							// 切り取り領域
 	DirectX::SimpleMath::Color color;		// 色
@@ -50,6 +53,7 @@ public:
 	// 描画命令の登録
 	virtual void RegisterRenderCommand(
 		ID3D11ShaderResourceView* pSprite,
+		Shader* pixelShader,
 		const DirectX::SimpleMath::Vector2& position,
 		const RECT& srcRect,
 		const DirectX::SimpleMath::Color& color,
@@ -61,6 +65,7 @@ public:
 
 	virtual void RegisterRenderCommand(
 		ID3D11ShaderResourceView* pSprite,
+		Shader* pixelShader,
 		const DirectX::SimpleMath::Vector2& position,
 		const RECT& srcRect,
 		const DirectX::SimpleMath::Color& color,

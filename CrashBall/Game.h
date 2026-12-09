@@ -64,7 +64,7 @@ private:
     DX::StepTimer                           m_timer;
 
     
-    std::unique_ptr<DirectX::CommonStates> m_state; // コモンステート
+    std::unique_ptr<DirectX::CommonStates> m_states; // コモンステート
 
     std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;  // スプライトバッチ
 

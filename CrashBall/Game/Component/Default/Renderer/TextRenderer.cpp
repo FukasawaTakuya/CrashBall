@@ -13,6 +13,7 @@ RegisterComponent(TextRenderer)
  */
 TextRenderer::TextRenderer(IGameObject* gameObject)
 	: Component(gameObject)
+	, m_pixelShader(std::make_unique<Shader>())
 {
 }
 
@@ -35,6 +36,7 @@ void TextRenderer::Render(const RenderContext& renderContext)
 	// 描画命令の登録
 	renderContext.textRendererManager->RegisterRenderCommand(
 		m_pSpriteFont,
+		m_pixelShader.get(),
 		m_rectTransform->GetWorldPosition(),
 		m_color,
 		m_rectTransform->GetWorldRotate(),

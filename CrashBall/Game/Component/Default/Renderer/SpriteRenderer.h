@@ -14,6 +14,8 @@
 #include "Game/Context/RenderContext.h"
 #include "Game/Context/ResourceContext.h"
 
+#include "Game/Shader/Shader.h"
+
  // 切り取りの基準位置
 enum class FillOrigin
 {
@@ -70,19 +72,23 @@ private:
 	float m_fillAmount						   = 1.0f;								// 切り取り量
 	DirectX::SpriteEffects m_spriteEffects = DirectX::SpriteEffects::SpriteEffects_None;// 反転するか
 
-	std::string m_spriteKey;	// スプライトのキー
+	std::unique_ptr<Shader> m_pixelShader;	// ピクセルシェーダー
+
+	std::string m_spriteKey;		// スプライトのキー
+	std::string m_pixelShaderKey;	// シェーダーのキー
 
 	RectTransform* m_rectTransform = nullptr;	// トランスフォームのキャッシュ
 
 	// プロパティの設定
 	BeginProperty()
-		AddProperty(m_spriteKey, PropertyType::String)
-		AddProperty(m_color, PropertyType::Color)
-		AddProperty(m_spriteScale, PropertyType::Vector2)
-		AddProperty(m_layerDepth, PropertyType::Float)
-		AddProperty(m_fillOrigin, PropertyType::Enum)
-		AddProperty(m_fillAmount, PropertyType::Slider)
-		AddProperty(m_spriteEffects, PropertyType::Enum)
+		AddProperty(m_spriteKey,		PropertyType::String)
+		AddProperty(m_pixelShaderKey,	PropertyType::String)
+		AddProperty(m_color,			PropertyType::Color)
+		AddProperty(m_spriteScale,		PropertyType::Vector2)
+		AddProperty(m_layerDepth,		PropertyType::Float)
+		AddProperty(m_fillOrigin,		PropertyType::Enum)
+		AddProperty(m_fillAmount,		PropertyType::Slider)
+		AddProperty(m_spriteEffects,	PropertyType::Enum)
 	EndProperty()
 
 	// コンポーネント名の設定
@@ -113,12 +119,16 @@ public:
 	{
 		const SpriteInfo* spriteInfo = resourceContext.spriteManager->GetSpriteInfo(m_spriteKey);
 
+		// スプライトの設定
 		if (spriteInfo != nullptr)
 		{
 			m_sprite = spriteInfo->sprite.Get();
 			m_width = spriteInfo->width;
 			m_height = spriteInfo->height;
 		}
+
+		// シェーダーの設定
+		m_pixelShader->SetShader(resourceContext.shaderManager->GetShaderInfo(m_pixelShaderKey));
 	}
 
 	// 取得/設定

@@ -43,6 +43,10 @@
                     "data": "Title"
                 },
                 {
+                    "name": "pixelShaderKey",
+                    "data": "Gauge_PS"
+                },
+                {
                     "name": "color",
                     "data": {
                         "a": 1.0,

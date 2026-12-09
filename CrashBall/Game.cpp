@@ -316,10 +316,12 @@ void Game::Render()
 #endif // !NDEBUG
 
     // ペイントテクスチャの描画
-    m_paintTextrue->Draw(m_spriteBatch.get(), m_state.get());
+    m_paintTextrue->Draw(m_spriteBatch.get(), m_states.get());
 
     // 描画命令の構築
-    m_uiRenderManager->BuildRenderCommand(m_spriteRendererManager.get(), m_textRendererManager.get());
+    m_uiRenderManager->BuildRenderCommand(
+        m_spriteRendererManager.get(), 
+        m_textRendererManager.get());
 
     // 元のビューポート
     auto defaultViewport = m_deviceResources->GetScreenViewport();
@@ -345,7 +347,7 @@ void Game::Render()
     SimpleMath::Matrix debugProj = m_gameViewTexture->GetCamera()->GetProj();
 
     // マスクの描画
-    m_modelRendererManager->RenderMask(context, m_state.get(), gameView, gameProj);
+    m_modelRendererManager->RenderMask(context, m_states.get(), gameView, gameProj);
 
     // エディタが有効なら
     if (m_editGuiManager->GetIsActive())
@@ -394,16 +396,8 @@ void Game::DoRenderCommand(
 {
     DoRenderCommandNoneSprite(view, proj, context);
 
-    //// スプライト関連描画開始
-    //m_spriteBatch->Begin(SpriteSortMode_FrontToBack, m_state->AlphaBlend());
-    //// スプライトの描画
-    //m_spriteRendererManager->Render(m_spriteBatch.get());
-    //// テキストの描画
-    //m_textRendererManager->Render(m_spriteBatch.get());
-    //// スプライト関連描画終了
-    //m_spriteBatch->End();
-
-    m_uiRenderManager->Render(m_spriteBatch.get(), m_state.get());
+    // UI描画
+    m_uiRenderManager->Render(context, m_spriteBatch.get(), m_states.get());
 }
 
 /**
@@ -420,16 +414,16 @@ void Game::DoRenderCommandNoneSprite(
     bool isDepth)
 {
     // プリミティブの描画
-    m_primitiveRendererManager->Render(context, m_state.get(), view, proj);
+    m_primitiveRendererManager->Render(context, m_states.get(), view, proj);
     if (isDepth)
     {
         // 深度のみの描画
-        m_modelRendererManager->RenderDepth(context, m_state.get(), view, proj);
+        m_modelRendererManager->RenderDepth(context, m_states.get(), view, proj);
     }
     else
     {
         // モデルの描画
-        m_modelRendererManager->Render(context, m_state.get(), view, proj,
+        m_modelRendererManager->Render(context, m_states.get(), view, proj,
             m_shadowMapManager->GetLightDirection(),
             m_shadowMapManager->GetView(),
             m_shadowMapManager->GetProj(),
@@ -532,7 +526,7 @@ void Game::CreateDeviceDependentResources()
     auto context = m_deviceResources->GetD3DDeviceContext();
 
     // コモンステートの作成
-    m_state = std::make_unique<DirectX::CommonStates>(device);
+    m_states = std::make_unique<DirectX::CommonStates>(device);
     // スプライトバッチの作成
     m_spriteBatch = std::make_unique<SpriteBatch>(context);
 
@@ -547,7 +541,7 @@ void Game::CreateDeviceDependentResources()
     m_sceneManager->CreateDeviceResources();
 
     // 描画管理オブジェクトの初期化
-    m_primitiveRendererManager->Create(device, context, m_state.get());
+    m_primitiveRendererManager->Create(device, context, m_states.get());
     m_spriteRendererManager->Create(context);
     m_textRendererManager->Create(device, context);
 
@@ -561,7 +555,7 @@ void Game::CreateDeviceDependentResources()
     m_paintTextrue->SetInkSpirte(inkSprite->sprite.Get(), inkSprite->width, inkSprite->height);
     m_paintTextrue->SetContext(context);
     m_paintTextrue->SetShader(m_shaderManager.get());
-    m_paintTextrue->CreateBlendState(m_state.get(), device);
+    m_paintTextrue->CreateBlendState(m_states.get(), device);
  }
 
 // Allocate all memory resources that change on a window SizeChanged event.

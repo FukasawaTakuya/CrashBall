@@ -45,6 +45,7 @@ public:
 	// 描画命令の登録
 	void RegisterRenderCommand(
 		DirectX::SpriteFont* pSpriteFont,
+		Shader* pixelShader,
 		const DirectX::SimpleMath::Vector2& position,
 		const DirectX::SimpleMath::Color& color,
 		float rotate,

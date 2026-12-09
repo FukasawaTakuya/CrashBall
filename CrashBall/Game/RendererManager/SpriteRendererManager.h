@@ -41,6 +41,7 @@ public:
 	// •`‰æ–½—ß‚Ì“o˜^
 	void RegisterRenderCommand(
 		ID3D11ShaderResourceView* pSprite,
+		Shader* pixelShader,
 		const DirectX::SimpleMath::Vector2& position,
 		const RECT& srcRect,
 		const DirectX::SimpleMath::Color& color,
@@ -53,6 +54,7 @@ public:
 	// •`‰æ–½—ß‚Ì“o˜^
 	void RegisterRenderCommand(
 		ID3D11ShaderResourceView* pSprite,
+		Shader* pixelShader,
 		const DirectX::SimpleMath::Vector2& position,
 		const RECT& srcRect,
 		const DirectX::SimpleMath::Color& color,

@@ -7,6 +7,8 @@
 
 #include "ImGui/imgui_impl_win32.h"
 
+#include "Game/Framework/Time.h"
+
 using namespace DirectX;
 
 #ifdef __clang__
@@ -113,6 +115,12 @@ int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, 
         else
         {
             g_game->Tick();
+
+#ifndef NDEBUG
+            SetWindowTextW(GetForegroundWindow(), 
+                std::format(L"Crash&Paint FPS : {}", Time::GetFPS()).c_str());
+#endif // !NDEBUG
+
         }
     }
 

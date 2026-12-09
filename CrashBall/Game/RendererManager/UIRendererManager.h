@@ -26,6 +26,7 @@ struct UIRenderCommand
 	DirectX::SpriteFont* pSpriteFont;		// スプライトフォント
 	std::wstring text;						// テキスト
 	// 共通
+	Shader* pixelShader;					// ピクセルシェーダー
 	DirectX::SimpleMath::Vector2 position;	// 描画位置
 	DirectX::SimpleMath::Color color;		// 色
 	float rotate;							// 回転
@@ -65,6 +66,7 @@ public:
 
 	// 描画
 	void Render(
+		ID3D11DeviceContext1* context,
 		DirectX::SpriteBatch* spriteBatch,
 		DirectX::CommonStates* states);
 

@@ -1,0 +1,18 @@
+
+Texture2D<float4> Texture : register(t0);
+sampler TextureSampler : register(s0);
+
+RWTexture2D<uint> TimeTexture : register(u0);
+
+struct PSInput
+{
+    float4 color : COLOR0;
+    float2 texCoord : TEXCOORD0;
+};
+
+float4 main(PSInput pin) : SV_Target0
+{
+    float4 pout = Texture.Sample(TextureSampler, pin.texCoord) * pin.color;
+    
+    return pout;
+}

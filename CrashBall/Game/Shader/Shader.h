@@ -23,7 +23,7 @@ class  Shader {
 private:
 
 	ShaderVariant m_shader;										// シェーダー
-	ID3DBlob* m_blob;											// バイナリ情報
+	ID3DBlob* m_blob = nullptr;									// バイナリ情報
 	std::vector<ConstantBufferPtr> m_constantBuffer;			// 定数バッファ
 	std::vector<ShaderTextrueResource> m_shaderTextrueInfo;			// シェーダに渡すテクスチャ情報
 	std::vector<RWStructuredBufferResourcePtr> m_rwStructuredBuffer;	// 書き込み可能構造化バッファ情報
@@ -67,6 +67,11 @@ public:
 	// CPU側のUAVデータの格納先の設定
 	void SetCpuData(const std::string& uavName, void* cpudata);
 
+	// 実体を持っているかどうか
+	bool IsHasShader()
+	{
+		return m_blob != nullptr;
+	}
 
 	// 取得/設定
 public:

@@ -75,6 +75,7 @@ void TextRendererManager::Render(DirectX::SpriteBatch* spriteBatch)
  * \brief 描画命令の登録
  * 
  * \param position 描画位置
+ * \param pixelShader ピクセルシェーダー
  * \param color 色
  * \param rotate 回転
  * \param scale スケール
@@ -84,6 +85,7 @@ void TextRendererManager::Render(DirectX::SpriteBatch* spriteBatch)
  */
 void TextRendererManager::RegisterRenderCommand(
 	DirectX::SpriteFont* pSpriteFont,
+	Shader* pixelShader,
 	const DirectX::SimpleMath::Vector2& position,
 	const DirectX::SimpleMath::Color& color,
 	float rotate,
@@ -94,6 +96,7 @@ void TextRendererManager::RegisterRenderCommand(
 {
 	m_renderCommand.emplace_back(
 		pSpriteFont,
+		pixelShader,
 		position,
 		color,
 		rotate,
@@ -110,6 +113,7 @@ void TextRendererManager::DebugRender(
 {
 	m_debugRenderCommad.emplace_back(
 		m_debugFont.get(),
+		nullptr,
 		position,
 		DirectX::SimpleMath::Color(1.0f, 1.0f, 1.0f, 1.0f),
 		0.0f,

@@ -21,6 +21,7 @@ RegisterComponent(SpriteRenderer)
  */
 SpriteRenderer::SpriteRenderer(IGameObject* gameObject)
 	: Component(gameObject)
+	, m_pixelShader(std::make_unique<Shader>())
 {
 }
 
@@ -75,6 +76,7 @@ void SpriteRenderer::Render(const RenderContext& renderContext)
 	// 描画命令の登録
 	renderContext.spriteRendererManager->RegisterRenderCommand(
 		m_sprite,
+		m_pixelShader.get(),
 		position,
 		srcRect,
 		color,

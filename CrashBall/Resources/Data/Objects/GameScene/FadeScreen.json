@@ -43,6 +43,10 @@
                     "data": "Screen"
                 },
                 {
+                    "name": "pixelShaderKey",
+                    "data": "Sprite_PS"
+                },
+                {
                     "name": "color",
                     "data": {
                         "a": 1.0,

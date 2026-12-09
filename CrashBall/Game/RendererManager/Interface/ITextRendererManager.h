@@ -3,10 +3,12 @@
 #include <string>
 #include <SimpleMath.h>
 #include <vector>
+#include "Game/Shader/Shader.h"
 
 struct TextRenderCommand
 {
 	DirectX::SpriteFont* pSpriteFont;		// スプライトフォント
+	Shader* pixelShader;					// ピクセルシェーダー
 	DirectX::SimpleMath::Vector2 position;	// 描画位置
 	DirectX::SimpleMath::Color color;		// 色
 	float rotate;							// 回転
@@ -40,6 +42,7 @@ public:
 	// 描画命令の登録
 	virtual void RegisterRenderCommand(
 		DirectX::SpriteFont* pSpriteFont,
+		Shader* pixelShader,
 		const DirectX::SimpleMath::Vector2& position,
 		const DirectX::SimpleMath::Color& color,
 		float rotate,

@@ -30,18 +30,21 @@ private:
 	float m_height = 0.0f;											// 縦幅
 	float m_layerDepth = 0.0f;										// 描画順
 
-	std::string m_fontKey;	// スプライトフォントのキー
+	std::unique_ptr<Shader> m_pixelShader;	// ピクセルシェーダー
+
+	std::string m_fontKey;			// スプライトフォントのキー
+	std::string m_pixelShaderKey;	// シェーダーのキー
 
 	RectTransform* m_rectTransform = nullptr;	// トランスフォームのキャッシュ
-		
 
 	// プロパティの設定
 	BeginProperty()
-		AddProperty(m_text, PropertyType::String)
-		AddProperty(m_color, PropertyType::Color)
-		AddProperty(m_fontScale, PropertyType::Float)
-		AddProperty(m_layerDepth, PropertyType::Float)
-		AddProperty(m_fontKey, PropertyType::String)
+		AddProperty(m_text,				PropertyType::String)
+		AddProperty(m_pixelShaderKey,	PropertyType::String)
+		AddProperty(m_color,			PropertyType::Color)
+		AddProperty(m_fontScale,		PropertyType::Float)
+		AddProperty(m_layerDepth,		PropertyType::Float)
+		AddProperty(m_fontKey,			PropertyType::String)
 	EndProperty()
 
 	// コンポーネント名の設定
@@ -74,6 +77,9 @@ public:
 
 		// テキストサイズを求める
 		CalcTextSize();
+
+		// シェーダーの設定
+		m_pixelShader->SetShader(resourceContext.shaderManager->GetShaderInfo(m_pixelShaderKey));
 	}
 
 	// 取得/設定

@@ -43,6 +43,10 @@
                     "data": "Time:108.9"
                 },
                 {
+                    "name": "pixelShaderKey",
+                    "data": "Sprite_PS"
+                },
+                {
                     "name": "color",
                     "data": {
                         "a": 1.0,
@@ -84,6 +88,10 @@
                 {
                     "name": "spriteKey",
                     "data": "Button"
+                },
+                {
+                    "name": "pixelShaderKey",
+                    "data": "Sprite_PS"
                 },
                 {
                     "name": "color",

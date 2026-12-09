@@ -651,6 +651,7 @@
     <ClInclude Include="Game\Component\Default\Renderer\MaskRenderer.h">
       <Filter>Game\Component\Default\Renderer</Filter>
     </ClInclude>
+    <ClInclude Include="Game\RendererManager\UIRendererManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
@@ -982,6 +983,7 @@
     <ClCompile Include="Game\Component\Default\Renderer\MaskRenderer.cpp">
       <Filter>Game\Component\Default\Renderer</Filter>
     </ClCompile>
+    <ClCompile Include="Game\RendererManager\UIRendererManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="resource.rc" />
@@ -1037,6 +1039,10 @@
       <Filter>Shader</Filter>
     </FxCompile>
     <FxCompile Include="Shader\Depth_PS.hlsl">
+      <Filter>Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\Gauge_PS.hlsl" />
+    <FxCompile Include="Shader\Sprite_PS.hlsl">
       <Filter>Shader</Filter>
     </FxCompile>
   </ItemGroup>

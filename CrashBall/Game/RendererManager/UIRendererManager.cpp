@@ -31,14 +31,30 @@ UIRendererManager::~UIRendererManager()
 
 /**
  * \brief 描画
- * 
+ * \param context コンテキスト
  * \param spriteBatch スプライトバッチ
+ * \param states コモンステート
  */
 void UIRendererManager::Render(
+	ID3D11DeviceContext1* context,
 	DirectX::SpriteBatch* spriteBatch,
 	DirectX::CommonStates* states)
 {
-	spriteBatch->Begin(DX11::SpriteSortMode_Immediate, states->AlphaBlend());
+	Shader* pixelShader = nullptr;
+
+	spriteBatch->Begin(
+		DX11::SpriteSortMode_Immediate, 
+		states->AlphaBlend(),
+		nullptr,
+		nullptr,
+		nullptr,
+		[&pixelShader, &context]()
+		{
+			//if (pixelShader != nullptr && pixelShader->IsHasShader())
+			//{
+			//	pixelShader->Bind(context);
+			//}
+		});
 
 	for (auto& renderCommand : m_renderCommand)
 	{
@@ -46,6 +62,11 @@ void UIRendererManager::Render(
 		if (renderCommand.type == RenderType::Sprite)
 		{
 			if (renderCommand.pSprite == nullptr) continue;
+
+			if (renderCommand.pixelShader->IsHasShader())
+			{
+				renderCommand.pixelShader->Bind(context);
+			}
 
 			spriteBatch->Draw(
 				renderCommand.pSprite,
@@ -61,23 +82,24 @@ void UIRendererManager::Render(
 		}
 		else if (renderCommand.type == RenderType::Text)
 		{
-			// テキスト描画
-			for (auto& renderCommand : m_renderCommand)
-			{
-				if (renderCommand.pSpriteFont == nullptr) continue;
+			if (renderCommand.pSpriteFont == nullptr) continue;
 
-				renderCommand.pSpriteFont->DrawString(
-					spriteBatch,
-					renderCommand.text.c_str(),
-					renderCommand.position * Screen::GetScreenRate(),
-					renderCommand.color.ToVector4(),
-					renderCommand.rotate,
-					renderCommand.origin,
-					renderCommand.scale * Screen::GetScreenRate(),
-					SpriteEffects_None,
-					renderCommand.layerDepth
-				);
+			if (renderCommand.pixelShader->IsHasShader())
+			{
+				renderCommand.pixelShader->Bind(context);
 			}
+
+			renderCommand.pSpriteFont->DrawString(
+				spriteBatch,
+				renderCommand.text.c_str(),
+				renderCommand.position * Screen::GetScreenRate(),
+				renderCommand.color.ToVector4(),
+				renderCommand.rotate,
+				renderCommand.origin,
+				renderCommand.scale * Screen::GetScreenRate(),
+				SpriteEffects_None,
+				renderCommand.layerDepth
+			);
 		}
 	}
 
@@ -101,6 +123,7 @@ void UIRendererManager::BuildRenderCommand(
 			renderCmd.srcRect,
 			nullptr,
 			L"",
+			renderCmd.pixelShader,
 			renderCmd.position,
 			renderCmd.color,
 			renderCmd.rotate,
@@ -118,6 +141,7 @@ void UIRendererManager::BuildRenderCommand(
 			RECT{},
 			renderCmd.pSpriteFont,
 			renderCmd.text,
+			renderCmd.pixelShader,
 			renderCmd.position,
 			renderCmd.color,
 			renderCmd.rotate,
