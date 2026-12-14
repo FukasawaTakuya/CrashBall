@@ -147,8 +147,11 @@ void MyModel::Draw(
 				psConstantBuffer->SetVariable("TextureIndex", mat.textureIndex);
 				psConstantBuffer->SetVariable("LightDirection", SimpleMath::Vector4(lightDire.x, lightDire.y, lightDire.z, 1.0f));
 
-				if(mask != nullptr)
+				if (mask != nullptr)
+				{
+					psConstantBuffer = pixelShader->GetConstatntBufferInfo("SilhousetteCBuffer");
 					psConstantBuffer->SetVariable("MaskSize", SimpleMath::Vector2(mask->GetWidth(), mask->GetHeight()));
+				}
 			}
 			pixelShader->UpdateSubResources(context);
 			pixelShader->Bind(context);

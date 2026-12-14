@@ -1015,6 +1015,15 @@
     <None Include="Shader\CalcPaint.hlsli">
       <Filter>Shader</Filter>
     </None>
+    <None Include="Shader\ToonCommon.hlsli">
+      <Filter>Shader</Filter>
+    </None>
+    <None Include="Shader\ShadowCommon.hlsli">
+      <Filter>Shader</Filter>
+    </None>
+    <None Include="Shader\Silhouette.hlsli">
+      <Filter>Shader</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shader\SkyboxEffect_PS.hlsli">

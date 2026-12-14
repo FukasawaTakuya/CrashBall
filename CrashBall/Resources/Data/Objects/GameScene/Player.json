@@ -148,7 +148,7 @@
             "properties": [
                 {
                     "name": "attackSpeed",
-                    "data": 60.0
+                    "data": 70.0
                 },
                 {
                     "name": "attackDuration",

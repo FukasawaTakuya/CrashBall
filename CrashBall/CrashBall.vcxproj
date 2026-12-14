@@ -863,6 +863,8 @@
     <None Include="packages.config" />
     <None Include="Shader\Basic.hlsli" />
     <None Include="Shader\CalcPaint.hlsli" />
+    <None Include="Shader\ShadowCommon.hlsli" />
+    <None Include="Shader\Silhouette.hlsli" />
     <None Include="Shader\SkyboxEffect_Common.hlsli" />
     <FxCompile Include="Shader\Basic_PS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
@@ -918,6 +920,7 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
     </FxCompile>
+    <None Include="Shader\ToonCommon.hlsli" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
