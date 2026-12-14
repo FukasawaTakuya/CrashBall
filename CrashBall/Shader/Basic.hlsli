@@ -28,7 +28,7 @@ cbuffer ConstBuffer : register(b0)
     float4 BaseColor; // 使用色
     float4 TextureIndex; // 使用テクスチャインデックス
     float4 LightDirection; // ライト方向
-    float4 DiffuseColor; // ディヒューズ色
+    float4 TintColor; // ディヒューズ色
 }
 
 // モデルのテクスチャ
@@ -48,7 +48,7 @@ float4 CalcDiffuse(float2 texcoord)
     + BaseColor;
     
     // ディヒューズ色を適用
-    diffuse *= DiffuseColor;
+    diffuse *= TintColor;
     
     return diffuse;
 }

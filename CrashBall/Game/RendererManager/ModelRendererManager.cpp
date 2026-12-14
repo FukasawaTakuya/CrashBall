@@ -23,12 +23,12 @@ using namespace DirectX;
  */
 void ModelRendererManager::RegisterRenderCommand(
 	MyModel* model,
-	const DirectX::SimpleMath::Color& diffuseColor,
+	const DirectX::SimpleMath::Color& tintColor,
 	Shader* vertexShader,
 	Shader* pixelShader,
 	const DirectX::SimpleMath::Matrix& world)
 {
-	m_renderCommand.emplace_back(model, diffuseColor, vertexShader, pixelShader, world);
+	m_renderCommand.emplace_back(model, tintColor, vertexShader, pixelShader, world);
 }
 
 /**
@@ -46,14 +46,14 @@ void ModelRendererManager::RegisterMaskRenderCommand(
 	const DirectX::SimpleMath::Matrix& world)
 {
 	m_maskRenderCommand.emplace_back(
-		model, 
-		DirectX::SimpleMath::Color{ 1.0f, 1.0f,1.0f, 1.0f }, 
+		model,
+		DirectX::SimpleMath::Color{ 1.0f, 1.0f,1.0f, 1.0f },
 		vertexShader, pixelShader, world);
 }
 
 /**
  * \brief 描画命令のクリア
- * 
+ *
  */
 void ModelRendererManager::ClearRenderCommand()
 {
@@ -85,15 +85,15 @@ void ModelRendererManager::Render(
 {
 	for (auto& renderCommand : m_renderCommand)
 	{
-		if (renderCommand.pModel		== nullptr ||
-			renderCommand.vertexShader	== nullptr ||
-			renderCommand.pixelShader	== nullptr) return;
+		if (renderCommand.pModel == nullptr ||
+			renderCommand.vertexShader == nullptr ||
+			renderCommand.pixelShader == nullptr) return;
 
 		renderCommand.pModel->Draw(
-			renderCommand.world, 
-			view, 
-			proj, 
-			renderCommand.diffuseColor,
+			renderCommand.world,
+			view,
+			proj,
+			renderCommand.tintColor,
 			renderCommand.vertexShader,
 			renderCommand.pixelShader,
 			lightDire,
@@ -101,7 +101,7 @@ void ModelRendererManager::Render(
 			lightProj,
 			shadowMap,
 			m_mask,
-			state, 
+			state,
 			context);
 	}
 }
@@ -109,7 +109,7 @@ void ModelRendererManager::Render(
 
 /**
  * \brief 深度のみの描画
- * 
+ *
  * \param context デバイスコンテキスト
  * \param state コモンステート
  * \param view ビュー行列
@@ -120,9 +120,9 @@ void ModelRendererManager::Render(
  * \param shadowMap シャドウマップ
  */
 void ModelRendererManager::RenderDepth(
-	ID3D11DeviceContext1* context, 
-	DirectX::CommonStates* state, 
-	const DirectX::SimpleMath::Matrix& view, 
+	ID3D11DeviceContext1* context,
+	DirectX::CommonStates* state,
+	const DirectX::SimpleMath::Matrix& view,
 	const DirectX::SimpleMath::Matrix& proj)
 {
 	for (auto& renderCommand : m_renderCommand)
@@ -135,7 +135,7 @@ void ModelRendererManager::RenderDepth(
 			renderCommand.world,
 			view,
 			proj,
-			renderCommand.diffuseColor,
+			renderCommand.tintColor,
 			renderCommand.vertexShader,
 			nullptr,
 			SimpleMath::Vector3::Zero,
@@ -174,7 +174,7 @@ void ModelRendererManager::RenderMask(
 			renderCommand.world,
 			view,
 			proj,
-			renderCommand.diffuseColor,
+			renderCommand.tintColor,
 			renderCommand.vertexShader,
 			renderCommand.pixelShader,
 			SimpleMath::Vector3::Zero,

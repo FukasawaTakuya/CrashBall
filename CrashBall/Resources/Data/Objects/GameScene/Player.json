@@ -71,15 +71,15 @@
                     "name": "pixelShaderKey",
                     "data": "Basic_PS"
                 },
-                {
-                    "name": "diffuseColor",
-                    "data": {
-                        "a": 1.0,
-                        "b": 1.0,
-                        "g": 0.6500698328018188,
-                        "r": 0.08540922403335571
-                    }
+              {
+                "name": "tintColor",
+                "data": {
+                  "a": 1.0,
+                  "b": 1.0,
+                  "g": 0.6500698328018188,
+                  "r": 0.08540922403335571
                 }
+              }
             ]
         },
         {
@@ -131,7 +131,7 @@
                     "data": 68
                 },
                 {
-                    "name": "attackDiffuse",
+                    "name": "attackColor",
                     "data": {
                         "a": 1.0,
                         "b": 0.7650564312934875,

@@ -50,12 +50,12 @@ void PlayerMoveState::OnEnter()
 {
     using namespace SimpleMath;
     // イージングの初期化
-    m_easeDiffuse.Initialize([&](const Color& start, const Color& end, float t) { return Color::Lerp(start, end, t); });
+    m_easeTint.Initialize([&](const Color& start, const Color& end, float t) { return Color::Lerp(start, end, t); });
     // イージングの設定
-    m_easeDiffuse.Set(
+    m_easeTint.Set(
         Ease::Linear,
-        m_modelRenderer->GetDiffuseColor(),
-        m_playerStatusController->GetDefaultDiffuse(),
+        m_modelRenderer->GetTintColor(),
+        m_playerStatusController->GetDefaultColor(),
         0.5f);
 
     // 攻撃実行フラグを下げる
@@ -115,10 +115,10 @@ void PlayerMoveState::Update(const GameContext& gameContext)
             playerController->GetPaintConsumer()->ErasePaint(0, m_playerStatusController->GetEraseCount());
 
             // イージングの設定
-            m_easeDiffuse.Set(
+            m_easeTint.Set(
                 Ease::Linear,
-                m_modelRenderer->GetDiffuseColor(),
-                m_playerStatusController->GetAttackDiffuse(),
+                m_modelRenderer->GetTintColor(),
+                m_playerStatusController->GetAttackColor(),
                 0.5f);
 
             m_playerStatusController->SetGoAttack(true);
@@ -127,12 +127,12 @@ void PlayerMoveState::Update(const GameContext& gameContext)
 
 
     // アンビエントカラーの設定
-    m_easeDiffuse.DoEase(Time::GetElapsedTime());
-    m_modelRenderer->SetDiffuseColor(m_easeDiffuse.GetValue());
+    m_easeTint.DoEase(Time::GetElapsedTime());
+    m_modelRenderer->SetTintColor(m_easeTint.GetValue());
 
     if (m_playerStatusController->GetGoAttack())
     {
-        if (!m_easeDiffuse.IsEase())
+        if (!m_easeTint.IsEase())
         {
             // ステートの遷移
             m_pStateMachine->ChangeState<PlayerAttackState>();

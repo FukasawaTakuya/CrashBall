@@ -46,7 +46,7 @@ void MyModel::Draw(
 	const DirectX::SimpleMath::Matrix& world,
 	const DirectX::SimpleMath::Matrix& view,
 	const DirectX::SimpleMath::Matrix& proj,
-	const DirectX::SimpleMath::Color& diffuseColor,
+	const DirectX::SimpleMath::Color& tintColor,
 	Shader* vertexShader,
 	Shader* pixelShader,
 	const DirectX::SimpleMath::Vector3& lightDire,
@@ -143,7 +143,7 @@ void MyModel::Draw(
 			if (psConstantBuffer != nullptr)
 			{
 				psConstantBuffer->SetVariable("BaseColor", mat.baseColor);
-				psConstantBuffer->SetVariable("DiffuseColor", diffuseColor);
+				psConstantBuffer->SetVariable("TintColor", tintColor);
 				psConstantBuffer->SetVariable("TextureIndex", mat.textureIndex);
 				psConstantBuffer->SetVariable("LightDirection", SimpleMath::Vector4(lightDire.x, lightDire.y, lightDire.z, 1.0f));
 

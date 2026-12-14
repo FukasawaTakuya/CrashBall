@@ -28,7 +28,7 @@ private:
 	Transform* m_transform	= nullptr;	// トランスフォームのキャッシュ
 	std::string m_modelKey;				// モデルのキー
 
-	DirectX::SimpleMath::Color m_diffuseColor;	// ディフーズ色
+	DirectX::SimpleMath::Color m_tintColor;	// 固有色
 
 	std::unique_ptr<Shader> m_vertexShader;		// 頂点シェーダ
 	std::unique_ptr<Shader> m_pixelShader;		// ピクセルシェーダ
@@ -40,7 +40,7 @@ private:
 		AddProperty(m_modelKey,			PropertyType::String)
 		AddProperty(m_vertexShaderKey,	PropertyType::String)
 		AddProperty(m_pixelShaderKey,	PropertyType::String)
-		AddProperty(m_diffuseColor,	PropertyType::Color)
+		AddProperty(m_tintColor,	PropertyType::Color)
 	EndProperty()
 
 	// コンポーネント名の設定
@@ -89,9 +89,9 @@ public:
 	}
 
 	// ディフーズカラーの取得
-	DirectX::SimpleMath::Color GetDiffuseColor() const
+	DirectX::SimpleMath::Color GetTintColor() const
 	{
-		return m_diffuseColor;
+		return m_tintColor;
 	}
 
 	// モデルの取得
@@ -112,9 +112,9 @@ public:
 	}
 
 	// ディフーズカラーの設定
-	void SetDiffuseColor(const DirectX::SimpleMath::Color& color)
+	void SetTintColor(const DirectX::SimpleMath::Color& color)
 	{
-		m_diffuseColor = color;
+		m_tintColor = color;
 	}
 
 

@@ -24,8 +24,8 @@ private:
 	bool m_isAttack  = false;	// 攻撃中フラグ
 	bool m_goAttack = false;	// 攻撃実行フラグ
 
-	DirectX::SimpleMath::Color m_defaultDiffuse;	// デフォルトのアンビエントカラー
-	DirectX::SimpleMath::Color m_attackDiffuse;		// 攻撃中の時のアンビエントカラー
+	DirectX::SimpleMath::Color m_defaultColor;	// デフォルトのモデルカラー
+	DirectX::SimpleMath::Color m_attackColor;	// 攻撃中の時のモデルカラー
 
 	int m_attackCost;		// 攻撃コスト
 	int m_eraseCount;		// ペイント消去数
@@ -41,7 +41,7 @@ private:
 		AddProperty(m_minAttackPower, PropertyType::Float)
 		AddProperty(m_powerUpRate, PropertyType::Float)
 		AddProperty(m_pFloorMeshGetter, PropertyType::Component)
-		AddProperty(m_attackDiffuse, PropertyType::Color)
+		AddProperty(m_attackColor, PropertyType::Color)
 	EndProperty()
 
 	// コンポーネント名の設定
@@ -84,16 +84,16 @@ public:
 	// ペイント消去数を取得
 	int GetEraseCount() const { return m_eraseCount; }
 
-	// デフォルトのアンビエントカラーの取得
-	DirectX::SimpleMath::Color GetDefaultDiffuse() const
+	// デフォルトのモデル色の取得
+	DirectX::SimpleMath::Color GetDefaultColor() const
 	{
-		return m_defaultDiffuse;
+		return m_defaultColor;
 	}
 
-	// 攻撃中のアンビエントカラーの取得
-	DirectX::SimpleMath::Color GetAttackDiffuse() const
+	// 攻撃中のモデル色の取得
+	DirectX::SimpleMath::Color GetAttackColor() const
 	{
-		return m_attackDiffuse;
+		return m_attackColor;
 	}
 
 	// 攻撃中フラグを設定

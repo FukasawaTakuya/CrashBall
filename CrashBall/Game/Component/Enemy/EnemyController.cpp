@@ -53,7 +53,7 @@ void EnemyController::Awake()
 	m_ballController = GetGameObject()->GetComponent<BallController>();
 
 	// ディヒューズ色の設定
-	m_modelRenderer->SetDiffuseColor(GetEnemyColor());
+	m_modelRenderer->SetTintColor(GetEnemyColor());
 
 	// イージングの初期化
 	using namespace DirectX::SimpleMath;
@@ -107,7 +107,7 @@ void EnemyController::Update(const GameContext& gameContext)
 		// 復帰時間が過ぎたら
 		if (m_revivalTimer >= m_revivalTime)
 		{
-			m_easeDiffuse.Set(Ease::Linear, m_modelRenderer->GetDiffuseColor(), GetEnemyColor(), 1.0f);
+			m_easeDiffuse.Set(Ease::Linear, m_modelRenderer->GetTintColor(), GetEnemyColor(), 1.0f);
 
 			// 睡眠状態フラグを下げる
 			m_isSleep = false;
@@ -119,7 +119,7 @@ void EnemyController::Update(const GameContext& gameContext)
 	}
 
 	m_easeDiffuse.DoEase(Time::GetElapsedTime());
-	m_modelRenderer->SetDiffuseColor(m_easeDiffuse.GetValue());
+	m_modelRenderer->SetTintColor(m_easeDiffuse.GetValue());
 }
 
 /**
@@ -138,7 +138,7 @@ void EnemyController::Damage(float damage)
 		// イージングのセット
 		m_easeDiffuse.Set(
 			Ease::Linear, 
-			m_modelRenderer->GetDiffuseColor(), 
+			m_modelRenderer->GetTintColor(), 
 			m_sleepDiffuse, 1.0f);
 	}
 }

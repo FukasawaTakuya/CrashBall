@@ -83,7 +83,7 @@
                     "data": "Stage_PS"
                 },
                 {
-                    "name": "diffuseColor",
+                    "name": "tintColor",
                     "data": {
                         "a": 1.0,
                         "b": 1.0,

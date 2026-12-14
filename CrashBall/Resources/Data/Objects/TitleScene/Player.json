@@ -72,7 +72,7 @@
                     "data": "Basic_PS"
                 },
                 {
-                    "name": "diffuseColor",
+                    "name": "tintColor",
                     "data": {
                         "a": 1.0,
                         "b": 0.6898468732833862,

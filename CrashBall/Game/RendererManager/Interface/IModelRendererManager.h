@@ -17,7 +17,7 @@
 struct ModelRenderCommand
 {
 	MyModel* pModel;						// モデルのポインタ
-	DirectX::SimpleMath::Color diffuseColor;	// ディヒューズ色
+	DirectX::SimpleMath::Color tintColor;	// ディヒューズ色
 	Shader* vertexShader;					// 頂点シェーダ
 	Shader* pixelShader;					// ピクセルシェーダ
 	DirectX::SimpleMath::Matrix world;		// ワールド行列
@@ -47,7 +47,7 @@ public:
 	// 描画命令の登録
 	virtual void RegisterRenderCommand(
 		MyModel* model,
-		const DirectX::SimpleMath::Color& difuseColor,
+		const DirectX::SimpleMath::Color& tintColor,
 		Shader* vertexShader,
 		Shader* pixelShader,
 		const DirectX::SimpleMath::Matrix& world) = 0;
