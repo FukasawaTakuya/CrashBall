@@ -337,7 +337,7 @@ void Game::Render()
         SimpleMath::Matrix proj = renderTexture->GetCamera()->GetProj();
         renderTexture->Begin(context);
         // 描画命令の実行
-        DoRenderCommandNoneSprite(view, proj, context, renderTexture->GetIsDepth());
+        DoRenderCommandNoneSprite(view, proj, context, renderTexture->GetIsForward());
     }
 
     SimpleMath::Matrix gameView = m_sceneManager->GetCamera()->GetView();
@@ -411,11 +411,11 @@ void Game::DoRenderCommandNoneSprite(
     const DirectX::SimpleMath::Matrix& view,
     const DirectX::SimpleMath::Matrix& proj,
     ID3D11DeviceContext1* context,
-    bool isDepth)
+    bool isForward)
 {
     // プリミティブの描画
     m_primitiveRendererManager->Render(context, m_states.get(), view, proj);
-    if (isDepth)
+    if (!isForward)
     {
         // 深度のみの描画
         m_modelRendererManager->RenderDepth(context, m_states.get(), view, proj);

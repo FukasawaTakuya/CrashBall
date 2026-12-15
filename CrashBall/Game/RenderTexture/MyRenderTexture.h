@@ -81,6 +81,8 @@ public:
 
 	bool GetIsDepth() const { return m_isDepth; }
 
+	bool GetIsForward() const { return m_isForward; }
+
 	// 取得/設定
 public:
 

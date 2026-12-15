@@ -16,7 +16,7 @@ namespace RenderTexture
 	// レンダーテクスチャの作成
 	inline MyRenderTexture* CreateRenderTexture(
 		DXGI_FORMAT format = DXGI_FORMAT_B8G8R8A8_UNORM, 
-		bool isForward = false, bool isDepth = true, bool isNormal = false)
+		bool isForward = true, bool isDepth = true, bool isNormal = false)
 	{
 		IRenderTargetManager* renderTargetManager = ServiceLocator::Get<IRenderTargetManager>();
 
@@ -33,7 +33,7 @@ namespace RenderTexture
 	// カスタムレンダーテクスチャの作成
 	inline MyRenderTexture* CreateCustomRenderTexture(
 		DXGI_FORMAT format = DXGI_FORMAT_B8G8R8A8_UNORM, 
-		bool isForward = false, bool isDepth = true, bool isNormal = false)
+		bool isForward = true, bool isDepth = true, bool isNormal = false)
 	{
 		IRenderTargetManager* renderTargetManager = ServiceLocator::Get<IRenderTargetManager>();
 

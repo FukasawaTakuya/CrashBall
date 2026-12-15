@@ -43,7 +43,7 @@ void MiniMap::Awake()
 	if (m_renderTextrue == nullptr)
 	{
 		// レンダーテクスチャの作成
-		m_renderTextrue = RenderTexture::CreateRenderTexture();
+		m_renderTextrue = RenderTexture::CreateRenderTexture(DXGI_FORMAT_B8G8R8A8_UNORM, true, true, false);
 		// サイズの設定
 		m_renderTextrue->SizeResources(m_size, m_size);
 

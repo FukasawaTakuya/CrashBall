@@ -158,7 +158,7 @@ private:
         const DirectX::SimpleMath::Matrix& view,
         const DirectX::SimpleMath::Matrix& proj,
         ID3D11DeviceContext1* context,
-        bool isDepth = false);
+        bool isForward = true);
 
 
     void Clear();

@@ -63,7 +63,6 @@ MyRenderTexture* RenderTextureMangaer::CreateCustomRenderTexture(
  */
 void RenderTextureMangaer::DeleteRenderTexture(MyRenderTexture* renderTexture)
 {
-	
 	{
 		auto it = std::ranges::find_if(m_renderTextureList, [&](const std::unique_ptr<MyRenderTexture>& rt)
 			{

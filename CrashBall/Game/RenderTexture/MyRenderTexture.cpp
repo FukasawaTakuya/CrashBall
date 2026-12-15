@@ -44,26 +44,36 @@ void MyRenderTexture::Begin(ID3D11DeviceContext1* context)
 
     float clearColor[] = { 0.0f, 0.0f, 0.0f, 0.0f };
 
-    // フォワードレンダリングを行わないとき
-    if (!m_isForward) renderTargetView = nullptr;
-    // 深度チェックを行わないとき
-    if (!m_isDepth) depthStencil = nullptr;
+    // フォワードレンダリングを行うときはクリア
+    if (m_isForward)
+    {
+        context->ClearRenderTargetView(
+            renderTargetView,
+            clearColor);
+    }
+    else
+    {
+        renderTargetView = nullptr;
+    }
+
+    // 深度チェックを行うときはクリア
+    if (m_isDepth)
+    {
+        context->ClearDepthStencilView(
+            depthStencil,
+            D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL,
+            1.0f,
+            0);
+    }
+    else
+    {
+        depthStencil = nullptr;
+    }
 
     context->OMSetRenderTargets(
         1,
         &renderTargetView,
         depthStencil);
-
-    if(!m_isDepth)
-    context->ClearRenderTargetView(
-        renderTargetView,
-        clearColor);
-
-    context->ClearDepthStencilView(
-        depthStencil,
-        D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL,
-        1.0f,
-        0);
 }
 
 /**
