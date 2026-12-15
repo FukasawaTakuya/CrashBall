@@ -107,9 +107,9 @@ void Game::Initialize(HWND window, int width, int height)
         m_editGuiManager.get());
 
     // ゲームビュー用のレンダーテクスチャの作成
-    m_gameViewTexture = m_renderTextrueManger->CreateCustomRenderTexture(DXGI_FORMAT_B8G8R8A8_UNORM, false);
+    m_gameViewTexture = m_renderTextrueManger->CreateCustomRenderTexture(DXGI_FORMAT_B8G8R8A8_UNORM, true, true, false);
     // デバッグビュー用のレンダーテクスチャの作成
-    m_debugViewTexture = m_renderTextrueManger->CreateCustomRenderTexture(DXGI_FORMAT_B8G8R8A8_UNORM, false);
+    m_debugViewTexture = m_renderTextrueManger->CreateCustomRenderTexture(DXGI_FORMAT_B8G8R8A8_UNORM, true, true, false);
     m_debugViewTexture->SetCamera(m_debugCamera->GetComponent<Camera>());
 
     // レンダーテクスチャを設定

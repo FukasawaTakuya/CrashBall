@@ -41,10 +41,10 @@ public:
 public:
 
 	// レンダーテクスチャの作成
-	MyRenderTexture* CreateRenderTexture(DXGI_FORMAT format, bool isDepth) override;
+	MyRenderTexture* CreateRenderTexture(DXGI_FORMAT format, bool isForward, bool isDepth, bool isNormal) override;
 
 	// レンダーテクスチャの作成
-	MyRenderTexture* CreateCustomRenderTexture(DXGI_FORMAT format, bool isDepth) override;
+	MyRenderTexture* CreateCustomRenderTexture(DXGI_FORMAT format, bool isForward, bool isDepth, bool isNormal) override;
 
 	// レンダーテクスチャの削除
 	void DeleteRenderTexture(MyRenderTexture* renderTexture) override;

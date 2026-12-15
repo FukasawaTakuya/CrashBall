@@ -15,10 +15,18 @@ using namespace DirectX;
 /**
  * \brief コンストラクタ
  * 
+ * \param format フォーマット
+ * \param isForward フォワードレンダリングを行うか
+ * \param isDepth 深度チェックを行うか
+ * \param isNormal 法線情報を保存するか
  */
-MyRenderTexture::MyRenderTexture(DXGI_FORMAT format, bool isDepth)
-    : m_renderTexture(std::make_unique<DX::RenderTexture>(format))
+MyRenderTexture::MyRenderTexture(
+    DXGI_FORMAT format 
+    , bool isForward, bool isDepth, bool isNormal)
+    : m_renderTexture(std::make_unique<DX::RenderTexture>(format, isForward, isDepth, isNormal))
+    , m_isForward(isForward)
     , m_isDepth(isDepth)
+    , m_isNormal(isNormal)
 {
 }
 
@@ -36,7 +44,10 @@ void MyRenderTexture::Begin(ID3D11DeviceContext1* context)
 
     float clearColor[] = { 0.0f, 0.0f, 0.0f, 0.0f };
 
-    if (m_isDepth) renderTargetView = nullptr;
+    // フォワードレンダリングを行わないとき
+    if (!m_isForward) renderTargetView = nullptr;
+    // 深度チェックを行わないとき
+    if (!m_isDepth) depthStencil = nullptr;
 
     context->OMSetRenderTargets(
         1,

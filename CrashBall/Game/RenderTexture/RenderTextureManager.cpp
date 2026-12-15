@@ -12,11 +12,19 @@ RenderTextureMangaer::RenderTextureMangaer()
 /**
  * \brief レンダーテクスチャの作成
  * 
- * \param format
+ * \param format フォーマット
+ * \param isForward フォワードレンダリングを行うか
+ * \param isDepth 深度チェックを行うか
+ * \param isNormal 法線情報を保存するか
+ * \return 
  */
-MyRenderTexture* RenderTextureMangaer::CreateRenderTexture(DXGI_FORMAT format, bool isDepth)
+MyRenderTexture* RenderTextureMangaer::CreateRenderTexture(
+	DXGI_FORMAT format, 
+	bool isForward, 
+	bool isDepth, 
+	bool isNormal)
 {
-	auto renderTextrue = std::make_unique<MyRenderTexture>(format, isDepth);
+	auto renderTextrue = std::make_unique<MyRenderTexture>(format, isForward, isDepth, isNormal);
 	renderTextrue->SetDevice(m_device);
 	MyRenderTexture* ptr = renderTextrue.get();
 
@@ -28,11 +36,18 @@ MyRenderTexture* RenderTextureMangaer::CreateRenderTexture(DXGI_FORMAT format, b
 /**
  * \brief レンダーテクスチャの作成
  *
- * \param format
+ * \param format フォーマット
+ * \param isForward フォワードレンダリングを行うか
+ * \param isDepth 深度チェックを行うか
+ * \param isNormal 法線情報を保存するか
  */
-MyRenderTexture* RenderTextureMangaer::CreateCustomRenderTexture(DXGI_FORMAT format, bool isDepth)
+MyRenderTexture* RenderTextureMangaer::CreateCustomRenderTexture(
+	DXGI_FORMAT format, 
+	bool isForward, 
+	bool isDepth, 
+	bool isNormal)
 {
-	auto renderTextrue = std::make_unique<MyRenderTexture>(format, isDepth);
+	auto renderTextrue = std::make_unique<MyRenderTexture>(format, isForward, isDepth, isNormal);
 	renderTextrue->SetDevice(m_device);
 	MyRenderTexture* ptr = renderTextrue.get();
 

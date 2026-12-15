@@ -21,10 +21,13 @@ using namespace DX;
 
 using Microsoft::WRL::ComPtr;
 
-RenderTexture::RenderTexture(DXGI_FORMAT format) noexcept :
-    m_format(format),
-    m_width(0),
-    m_height(0)
+RenderTexture::RenderTexture(DXGI_FORMAT format, bool isForward, bool isDepth, bool isNormal) noexcept 
+    : m_format(format)
+    , m_width(0)
+    , m_height(0)
+    , m_isForward(isForward)
+    , m_isDepth(isDepth)
+    , m_isNormal(isNormal)
 {
 }
 
@@ -76,90 +79,95 @@ void RenderTexture::SizeResources(size_t width, size_t height)
 
     m_width = m_height = 0;
 
-    // Create a render target
-    CD3D11_TEXTURE2D_DESC renderTargetDesc(
-        m_format,
-        static_cast<UINT>(width),
-        static_cast<UINT>(height),
-        1, // The render target view has only one texture.
-        1, // Use a single mipmap level.
-        D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS,
-        D3D11_USAGE_DEFAULT,
-        0,
-        1
-    );
+    if (m_isForward)
+    {
+        // Create a render target
+        CD3D11_TEXTURE2D_DESC renderTargetDesc(
+            m_format,
+            static_cast<UINT>(width),
+            static_cast<UINT>(height),
+            1, // The render target view has only one texture.
+            1, // Use a single mipmap level.
+            D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS,
+            D3D11_USAGE_DEFAULT,
+            0,
+            1
+        );
 
-    ThrowIfFailed(m_device->CreateTexture2D(
-        &renderTargetDesc,
-        nullptr,
-        m_renderTarget.ReleaseAndGetAddressOf()
-    ));
-
-    SetDebugObjectName(m_renderTarget.Get(), "RenderTexture RT");
-
-    // Create RTV.
-    CD3D11_RENDER_TARGET_VIEW_DESC renderTargetViewDesc(D3D11_RTV_DIMENSION_TEXTURE2D, m_format);
-
-    ThrowIfFailed(m_device->CreateRenderTargetView(
-        m_renderTarget.Get(),
-        &renderTargetViewDesc,
-        m_renderTargetView.ReleaseAndGetAddressOf()
-    ));
-
-    SetDebugObjectName(m_renderTargetView.Get(), "RenderTexture RTV");
-
-    // Create SRV.
-    CD3D11_SHADER_RESOURCE_VIEW_DESC shaderResourceViewDesc(D3D11_SRV_DIMENSION_TEXTURE2D, m_format);
-
-    ThrowIfFailed(m_device->CreateShaderResourceView(
-        m_renderTarget.Get(),
-        &shaderResourceViewDesc,
-        m_shaderResourceView.ReleaseAndGetAddressOf()));
-
-    SetDebugObjectName(m_shaderResourceView.Get(), "RenderTexture SRV");
-
-
-    // 深度ステンシルバッファ用のデスク
-    D3D11_TEXTURE2D_DESC depthDesc = {};
-    depthDesc.Width = width;
-    depthDesc.Height = height;
-    depthDesc.MipLevels = 1;
-    depthDesc.ArraySize = 1;
-    depthDesc.Format = DXGI_FORMAT_R32_TYPELESS;
-    depthDesc.SampleDesc.Count = 1;
-    depthDesc.SampleDesc.Quality = 0;
-    depthDesc.Usage = D3D11_USAGE_DEFAULT;
-    depthDesc.BindFlags =
-        D3D11_BIND_DEPTH_STENCIL |
-        D3D11_BIND_SHADER_RESOURCE;
-
-    ThrowIfFailed(
-        m_device->CreateTexture2D(
-            &depthDesc,
+        ThrowIfFailed(m_device->CreateTexture2D(
+            &renderTargetDesc,
             nullptr,
-            m_depthStencil.ReleaseAndGetAddressOf()));
+            m_renderTarget.ReleaseAndGetAddressOf()));
 
-    // 深度ステンシルビュー
-    D3D11_DEPTH_STENCIL_VIEW_DESC dsvDesc = {};
-    dsvDesc.Format = DXGI_FORMAT_D32_FLOAT;
-    dsvDesc.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
-    dsvDesc.Texture2D.MipSlice = 0;
-    ThrowIfFailed(
-        m_device->CreateDepthStencilView(
-            m_depthStencil.Get(),
-            &dsvDesc,
-        m_depthSetncilView.ReleaseAndGetAddressOf()));
+        SetDebugObjectName(m_renderTarget.Get(), "RenderTexture RT");
 
-    // 深度ステンシルSRV
-    D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
-    srvDesc.Format = DXGI_FORMAT_R32_FLOAT;
-    srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
-    srvDesc.Texture2D.MipLevels = 1;
-    ThrowIfFailed(
-        m_device->CreateShaderResourceView(
-        m_depthStencil.Get(),
-        &srvDesc,
-        m_depthStencilSrv.ReleaseAndGetAddressOf()));
+        // Create RTV.
+        CD3D11_RENDER_TARGET_VIEW_DESC renderTargetViewDesc(D3D11_RTV_DIMENSION_TEXTURE2D, m_format);
+
+        ThrowIfFailed(m_device->CreateRenderTargetView(
+            m_renderTarget.Get(),
+            &renderTargetViewDesc,
+            m_renderTargetView.ReleaseAndGetAddressOf()));
+
+        SetDebugObjectName(m_renderTargetView.Get(), "RenderTexture RTV");
+
+        // Create SRV.
+        CD3D11_SHADER_RESOURCE_VIEW_DESC shaderResourceViewDesc(D3D11_SRV_DIMENSION_TEXTURE2D, m_format);
+
+        ThrowIfFailed(m_device->CreateShaderResourceView(
+            m_renderTarget.Get(),
+            &shaderResourceViewDesc,
+            m_shaderResourceView.ReleaseAndGetAddressOf()));
+
+        SetDebugObjectName(m_shaderResourceView.Get(), "RenderTexture SRV");
+    }
+
+    if (m_isDepth)
+    {
+        // 深度ステンシルバッファ用のデスク
+        D3D11_TEXTURE2D_DESC depthDesc = {};
+        depthDesc.Width = width;
+        depthDesc.Height = height;
+        depthDesc.MipLevels = 1;
+        depthDesc.ArraySize = 1;
+        depthDesc.Format = DXGI_FORMAT_R32_TYPELESS;
+        depthDesc.SampleDesc.Count = 1;
+        depthDesc.SampleDesc.Quality = 0;
+        depthDesc.Usage = D3D11_USAGE_DEFAULT;
+        depthDesc.BindFlags =
+            D3D11_BIND_DEPTH_STENCIL |
+            D3D11_BIND_SHADER_RESOURCE;
+
+        ThrowIfFailed(
+            m_device->CreateTexture2D(
+                &depthDesc,
+                nullptr,
+                m_depthStencil.ReleaseAndGetAddressOf()));
+
+        // 深度ステンシルビュー
+        D3D11_DEPTH_STENCIL_VIEW_DESC dsvDesc = {};
+        dsvDesc.Format = DXGI_FORMAT_D32_FLOAT;
+        dsvDesc.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
+        dsvDesc.Texture2D.MipSlice = 0;
+        ThrowIfFailed(
+            m_device->CreateDepthStencilView(
+                m_depthStencil.Get(),
+                &dsvDesc,
+                m_depthSetncilView.ReleaseAndGetAddressOf()));
+
+        // 深度ステンシルSRV
+        D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
+        srvDesc.Format = DXGI_FORMAT_R32_FLOAT;
+        srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+        srvDesc.Texture2D.MipLevels = 1;
+        ThrowIfFailed(
+            m_device->CreateShaderResourceView(
+                m_depthStencil.Get(),
+                &srvDesc,
+                m_depthStencilSrv.ReleaseAndGetAddressOf()));
+
+    }
+
 
     m_width = width;
     m_height = height;

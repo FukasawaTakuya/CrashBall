@@ -14,13 +14,15 @@
 namespace RenderTexture
 {
 	// レンダーテクスチャの作成
-	inline MyRenderTexture* CreateRenderTexture(DXGI_FORMAT format = DXGI_FORMAT_B8G8R8A8_UNORM, bool isDepth = false)
+	inline MyRenderTexture* CreateRenderTexture(
+		DXGI_FORMAT format = DXGI_FORMAT_B8G8R8A8_UNORM, 
+		bool isForward = false, bool isDepth = true, bool isNormal = false)
 	{
 		IRenderTargetManager* renderTargetManager = ServiceLocator::Get<IRenderTargetManager>();
 
 		if (renderTargetManager != nullptr)
 		{
-			return renderTargetManager->CreateRenderTexture(format, isDepth);
+			return renderTargetManager->CreateRenderTexture(format, isForward, isDepth, isNormal);
 		}
 		else
 		{
@@ -29,13 +31,15 @@ namespace RenderTexture
 	}
 
 	// カスタムレンダーテクスチャの作成
-	inline MyRenderTexture* CreateCustomRenderTexture(DXGI_FORMAT format = DXGI_FORMAT_B8G8R8A8_UNORM, bool isDepth = false)
+	inline MyRenderTexture* CreateCustomRenderTexture(
+		DXGI_FORMAT format = DXGI_FORMAT_B8G8R8A8_UNORM, 
+		bool isForward = false, bool isDepth = true, bool isNormal = false)
 	{
 		IRenderTargetManager* renderTargetManager = ServiceLocator::Get<IRenderTargetManager>();
 
 		if (renderTargetManager != nullptr)
 		{
-			return renderTargetManager->CreateCustomRenderTexture(format, isDepth);
+			return renderTargetManager->CreateCustomRenderTexture(format, isForward, isDepth, isNormal);
 		}
 		else
 		{

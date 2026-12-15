@@ -24,7 +24,7 @@ using namespace DirectX;
 PaintTexture::PaintTexture(RenderTextureMangaer* renderTextureManager)
 	:  m_pixelShader(std::make_unique<Shader>())
 {
-	m_paintTexture = renderTextureManager->CreateCustomRenderTexture(DXGI_FORMAT_R16G16_UINT, false);
+	m_paintTexture = renderTextureManager->CreateCustomRenderTexture(DXGI_FORMAT_R16G16_UINT, true, false, false);
 	m_paintTexture->SizeResources(TEXTURE_SIZE, TEXTURE_SIZE);
 
 	// PaitTexture保存用

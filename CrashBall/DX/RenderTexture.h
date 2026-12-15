@@ -20,7 +20,7 @@ namespace DX
     class RenderTexture
     {
     public:
-        explicit RenderTexture(DXGI_FORMAT format) noexcept;
+        explicit RenderTexture(DXGI_FORMAT format, bool isForward, bool isDepth, bool isNormal) noexcept;
 
         RenderTexture(RenderTexture&&) = default;
         RenderTexture& operator= (RenderTexture&&) = default;
@@ -61,5 +61,10 @@ namespace DX
 
         size_t                                              m_width;
         size_t                                              m_height;
+
+        bool m_isForward = false;	// フォワードレンダリング情報
+        bool m_isDepth = false;	    // 深度情報
+        bool m_isNormal = false;	// 法線情報
+
     };
 }

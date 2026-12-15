@@ -43,7 +43,7 @@ protected:
 public:
 
 	// コンストラクタ
-	MyRenderTexture(DXGI_FORMAT format, bool isDepth);
+	MyRenderTexture(DXGI_FORMAT format, bool isForward, bool isDepth, bool isNormal);
 
 	// デストラクタ
 	~MyRenderTexture() = default;

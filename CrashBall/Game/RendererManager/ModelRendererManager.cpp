@@ -193,5 +193,5 @@ void ModelRendererManager::RenderMask(
  */
 void ModelRendererManager::CreateMask()
 {
-	m_mask = RenderTexture::CreateCustomRenderTexture(DXGI_FORMAT_A8_UNORM);
+	m_mask = RenderTexture::CreateCustomRenderTexture(DXGI_FORMAT_A8_UNORM, false);
 }
