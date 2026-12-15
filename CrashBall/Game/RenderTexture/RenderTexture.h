@@ -28,7 +28,7 @@ namespace RenderTexture
 		}
 	}
 
-	// レンダーテクスチャの作成
+	// カスタムレンダーテクスチャの作成
 	inline MyRenderTexture* CreateCustomRenderTexture(DXGI_FORMAT format = DXGI_FORMAT_B8G8R8A8_UNORM, bool isDepth = false)
 	{
 		IRenderTargetManager* renderTargetManager = ServiceLocator::Get<IRenderTargetManager>();

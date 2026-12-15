@@ -15,7 +15,7 @@ float CalcShadow(float4 lightPosition, SamplerState Sampler)
     float shadowDepth = ShadowMap.Sample(Sampler, shadowUV).r;
 
     // 調整値
-    float bias = 0.0003f;
+    float bias = 0.001f;
     // 影
     float shadow;
     shadow = lightcoord.z - bias > shadowDepth ? 0.6f : 1.0f;

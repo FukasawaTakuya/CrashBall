@@ -12,7 +12,7 @@ float4 main(PSInput pin) : SV_TARGET
     
     pout.xyz *= min(shadow, toon);
     
-    pout = CalcSilhousette(pout, pin.Position.xyz, Sampler);
+    pout = CalcSilhouette(pout, pin.Position.xyz, Sampler);
        
     return pout;
 }

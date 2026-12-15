@@ -27,7 +27,8 @@ PaintTexture::PaintTexture(RenderTextureMangaer* renderTextureManager)
 	m_paintTexture = renderTextureManager->CreateCustomRenderTexture(DXGI_FORMAT_R16G16_UINT, false);
 	m_paintTexture->SizeResources(TEXTURE_SIZE, TEXTURE_SIZE);
 
-	CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+	// PaitTexture保存用
+	//CoInitializeEx(nullptr, COINIT_MULTITHREADED);
 }
 
 /**
@@ -88,9 +89,9 @@ void PaintTexture::Draw(
 	RECT inkRect(0, 0, m_inkSpriteWidth, m_inkSpriteHeight);
 
 	// フレーム数
-	m_pixelShader->GetConstatntBufferInfo("TimeTexInfo")->SetVariable("time", Time::GetFrameCount());
+	m_pixelShader->GetConstatntBufferInfo("PaintInfo")->SetVariable("time", Time::GetFrameCount());
 
-	// 描画
+	// 描画開始
 	spriteBatch->Begin(
 		SpriteSortMode_Immediate,
 		m_paintBlendState.Get(),
@@ -104,9 +105,11 @@ void PaintTexture::Draw(
 
 	for (auto& paintCommand : m_paintCommands)
 	{
-		m_pixelShader->GetConstatntBufferInfo("TimeTexInfo")->SetVariable("id", paintCommand.id);
+		// IDを渡す
+		m_pixelShader->GetConstatntBufferInfo("PaintInfo")->SetVariable("id", paintCommand.id);
 		m_pixelShader->UpdateSubResources(m_context);
 
+		// 描画
 		spriteBatch->Draw(
 			m_inkSprite,
 			paintCommand.position * m_paintTexture->GetWidth(),
@@ -117,6 +120,7 @@ void PaintTexture::Draw(
 			INKSPRITE_SCALE);
 	}
 
+	// 描画終了
 	spriteBatch->End();
 
 	m_paintCommands.clear();

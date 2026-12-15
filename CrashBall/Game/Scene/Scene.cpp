@@ -164,6 +164,7 @@ void Scene::Update(const GameContext& gameContext)
 {
 	m_worldObject->Update(gameContext);
 	m_collisionManager->Update();
+	m_camera->Update(gameContext);
 }
 
 

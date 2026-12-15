@@ -48,10 +48,6 @@ void StageController::Awake()
 	m_colors[1] = m_gameColor->m_enemyColor[0];
 	m_colors[2] = m_gameColor->m_enemyColor[1];
 	m_colors[3] = m_gameColor->m_enemyColor[2];
-	m_colors[4] = { 0,0,0,0 };
-	m_colors[5] = { 0,0,0,0 };
-	m_colors[6] = { 0,0,0,0 };
-	m_colors[7] = { 0,0,0,0 };
 
 	// モデルの取得
 	m_model = GetGameObject()->GetComponent<ModelRenderer>()->GetModel();

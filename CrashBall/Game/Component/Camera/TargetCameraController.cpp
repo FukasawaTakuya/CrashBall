@@ -104,8 +104,8 @@ void TargetCameraController::TargetingTransform()
 {
 	SimpleMath::Vector3 position = m_targetTransform->GetWorldPosition() + m_offset * m_zoomRate;
 
-	m_camera->LookAt(m_targetTransform->GetWorldPosition());
-
 	m_transform->SetWorldPosition(position);
+
+	m_camera->LookAt(m_targetTransform->GetWorldPosition());
 }
 

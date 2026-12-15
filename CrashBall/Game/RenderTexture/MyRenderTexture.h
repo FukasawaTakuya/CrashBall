@@ -34,8 +34,9 @@ protected:
 	float m_width;
 	float m_height;
 
-	// 深度情報のみか
-	bool m_isDepth = false;
+	bool m_isForward	= false;	// フォワードレンダリング情報
+	bool m_isDepth		= false;	// 深度情報
+	bool m_isNormal		= false;	// 法線情報
 
 	// メンバ関数の宣言 -------------------------------------------------
 	// コンストラクタ/デストラクタ

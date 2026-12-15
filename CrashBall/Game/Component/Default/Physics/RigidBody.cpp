@@ -52,7 +52,6 @@ void Rigidbody::Update(const GameContext& gameContext)
 
 		// 加速度のリセット
 		ResetAccel();
-
 	}
 }
 

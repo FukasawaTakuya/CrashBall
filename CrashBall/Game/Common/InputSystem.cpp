@@ -25,30 +25,37 @@ InputSystem::InputSystem()
 {
 	using Keys = DirectX::Keyboard::Keys;
 
+	// 移動
 	m_bindings.emplace_back(InputAction::MoveX, PadButton::LeftStickX);
 	m_bindings.emplace_back(InputAction::MoveX, KeyboadAxis(Keys::D, Keys::A));
 	m_bindings.emplace_back(InputAction::MoveY, PadButton::LeftStickY);
 	m_bindings.emplace_back(InputAction::MoveY, KeyboadAxis(Keys::W, Keys::S));
 
+	// カメラ回転
 	m_bindings.emplace_back(InputAction::CameraRotateX, PadButton::RightStickX);
 	m_bindings.emplace_back(InputAction::CameraRotateX, KeyboadAxis(Keys::Right, Keys::Left));
 	m_bindings.emplace_back(InputAction::CameraRotateY, PadButton::RightStickY);
 	m_bindings.emplace_back(InputAction::CameraRotateY, KeyboadAxis(Keys::Up, Keys::Down));
 
+	// 攻撃
 	m_bindings.emplace_back(InputAction::Attack, PadButton::A);
 	m_bindings.emplace_back(InputAction::Attack, Keys::Space);
 
+	// 終了
 	m_bindings.emplace_back(InputAction::Exit, PadButton::Start);
 	m_bindings.emplace_back(InputAction::Exit, Keys::Escape);
 
+	// 戻る
 	m_bindings.emplace_back(InputAction::Back, PadButton::B);
 	m_bindings.emplace_back(InputAction::Back, Keys::Escape);
 
+	// UI移動
 	m_bindings.emplace_back(InputAction::UIMoveX, PadButton::LeftStickX);
 	m_bindings.emplace_back(InputAction::UIMoveX, KeyboadAxis(Keys::A, Keys::D));
 	m_bindings.emplace_back(InputAction::UIMoveY, PadButton::LeftStickY);
 	m_bindings.emplace_back(InputAction::UIMoveY, KeyboadAxis(Keys::W, Keys::S));
 
+	// 決定
 	m_bindings.emplace_back(InputAction::Deside, PadButton::A);
 	m_bindings.emplace_back(InputAction::Deside, Keys::Space);
 }
@@ -427,7 +434,7 @@ void InputSystem::EvaluteBinding(DirectX::Keyboard::Keys key, InputActionState& 
 }
 
 /**
- * \brief
+ * \brief キー入力方向の評価
  * 
  * \param key
  * \param state

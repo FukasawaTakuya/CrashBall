@@ -29,7 +29,7 @@ class  StageController :
 	public IFloorMeshGetter,	// 床メッシュ関連情報取得
 	public IPaintEraser		// ペイント消費
 {
-	static constexpr int TEAM_NUM = 8;			// チーム数
+	static constexpr int TEAM_NUM = 4;			// チーム数
 	static constexpr int BIN_NUM = 128;			// ビン数
 	static constexpr int BIN_WIDTH = 400;		// ビンの幅
 	static constexpr int CONSUM_NUM = 70000;	// 消費ペイント数
@@ -52,7 +52,7 @@ private:
 	DirectX::SimpleMath::Color m_colors[TEAM_NUM];
 
 	// コンピュートシェーダーからデータを書き込む
-	uint32_t m_pixelCount[TEAM_NUM] = { 0, 0, 0, 0, 0, 0, 0, 0 };
+	uint32_t m_pixelCount[TEAM_NUM] = { 0, 0, 0, 0 };
 
 	// コンピュートシェーダー操作クラス
 	ComputShaderController* m_computShaderController;

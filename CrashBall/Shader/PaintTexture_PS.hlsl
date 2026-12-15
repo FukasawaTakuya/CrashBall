@@ -2,8 +2,6 @@
 Texture2D<float4> Texture : register(t0);
 sampler TextureSampler : register(s0);
 
-RWTexture2D<uint> TimeTexture : register(u0);
-
 struct PSInput
 {
     float4 color : COLOR0;
@@ -12,11 +10,11 @@ struct PSInput
 
 struct PSOutPut
 {
-    float4 color;
     uint2 stamp;
 };
 
-cbuffer TimeTexInfo : register(b2)
+// ペイント用情報
+cbuffer PaintInfo : register(b2)
 {
     uint id;
     uint time;
@@ -25,13 +23,15 @@ cbuffer TimeTexInfo : register(b2)
 uint2 main(PSInput pin) : SV_Target0
 {
     PSOutPut pout;
-    pout.color = Texture.Sample(TextureSampler, pin.texCoord) * pin.color;
-    if (pout.color.a <= 0.5f)
+    float4 color = Texture.Sample(TextureSampler, pin.texCoord) * pin.color;
+    
+    // aの値が0.1以下なら処理を終了する
+    if (color.a <= 0.1f)
     {
         discard;
     }
         
-    pout.stamp.y = time;
-    pout.stamp.x = id;
+    pout.stamp.y = time * pin.color.a;
+    pout.stamp.x = id * pin.color.a;
     return pout.stamp;
 }

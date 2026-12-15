@@ -1,6 +1,6 @@
 #include "CalcPaint.hlsli"
 
-Texture2D<uint2> PaintTexture : register(t0); // ペイント時間テクスチャ
+Texture2D<uint2> PaintTexture : register(t0); // ペイントテクスチャ
 
 RWStructuredBuffer<uint> Hist : register(u0); // ヒストグラム
 

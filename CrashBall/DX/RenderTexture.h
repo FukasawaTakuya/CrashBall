@@ -49,9 +49,13 @@ namespace DX
         Microsoft::WRL::ComPtr<ID3D11Texture2D>             m_renderTarget;
         Microsoft::WRL::ComPtr<ID3D11RenderTargetView>      m_renderTargetView;
         Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>    m_shaderResourceView;
-        Microsoft::WRL::ComPtr<ID3D11Texture2D>             m_depthStencilBuffer;
+        Microsoft::WRL::ComPtr<ID3D11Texture2D>             m_depthStencil;
         Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>    m_depthStencilSrv;
         Microsoft::WRL::ComPtr<ID3D11DepthStencilView>      m_depthSetncilView;
+
+        Microsoft::WRL::ComPtr<ID3D11Texture2D>             m_normalRenderTarget;
+        Microsoft::WRL::ComPtr<ID3D11RenderTargetView>      m_normalRenderTagetView;
+
 
         DXGI_FORMAT                                         m_format;
 

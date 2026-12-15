@@ -9,7 +9,6 @@
 #pragma once
 
 #include "Game/RendererManager/Interface/IModelRendererManager.h"
-
 #include "Game/RenderTexture/MyRenderTexture.h"
 
 /**
@@ -24,10 +23,9 @@ private:
 
 	std::vector<ModelRenderCommand> m_maskRenderCommand;// マスクへの描画命令コンテナ
 
-	// 深度書き込み用ピクセルシェーダー
-	std::unique_ptr<Shader> m_depthPS;
+	std::unique_ptr<Shader> m_depthPS;		// 深度書き込み用ピクセルシェーダー
 
-	MyRenderTexture* m_mask;		// マスク
+	MyRenderTexture* m_mask;	// マスク
 
 	// メンバ関数の宣言 -------------------------------------------------
 	// コンストラクタ/デストラクタ

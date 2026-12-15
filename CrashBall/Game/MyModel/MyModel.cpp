@@ -114,12 +114,10 @@ void MyModel::Draw(
 		// マスクの設定
 		if (mask != nullptr)
 		{
-			pixelShader->GetShaderTextrueInfo("Mask")->texture = mask->GetShaderResourceView();
 			pixelShader->GetShaderTextrueInfo("Depth")->texture = mask->GetDepthStencilSrv();
 		}
 		else
 		{
-			pixelShader->GetShaderTextrueInfo("Mask")->texture = nullptr;
 			pixelShader->GetShaderTextrueInfo("Depth")->texture = nullptr;
 		}
 

@@ -1,6 +1,6 @@
 
 // チーム数
-static const int TEAM_NUM = 8;
+static const int TEAM_NUM = 4;
 
 // ビン数
 static const uint BIN_NUM = 128;

@@ -44,7 +44,7 @@
                 },
                 {
                     "name": "pixelShaderKey",
-                    "data": "Gauge_PS"
+                    "data": "Sprite_PS"
                 },
                 {
                     "name": "color",

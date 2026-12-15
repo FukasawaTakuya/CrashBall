@@ -1,8 +1,5 @@
 #include "CalcPaint.hlsli"
 
-// 許容距離
-static const float toleranceSqrt = 0.01f * 0.01f;
-
 // 塗装テクスチャ
 Texture2D<uint2> PaintTexture : register(t0);
 
