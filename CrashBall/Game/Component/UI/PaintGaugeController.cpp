@@ -6,7 +6,7 @@
  * \date   June 2026
  *********************************************************************/
 #include "pch.h"
-#include "FloorMeshGaugeController.h"
+#include "PaintGaugeController.h"
 #include "Game/Framework/Time.h"
 #include "Game/Color/GameColor.h"
 

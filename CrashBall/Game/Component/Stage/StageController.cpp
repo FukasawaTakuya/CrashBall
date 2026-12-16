@@ -114,7 +114,7 @@ void StageController::Start(const GameContext& gameContext)
 			// 衝突オブジェクトがプレイヤーの時の処理
 			if (tag == ObjectTag::Player)
 			{
-				PaintFace(m_gameColor->m_gameColor[0], 0);
+				Paint(m_gameColor->m_gameColor[0], 0);
 			}
 			// 衝突オブジェクトが敵の時の処理
 			else if (tag == ObjectTag::Enemy)
@@ -123,7 +123,7 @@ void StageController::Start(const GameContext& gameContext)
 				// 敵が睡眠状態でないなら塗る
 				if (!enemyController->GetIsSleep())
 				{
-					PaintFace(enemyController->GetEnemyColor(), enemyController->GetEnemyID());
+					Paint(enemyController->GetEnemyColor(), enemyController->GetEnemyID());
 				}
 			}
 		});
@@ -205,27 +205,9 @@ void StageController::ErasePaint(int id, int eraseNum)
 /**
  * \brief 面を塗る
  * 
- * \param face 塗る面のポインタ
  * \param color 色
  */
-void StageController::PaintFace(
-	Triangle* face, 
-	const DirectX::SimpleMath::Color& color)
-{
-	// 面情報が登録されているなら
-	if (m_floorMeshColor.find(face) != m_floorMeshColor.end())
-	{
-		// 色の変更
-		m_floorMeshColor[face] = color;
-	}
-}
-
-/**
- * \brief 面を塗る
- * 
- * \param color 色
- */
-void StageController::PaintFace(const DirectX::SimpleMath::Color& color, int id)
+void StageController::Paint(const DirectX::SimpleMath::Color& color, int id)
 {
 	auto& faces = m_meshCollider->GetFace();
 	auto& indexList = m_model->GetIndexList();

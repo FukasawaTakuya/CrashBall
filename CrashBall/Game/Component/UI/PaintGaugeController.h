@@ -46,8 +46,8 @@ private:
 	// プロパティの設定
 	BeginProperty()
 		AddProperty(m_pPalyerMeshGauge	, PropertyType::GameObject)
-		AddProperty(m_pEnemyMeshGauge	, PropertyType::GameObject)
 		AddProperty(m_pPlayerMeshNumText, PropertyType::GameObject)
+		AddProperty(m_pEnemyMeshGauge,	  PropertyType::GameObject)
 		AddProperty(m_pEnemyMeshNumText	, PropertyType::GameObject)
 		AddProperty(m_pStageController	, PropertyType::Component)
 	EndProperty()

@@ -33,33 +33,33 @@
                 }
             ]
         },
-      {
-        "compName": "PaintGaugeController",
-        "id": 23,
-        "isActive": true,
-        "properties": [
-          {
-            "name": "pPalyerMeshGauge",
-            "data": 19
-          },
-          {
-            "name": "pEnemyMeshGauge",
-            "data": 8
-          },
-          {
-            "name": "pPlayerMeshNumText",
-            "data": 20
-          },
-          {
-            "name": "pEnemyMeshNumText",
-            "data": 14
-          },
-          {
-            "name": "pStageController",
-            "data": 68
-          }
-        ]
-      },
+        {
+            "compName": "PaintGaugeController",
+            "id": 23,
+            "isActive": false,
+            "properties": [
+                {
+                    "name": "pPalyerMeshGauge",
+                    "data": 19
+                },
+                {
+                    "name": "pPlayerMeshNumText",
+                    "data": 20
+                },
+                {
+                    "name": "pEnemyMeshGauge",
+                    "data": 8
+                },
+                {
+                    "name": "pEnemyMeshNumText",
+                    "data": 14
+                },
+                {
+                    "name": "pStageController",
+                    "data": 68
+                }
+            ]
+        },
         {
             "compName": "AttackGaugeController",
             "id": 24,

@@ -27,45 +27,34 @@
 class  StageController : 
 	public Component,			// 基底コンポーネント
 	public IFloorMeshGetter,	// 床メッシュ関連情報取得
-	public IPaintEraser		// ペイント消費
+	public IPaintEraser			// ペイント消費
 {
 	static constexpr int TEAM_NUM = 4;			// チーム数
 	static constexpr int BIN_NUM = 128;			// ビン数
-	//static constexpr int BIN_WIDTH = 400;		// ビンの幅
 	static constexpr int CONSUM_NUM = 70000;	// 消費ペイント数
 
 	// メンバ変数の宣言 -----------------------------------------------
 private:
 
-	// ゲームカラー
-	const GameColor* m_gameColor = nullptr;
+	const GameColor* m_gameColor = nullptr;	// ゲームカラー
 	
 	// コンポーネントのキャッシュ
-	Mesh* m_meshCollider = nullptr;	
-	Transform* m_transform = nullptr;
-	ModelRenderer* m_modelRenderer;
-
-	// モデル
-	const MyModel* m_model = nullptr;
-
-	// コンピュートシェーダーからデータを書き込む
-	uint32_t m_pixelCount[TEAM_NUM] = { 0, 0, 0, 0 };
-
+	Mesh*			m_meshCollider	= nullptr;	
+	Transform*		m_transform		= nullptr;
+	ModelRenderer*	m_modelRenderer = nullptr;
 	// コンピュートシェーダー操作クラス
-	ComputShaderController* m_computShaderController;
+	ComputShaderController* m_computShaderController = nullptr;
 
-	// 時間打ち込みヒストグラム
-	uint32_t m_hist[TEAM_NUM * BIN_NUM];
+	const MyModel* m_model = nullptr;// モデル
 
-	// ヒストグラム計算バッファの定数バッファのポインタ
-	ConstantBufferInfo* m_histCBufferInfo;
+	uint32_t m_pixelCount[TEAM_NUM] = { 0, 0, 0, 0 };	// データ書き込み用
+	std::array<uint32_t, 4> m_pixelCountArray;			// 外部取得用
 
-	// 消去ピクセルカウント用
-	uint32_t m_partialCount[1];	
+	uint32_t m_hist[TEAM_NUM * BIN_NUM];// 時間打ち込みヒストグラム
 
-	std::vector<Triangle*> m_floorMesh;		// 床メッシュ
+	ConstantBufferInfo* m_histCBufferInfo;	// ヒストグラム計算CSの定数バッファのポインタ
 
-	std::unordered_map<Triangle*, DirectX::SimpleMath::Color> m_floorMeshColor;	// 床メッシュの色情報
+	uint32_t m_partialCount[1];// 消去ピクセルカウント用
 
 	int m_playerMeshCount = 0;	// プレイヤーが塗った面の数
 	int m_enemyMeshCount = 0;	// 敵が塗ったの面の数
@@ -115,6 +104,11 @@ public:
 	// 取得/設定
 public:
 
+	//uint32_t[] GetPixelCount() const
+	//{
+	//	return m_pixelCount;
+	//}
+
 	// プレイヤーが塗った面の数の取得
 	int GetPlayerMeshCount() const override
 	{
@@ -142,9 +136,6 @@ public:
 	// 内部実装
 private:
 
-	// 面に色を塗る
-	void PaintFace(Triangle* face, const DirectX::SimpleMath::Color& color);
-
 	// プロパティの取得
 	virtual const std::vector<PropertyInfo>& GetProperties() const override
 	{
@@ -158,7 +149,7 @@ private:
 	}
 
 	// 面を塗る
-	void PaintFace(const DirectX::SimpleMath::Color& color, int id);
+	void Paint(const DirectX::SimpleMath::Color& color, int id);
 
 	// 衝突点からUV座標を求める
 	DirectX::SimpleMath::Vector2 CalcUV(
