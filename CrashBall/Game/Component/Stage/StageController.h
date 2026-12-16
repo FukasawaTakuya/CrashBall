@@ -31,7 +31,7 @@ class  StageController :
 {
 	static constexpr int TEAM_NUM = 4;			// チーム数
 	static constexpr int BIN_NUM = 128;			// ビン数
-	static constexpr int BIN_WIDTH = 400;		// ビンの幅
+	//static constexpr int BIN_WIDTH = 400;		// ビンの幅
 	static constexpr int CONSUM_NUM = 70000;	// 消費ペイント数
 
 	// メンバ変数の宣言 -----------------------------------------------
@@ -47,9 +47,6 @@ private:
 
 	// モデル
 	const MyModel* m_model = nullptr;
-
-	// コンピュートシェーダーに渡す色情報
-	DirectX::SimpleMath::Color m_colors[TEAM_NUM];
 
 	// コンピュートシェーダーからデータを書き込む
 	uint32_t m_pixelCount[TEAM_NUM] = { 0, 0, 0, 0 };
@@ -75,6 +72,9 @@ private:
 	int m_normalMeshCount = 0;	// 何も塗られていない面の数
 	float m_floorNormalY = 0.0f;// 床判定基準になる法線のY成分
 
+	int m_prevFps;	// 前フレームのFPS
+
+	// 面積計算を行うか
 	bool m_isCalculate = true;
 
 	// プロパティの設定

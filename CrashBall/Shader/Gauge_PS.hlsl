@@ -11,7 +11,8 @@ struct PSInput
 // ゲージ用の定数バッファ
 cbuffer GaugeCBuffer : register(b1)
 {
-    uint pixelCount[4];
+    float pixelAmount[4];
+    float4 gameColor[4];
 }
 
 float4 main(PSInput pin) : SV_Target0

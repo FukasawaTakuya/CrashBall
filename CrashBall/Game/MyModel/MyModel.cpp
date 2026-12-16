@@ -121,6 +121,7 @@ void MyModel::Draw(
 			pixelShader->GetShaderTextrueInfo("Depth")->texture = nullptr;
 		}
 
+		// サブメッシュの描画
 		for (auto& submesh : m_submeshList)
 		{
 			MaterialData mat = m_materialDataList[submesh.materialIndex];
@@ -166,7 +167,6 @@ void MyModel::Draw(
 			// 描画
 			context->DrawIndexed(submesh.indexCount, submesh.indexStart, 0);
 		}
-
 	}
 
 	// バインドの解除

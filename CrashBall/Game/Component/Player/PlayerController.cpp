@@ -37,7 +37,7 @@ void PlayerController::Awake()
 	ModelRenderer* modelRenderer = GetGameObject()->GetComponent<ModelRenderer>();
 
 	modelRenderer->SetTintColor(
-		Scriptable::GetScriptableObject<GameColor>()->m_playerColor);
+		Scriptable::GetScriptableObject<GameColor>()->m_gameColor[0]);
 }
 
 /**

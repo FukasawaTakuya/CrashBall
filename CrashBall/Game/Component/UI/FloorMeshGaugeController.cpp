@@ -1,5 +1,5 @@
 ﻿/*****************************************************************//**
- * \file   FloorMeshGaugeController.cpp
+ * \file   PaintGaugeController.cpp
  * \brief  床メッシュゲージ操作コンポーネント
  *
  * \author 深沢拓矢
@@ -12,7 +12,7 @@
 
 using namespace DirectX;
 
-RegisterComponent(FloorMeshGaugeController)
+RegisterComponent(PaintGaugeController)
 
 
 /**
@@ -20,7 +20,7 @@ RegisterComponent(FloorMeshGaugeController)
  *
  * \param gameObject コンポーネントを所有するゲームオブジェクト
  */
-FloorMeshGaugeController::FloorMeshGaugeController(IGameObject* gameObject)
+PaintGaugeController::PaintGaugeController(IGameObject* gameObject)
 	: Component(gameObject)
 {
 }
@@ -30,7 +30,7 @@ FloorMeshGaugeController::FloorMeshGaugeController(IGameObject* gameObject)
  * \brief アタッチ時の処理
  * 
  */
-void FloorMeshGaugeController::Awake()
+void PaintGaugeController::Awake()
 {
 	// ゲージのコンポーネントのキャッシュの取得
 	m_playerGaugeController = m_pPalyerMeshGauge->GetComponent<SliderController>();
@@ -45,7 +45,7 @@ void FloorMeshGaugeController::Awake()
  * 
  * \param gameContext ゲーム用のコンテキスト
  */
-void FloorMeshGaugeController::Start(const GameContext& gameContext)
+void PaintGaugeController::Start(const GameContext& gameContext)
 {
 	// 切り取り量の設定
 	m_playerGaugeController->SetCurrentAmount(0.0f);
@@ -61,7 +61,7 @@ void FloorMeshGaugeController::Start(const GameContext& gameContext)
  * 
  * \param gameContext ゲーム用のコンテキスト
  */
-void FloorMeshGaugeController::Update(const GameContext& gameContext)
+void PaintGaugeController::Update(const GameContext& gameContext)
 {
 	int playerMeshCount = m_pStageController->GetPlayerMeshCount();	// プレイヤーの面の数
 	int enemyMeshCount = m_pStageController->GetEnemyMeshCount();	// 敵の面の数

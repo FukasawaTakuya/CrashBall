@@ -44,13 +44,10 @@ void StageController::Awake()
 	// ゲームカラーの取得
 	m_gameColor = Scriptable::GetScriptableObject<GameColor>();
 
-	m_colors[0] = m_gameColor->m_playerColor;
-	m_colors[1] = m_gameColor->m_enemyColor[0];
-	m_colors[2] = m_gameColor->m_enemyColor[1];
-	m_colors[3] = m_gameColor->m_enemyColor[2];
-
 	// モデルの取得
 	m_model = GetGameObject()->GetComponent<ModelRenderer>()->GetModel();
+
+	m_prevFps = Time::GetFPS();
 
 	// 計算フラグ
 	if (m_isCalculate)
@@ -63,7 +60,7 @@ void StageController::Awake()
 		// UAVの書き込み先を設定
 		cShader->SetCpuData("outPutPaintArea", m_pixelCount);
 		// 定数バッファの設定
-		cShader->GetConstatntBufferInfo("Colors")->SetVariable("gameColor", m_colors);
+		cShader->GetConstatntBufferInfo("Colors")->SetVariable("gameColor", m_gameColor->m_gameColor);
 		// テクスチャ
 		cShader->GetShaderTextrueInfo("PaintTexture")->texture = Paint::GetPaintTexture();
 
@@ -76,7 +73,7 @@ void StageController::Awake()
 		cShader->SetCpuData("Hist", m_hist);
 		// ヒストグラム情報の設定
 		m_histCBufferInfo = cShader->GetConstatntBufferInfo("HistInfo");
-		m_histCBufferInfo->SetVariable("BinWidth", BIN_WIDTH);
+		m_histCBufferInfo->SetVariable("BinWidth", m_prevFps * 3);
 		m_histCBufferInfo->SetVariable("NowFrame", Time::GetFrameCount());
 		// テクスチャ設定
 		cShader->GetShaderTextrueInfo("PaintTexture")->texture = Paint::GetPaintTexture();
@@ -85,7 +82,7 @@ void StageController::Awake()
 		cShader = m_computShaderController->GetShader("PaintErase_CS");
 		// ヒストグラム情報
 		auto cbuffer = cShader->GetConstatntBufferInfo("HistInfo");
-		cbuffer->SetVariable("BinWidth", BIN_WIDTH);
+		cbuffer->SetVariable("BinWidth", m_prevFps * 3);
 		cbuffer->SetVariable("NowFrame", Time::GetFrameCount());
 		// テクスチャ設定
 		// 書き換えテクスチャ
@@ -96,7 +93,7 @@ void StageController::Awake()
 	}
 
 	m_modelRenderer->GetPixelShader()->GetShaderTextrueInfo("PaintTexture")->texture = Paint::GetPaintTexture();
-	m_modelRenderer->GetPixelShader()->GetConstatntBufferInfo("Colors")->SetVariable("gameColor", m_colors);
+	m_modelRenderer->GetPixelShader()->GetConstatntBufferInfo("Colors")->SetVariable("gameColor", m_gameColor->m_gameColor);
 	m_modelRenderer->GetPixelShader()->GetConstatntBufferInfo("Colors")->SetVariable("Size", 4096.0f * 2.0f);
 
 
@@ -117,7 +114,7 @@ void StageController::Start(const GameContext& gameContext)
 			// 衝突オブジェクトがプレイヤーの時の処理
 			if (tag == ObjectTag::Player)
 			{
-				PaintFace(m_gameColor->m_playerColor, 0);
+				PaintFace(m_gameColor->m_gameColor[0], 0);
 			}
 			// 衝突オブジェクトが敵の時の処理
 			else if (tag == ObjectTag::Enemy)
@@ -126,7 +123,7 @@ void StageController::Start(const GameContext& gameContext)
 				// 敵が睡眠状態でないなら塗る
 				if (!enemyController->GetIsSleep())
 				{
-					PaintFace(enemyController->GetEnemyColor(), enemyController->GetEnemyID() + 1);
+					PaintFace(enemyController->GetEnemyColor(), enemyController->GetEnemyID());
 				}
 			}
 		});
@@ -149,6 +146,13 @@ void StageController::Update(const GameContext& gameContext)
 		m_histCBufferInfo->SetVariable("NowFrame", Time::GetFrameCount());
 		int xx = m_hist[0];
 		xx = Time::GetFrameCount();
+
+		int currentFps = Time::GetFPS();
+		if (std::abs(m_prevFps - currentFps) >= 10)
+		{
+			m_histCBufferInfo->SetVariable("BinWidth", currentFps * 3);
+		}
+		m_prevFps = currentFps;
 	}
 }
 
@@ -191,6 +195,7 @@ void StageController::ErasePaint(int id, int eraseNum)
 	cbuffer->SetVariable("EraseBin", eraseBin + id * BIN_NUM);
 	cbuffer->SetVariable("PartialNum", partial);
 	cShader->GetConstatntBufferInfo("HistInfo")->SetVariable("NowFrame", Time::GetFrameCount());
+	cShader->GetConstatntBufferInfo("HistInfo")->SetVariable("BinWidth", Time::GetFPS() * 3);
 	// シェーダー更新トリガーを起こす
 	m_computShaderController->EnableUpdateTrigger("PaintErase_CS");
 

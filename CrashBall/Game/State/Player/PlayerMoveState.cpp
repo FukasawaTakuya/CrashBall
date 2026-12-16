@@ -126,7 +126,7 @@ void PlayerMoveState::Update(const GameContext& gameContext)
     }
 
 
-    // アンビエントカラーの設定
+    // 固有色の設定
     m_easeTint.DoEase(Time::GetElapsedTime());
     m_modelRenderer->SetTintColor(m_easeTint.GetValue());
 

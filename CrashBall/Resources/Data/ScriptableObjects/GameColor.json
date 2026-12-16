@@ -10,7 +10,7 @@
             "isActive": true,
             "properties": [
                 {
-                    "name": "playerColor",
+                    "name": "gameColor[0]",
                     "data": {
                         "a": 1.0,
                         "b": 1.0,
@@ -19,7 +19,7 @@
                     }
                 },
                 {
-                    "name": "enemyColor[0]",
+                    "name": "gameColor[1]",
                     "data": {
                         "a": 1.0,
                         "b": 0.6898468732833862,
@@ -28,7 +28,7 @@
                     }
                 },
                 {
-                    "name": "enemyColor[1]",
+                    "name": "gameColor[2]",
                     "data": {
                         "a": 1.0,
                         "b": 0.12455517053604126,
@@ -37,7 +37,7 @@
                     }
                 },
                 {
-                    "name": "enemyColor[2]",
+                    "name": "gameColor[3]",
                     "data": {
                         "a": 1.0,
                         "b": 0.20140324532985687,

@@ -105,12 +105,6 @@ void PlayerAttackState::Update(const GameContext& gameContext)
 		m_rigidbody->SetVelocity(attackDirection * playerController->GetAttackSpeed());
 	}
 
-	// 空中でも回転させる
-	if (!m_ballController->GetIsGround())
-	{
-		m_ballController->AddRotate();
-	}
-
 	// タイマーの更新
 	m_timer += Time::GetUnscaleElapsedTime();
 	// イージングの実行

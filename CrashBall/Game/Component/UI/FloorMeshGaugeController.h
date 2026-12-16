@@ -1,5 +1,5 @@
 ﻿/*****************************************************************//**
- * \file   FloorMeshGaugeController.h
+ * \file   PaintGaugeController.h
  * \brief  床メッシュゲージ操作コンポーネント
  * 
  * \author 深沢拓矢
@@ -22,7 +22,7 @@
 /**
  * @brief 床メッシュゲージ操作コンポーネント
  */
-class  FloorMeshGaugeController : public Component {
+class  PaintGaugeController : public Component {
 
 	// メンバ変数の宣言 -----------------------------------------------
 private:
@@ -53,17 +53,17 @@ private:
 	EndProperty()
 
 	// コンポーネント名の設定
-	SetCompName("FloorMeshGaugeController")
+	SetCompName("PaintGaugeController")
 
 
 	// メンバ関数の宣言 -------------------------------------------------
 	// コンストラクタ/デストラクタ
 public:
 
-	FloorMeshGaugeController(IGameObject* gameObject);
+	PaintGaugeController(IGameObject* gameObject);
 
 	// デストラクタ
-	~FloorMeshGaugeController() = default;
+	~PaintGaugeController() = default;
 
 	// 操作
 public:

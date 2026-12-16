@@ -145,7 +145,7 @@ void EnemyController::Damage(float damage)
 
 DirectX::SimpleMath::Color EnemyController::GetEnemyColor() const
 {
-	return Scriptable::GetScriptableObject<GameColor>()->m_enemyColor[m_enemyID];
+	return Scriptable::GetScriptableObject<GameColor>()->m_gameColor[m_enemyID];
 }
 
 /**
