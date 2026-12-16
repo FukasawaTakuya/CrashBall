@@ -176,7 +176,7 @@ void ModelRendererManager::RenderMask(
 			proj,
 			renderCommand.tintColor,
 			renderCommand.vertexShader,
-			renderCommand.pixelShader,
+			nullptr,
 			SimpleMath::Vector3::Zero,
 			SimpleMath::Matrix::Identity,
 			SimpleMath::Matrix::Identity,

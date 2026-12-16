@@ -44,17 +44,7 @@ void UIRendererManager::Render(
 
 	spriteBatch->Begin(
 		DX11::SpriteSortMode_Immediate, 
-		states->AlphaBlend(),
-		nullptr,
-		nullptr,
-		nullptr,
-		[&pixelShader, &context]()
-		{
-			//if (pixelShader != nullptr && pixelShader->IsHasShader())
-			//{
-			//	pixelShader->Bind(context);
-			//}
-		});
+		states->AlphaBlend());
 
 	for (auto& renderCommand : m_renderCommand)
 	{
@@ -65,6 +55,7 @@ void UIRendererManager::Render(
 
 			if (renderCommand.pixelShader->IsHasShader())
 			{
+				renderCommand.pixelShader->UpdateSubResources(context);
 				renderCommand.pixelShader->Bind(context);
 			}
 

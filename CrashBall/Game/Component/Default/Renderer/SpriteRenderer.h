@@ -174,6 +174,12 @@ public:
 		return m_spriteKey;
 	}
 
+	// ピクセルシェーダーの取得
+	Shader* GetPixelShader() const
+	{
+		return m_pixelShader.get();
+	}
+
 	// スプライトの設定
 	void SetSprite(const ISpriteManager* spriteManager)
 	{

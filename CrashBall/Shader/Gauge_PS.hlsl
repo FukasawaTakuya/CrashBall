@@ -11,7 +11,7 @@ struct PSInput
 // ゲージ用の定数バッファ
 cbuffer GaugeCBuffer : register(b1)
 {
-    float pixelAmount[4];
+    float4 gaugeThreshold;
     float4 gameColor[4];
 }
 
@@ -19,6 +19,12 @@ float4 main(PSInput pin) : SV_Target0
 {
     float4 pout = Texture.Sample(TextureSampler, pin.texCoord) * pin.color;
     
-    pout = float4(1, 0, 0, 1) * pout.a;
+    int colorIndex = 0;
+    
+    colorIndex += step(gaugeThreshold[0], pin.texCoord.x);
+    colorIndex += step(gaugeThreshold[1], pin.texCoord.x);
+    colorIndex += step(gaugeThreshold[2], pin.texCoord.x);
+    
+    pout = gameColor[colorIndex] * pout;
     return pout;
 }

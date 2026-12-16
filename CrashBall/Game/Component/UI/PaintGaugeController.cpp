@@ -9,6 +9,8 @@
 #include "PaintGaugeController.h"
 #include "Game/Framework/Time.h"
 #include "Game/Color/GameColor.h"
+#include "Game/ScriptableObject/Scriptable.h"
+
 
 using namespace DirectX;
 
@@ -32,12 +34,12 @@ PaintGaugeController::PaintGaugeController(IGameObject* gameObject)
  */
 void PaintGaugeController::Awake()
 {
-	// ゲージのコンポーネントのキャッシュの取得
-	m_playerGaugeController = m_pPalyerMeshGauge->GetComponent<SliderController>();
-	m_enemyGaugeController = m_pEnemyMeshGauge->GetComponent<SliderController>();
-	// テキストのコンポーネントのキャッシュの取得
-	m_playerTextRenderer = m_pPlayerMeshNumText->GetComponent<TextRenderer>();
-	m_enemyTextRenderer = m_pEnemyMeshNumText->GetComponent<TextRenderer>();
+	m_spriteRenderer = GetGameObject()->GetComponent<SpriteRenderer>();
+	m_pixelShader = m_spriteRenderer->GetPixelShader();
+	m_paintInfoCbuffer = m_pixelShader->GetConstatntBufferInfo("GaugeCBuffer");
+
+	m_paintInfoCbuffer->SetVariable(
+		"gameColor", Scriptable::GetScriptableObject<GameColor>()->m_gameColor);
 }
 
 /**
@@ -47,13 +49,6 @@ void PaintGaugeController::Awake()
  */
 void PaintGaugeController::Start(const GameContext& gameContext)
 {
-	// 切り取り量の設定
-	m_playerGaugeController->SetCurrentAmount(0.0f);
-	m_enemyGaugeController->SetCurrentAmount(0.0f);
-
-	// テキストの設定
-	m_playerTextRenderer->SetText(L"Player:0面");
-	m_enemyTextRenderer->SetText(L"Enemy:0面");
 }
 
 /**
@@ -63,25 +58,37 @@ void PaintGaugeController::Start(const GameContext& gameContext)
  */
 void PaintGaugeController::Update(const GameContext& gameContext)
 {
-	int playerMeshCount = m_pStageController->GetPlayerMeshCount();	// プレイヤーの面の数
-	int enemyMeshCount = m_pStageController->GetEnemyMeshCount();	// 敵の面の数
-	int totalMeshCount = playerMeshCount + enemyMeshCount;	// 全体の面の数
+	const std::array<uint32_t, 4> pixelCount = m_pStageController->GetPixelCount();
 
-	if (totalMeshCount == 0) totalMeshCount = 1;
+	int totalPixelCount = 0;
 
-	// 全体の面に対する塗った面の割合
-	float playerFillAmount = static_cast<float>(playerMeshCount) / static_cast<float>(totalMeshCount);
-	float enemyFillAmount = static_cast<float>(enemyMeshCount) / static_cast<float>(totalMeshCount);
+	// 塗装ピクセルの合計
+	for (auto& count : pixelCount)
+	{
+		totalPixelCount += count;
+	}
 
-	// 目標値の設定
-	m_enemyGaugeController->SetTargetAmount(enemyFillAmount);
-	m_playerGaugeController->SetTargetAmount(playerFillAmount);
-	// スライド
-	m_enemyGaugeController->Slide();
-	m_playerGaugeController->Slide();
+	if (totalPixelCount > 0)
+	{
+		m_gaugeThreshold[0] = static_cast<float>(pixelCount[0]) / totalPixelCount;
+		m_gaugeThreshold[3] = 1.0f;
 
-	// テキストの設定
-	m_playerTextRenderer->SetText(L"Player:{:.1f}%", playerFillAmount * 100);
-	m_enemyTextRenderer->SetText(L"Enemy:{:.1f}%", enemyFillAmount * 100);
+		// それぞれの割合を求める
+		for (int i = 1; i < m_gaugeThreshold.size() - 1; i++)
+		{
+			m_gaugeThreshold[i] = m_gaugeThreshold[i - 1] + 
+				static_cast<float>(pixelCount[i]) / totalPixelCount;
+		}
+	}
+	else
+	{
+		// それぞれの割合を求める
+		for (int i = 0; i < m_gaugeThreshold.size(); i++)
+		{
+			m_gaugeThreshold[i] = 0.25f * (i + 1);
+		}
+	}
+
+	m_paintInfoCbuffer->SetVariable("gaugeThreshold", m_gaugeThreshold);
 }
 

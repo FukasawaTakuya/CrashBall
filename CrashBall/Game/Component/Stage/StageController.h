@@ -26,7 +26,6 @@
  */
 class  StageController : 
 	public Component,			// 基底コンポーネント
-	public IFloorMeshGetter,	// 床メッシュ関連情報取得
 	public IPaintEraser			// ペイント消費
 {
 	static constexpr int TEAM_NUM = 4;			// チーム数
@@ -59,7 +58,6 @@ private:
 	int m_playerMeshCount = 0;	// プレイヤーが塗った面の数
 	int m_enemyMeshCount = 0;	// 敵が塗ったの面の数
 	int m_normalMeshCount = 0;	// 何も塗られていない面の数
-	float m_floorNormalY = 0.0f;// 床判定基準になる法線のY成分
 
 	int m_prevFps;	// 前フレームのFPS
 
@@ -95,40 +93,38 @@ public:
 	// 更新
 	void Update(const GameContext& gameContext) override;
 
-	// 描画
-	void Render(const RenderContext& renderContext) override;
-
 	// ペイント消去
 	void ErasePaint(int id, int eraseNum) override;
 
 	// 取得/設定
 public:
 
-	//uint32_t[] GetPixelCount() const
-	//{
-	//	return m_pixelCount;
-	//}
+	// 塗装ピクセル数の取得
+	const std::array<uint32_t, 4>& GetPixelCount() const
+	{
+		return m_pixelCountArray;
+	}
 
 	// プレイヤーが塗った面の数の取得
-	int GetPlayerMeshCount() const override
+	int GetPlayerMeshCount() const
 	{
-		return m_playerMeshCount;
+		return m_pixelCount[0];
 	}
 
 	// 敵が塗ったの面の数の取得
-	int GetEnemyMeshCount() const override
+	int GetEnemyMeshCount() const
 	{
-		return m_enemyMeshCount;
+		return m_pixelCount[1];
 	}
 
 	// 何も塗られていない面の数の取得
-	int GetNormalMeshCount() const override
+	int GetNormalMeshCount() const
 	{
 		return m_normalMeshCount;
 	}
 
 	// 面の合計の取得
-	int GetTotalMeshCount() const override
+	int GetTotalMeshCount() const
 	{
 		return 2048 * 2048;
 	}

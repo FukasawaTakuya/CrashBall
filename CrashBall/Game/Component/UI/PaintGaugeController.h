@@ -27,28 +27,16 @@ class  PaintGaugeController : public Component {
 	// メンバ変数の宣言 -----------------------------------------------
 private:
 
-	// 管理ゲームオブジェクト
-	IGameObject* m_pPalyerMeshGauge		= nullptr;	// プレイヤーが塗った面のゲージ
-	IGameObject* m_pEnemyMeshGauge		= nullptr;	// 敵が塗った面のゲージ
-	IGameObject* m_pPlayerMeshNumText	= nullptr;	// プレイヤーのメッシュ数表示
-	IGameObject* m_pEnemyMeshNumText	= nullptr;	// 敵のメッシュ数表示
-
 	const StageController* m_pStageController = nullptr;	// 面の数取得用
 
-	// ゲージのコンポーネントのキャッシュ
-	SliderController* m_playerGaugeController	= nullptr;
-	SliderController* m_enemyGaugeController	= nullptr;
+	SpriteRenderer*		m_spriteRenderer	= nullptr;	// コンポーネントのキャッシュ
+	Shader*				m_pixelShader		= nullptr;	// ピクセルシェーダーのキャッシュ
+	ConstantBufferInfo* m_paintInfoCbuffer	= nullptr;	// 定数バッファ情報のキャッシュ
 
-	// テキストのコンポーネントのキャッシュ
-	TextRenderer* m_playerTextRenderer = nullptr;
-	TextRenderer* m_enemyTextRenderer  = nullptr;
+	std::array<float, 4> m_gaugeThreshold;	// ゲージの割合
 
 	// プロパティの設定
 	BeginProperty()
-		AddProperty(m_pPalyerMeshGauge	, PropertyType::GameObject)
-		AddProperty(m_pPlayerMeshNumText, PropertyType::GameObject)
-		AddProperty(m_pEnemyMeshGauge,	  PropertyType::GameObject)
-		AddProperty(m_pEnemyMeshNumText	, PropertyType::GameObject)
 		AddProperty(m_pStageController	, PropertyType::Component)
 	EndProperty()
 

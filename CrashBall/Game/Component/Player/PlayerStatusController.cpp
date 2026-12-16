@@ -39,10 +39,10 @@ void PlayerStatusController::Awake()
  */
 void PlayerStatusController::Update(const GameContext& gameContext)
 {
-	if (m_pFloorMeshGetter == nullptr) return;
+	if (m_pStageController == nullptr) return;
 
 	// プレイヤーの面の数が攻撃コストより多ければフラグをオン
-	if (m_pFloorMeshGetter->GetPlayerMeshCount() >= m_attackCost)
+	if (m_pStageController->GetPlayerMeshCount() >= m_attackCost)
 	{
 		m_canAttack = true;
 	}
@@ -53,8 +53,8 @@ void PlayerStatusController::Update(const GameContext& gameContext)
 
 	if (!m_goAttack)
 	{
-		int playerMeshCount = m_pFloorMeshGetter->GetPlayerMeshCount();
-		int enemyMeshCount = m_pFloorMeshGetter->GetEnemyMeshCount();
+		int playerMeshCount = m_pStageController->GetPlayerMeshCount();
+		int enemyMeshCount = m_pStageController->GetEnemyMeshCount();
 
 		m_attackPower = (playerMeshCount - m_attackCost) / m_powerUpRate;
 

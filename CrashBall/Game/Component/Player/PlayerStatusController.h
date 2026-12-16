@@ -19,7 +19,7 @@ class  PlayerStatusController: public Component {
 	// メンバ変数の宣言 -----------------------------------------------
 private:
 
-	float m_attackPower = 0;	// 攻撃力
+	float m_attackPower;	// 攻撃力
 	bool m_canAttack = false;	// 攻撃可能フラグ
 	bool m_isAttack  = false;	// 攻撃中フラグ
 	bool m_goAttack = false;	// 攻撃実行フラグ
@@ -32,16 +32,16 @@ private:
 	float m_minAttackPower;	// 最低攻撃力
 	float m_powerUpRate;	// 強化倍率
 
-	const StageController* m_pFloorMeshGetter = nullptr;	// 床メッシュ取得コンポーネント
+	const StageController* m_pStageController = nullptr;	// 床メッシュ取得コンポーネント
 
 	// プロパティの設定
 	BeginProperty()
-		AddProperty(m_attackCost, PropertyType::Int)
-		AddProperty(m_eraseCount, PropertyType::Int)
-		AddProperty(m_minAttackPower, PropertyType::Float)
-		AddProperty(m_powerUpRate, PropertyType::Float)
-		AddProperty(m_pFloorMeshGetter, PropertyType::Component)
-		AddProperty(m_attackColor, PropertyType::Color)
+		AddProperty(m_attackCost,		PropertyType::Int)
+		AddProperty(m_eraseCount,		PropertyType::Int)
+		AddProperty(m_minAttackPower,	PropertyType::Float)
+		AddProperty(m_powerUpRate,		PropertyType::Float)
+		AddProperty(m_pStageController, PropertyType::Component)
+		AddProperty(m_attackColor,		PropertyType::Color)
 	EndProperty()
 
 	// コンポーネント名の設定

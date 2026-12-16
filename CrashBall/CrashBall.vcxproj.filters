@@ -651,9 +651,11 @@
     <ClInclude Include="Game\Component\Default\Renderer\MaskRenderer.h">
       <Filter>Game\Component\Default\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="Game\RendererManager\UIRendererManager.h" />
     <ClInclude Include="Game\Component\UI\ReticleController.h">
       <Filter>Game\Component\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\RendererManager\UIRendererManager.h">
+      <Filter>Game\RendererManager</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -986,9 +988,11 @@
     <ClCompile Include="Game\Component\Default\Renderer\MaskRenderer.cpp">
       <Filter>Game\Component\Default\Renderer</Filter>
     </ClCompile>
-    <ClCompile Include="Game\RendererManager\UIRendererManager.cpp" />
     <ClCompile Include="Game\Component\UI\ReticleController.cpp">
       <Filter>Game\Component\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\RendererManager\UIRendererManager.cpp">
+      <Filter>Game\RendererManager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

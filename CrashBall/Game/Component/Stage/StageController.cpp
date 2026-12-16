@@ -143,27 +143,23 @@ void StageController::Update(const GameContext& gameContext)
 
 	if (m_isCalculate)
 	{
+		// 現フレームカウントを渡す
 		m_histCBufferInfo->SetVariable("NowFrame", Time::GetFrameCount());
-		int xx = m_hist[0];
-		xx = Time::GetFrameCount();
 
+		// ビンの長さの調整
 		int currentFps = Time::GetFPS();
 		if (std::abs(m_prevFps - currentFps) >= 10)
 		{
 			m_histCBufferInfo->SetVariable("BinWidth", currentFps * 3);
 		}
 		m_prevFps = currentFps;
+
+		// 外部取得用にコピー
+		for (int i = 0; i < m_pixelCountArray.size(); i++)
+		{
+			m_pixelCountArray[i] = m_pixelCount[i];
+		}
 	}
-}
-
-
-/**
- * \brief 描画
- * 
- * \param renderContext
- */
-void StageController::Render(const RenderContext& renderContext)
-{
 }
 
 

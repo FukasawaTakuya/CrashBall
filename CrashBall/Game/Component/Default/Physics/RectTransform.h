@@ -245,13 +245,22 @@ public:
 	// 実行中の親の設定
 	void SetParentInRunTime(RectTransform* parent)
 	{
+		if (m_parent != nullptr)
+		{
+			m_localPosition += m_parent->GetWorldPosition();
+			m_localRotate += m_parent->GetWorldRotate();
+			m_localScale = m_localScale * m_parent->GetLocalScale();
+		}
+
+		m_parent = parent;
+
 		if (parent != nullptr)
 		{
-			m_parent = parent;
 			m_localPosition -= parent->GetWorldPosition();
 			m_localRotate -= parent->GetWorldRotate();
 			m_localScale = m_localScale / parent->GetLocalScale();
 		}
+
 	}
 
 	// ビルド時の親の設定

@@ -29,6 +29,9 @@ public:
 	// 取得/設定
 public:
 
+	// 塗装ピクセル数の取得
+	virtual const std::array<uint32_t, 4>& GetPixelCount() const = 0;
+
 	// プレイヤーが塗った面の数の取得
 	virtual int GetPlayerMeshCount() const = 0;
 

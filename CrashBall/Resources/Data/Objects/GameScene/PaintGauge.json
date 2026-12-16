@@ -1,5 +1,5 @@
 {
-    "name": "EnemyMeshGauge",
+    "name": "PaintGauge",
     "tag": "Default",
     "id": 8,
     "isActive": true,
@@ -15,14 +15,14 @@
                 },
                 {
                     "name": "pixelShaderKey",
-                    "data": "Sprite_PS"
+                    "data": "Gauge_PS"
                 },
                 {
                     "name": "color",
                     "data": {
                         "a": 1.0,
-                        "b": 0.7568627595901489,
-                        "g": 0.7137255072593689,
+                        "b": 1.0,
+                        "g": 1.0,
                         "r": 1.0
                     }
                 },
@@ -43,7 +43,7 @@
                 },
                 {
                     "name": "fillAmount",
-                    "data": 0.0
+                    "data": 1.0
                 },
                 {
                     "name": "spriteEffects",
@@ -59,8 +59,8 @@
                 {
                     "name": "localPosition",
                     "data": {
-                        "x": 0.0,
-                        "y": 29.0
+                        "x": 960.0,
+                        "y": 1005.0
                     }
                 },
                 {
@@ -70,8 +70,8 @@
                 {
                     "name": "localScale",
                     "data": {
-                        "x": 0.9375,
-                        "y": 0.30000001192092896
+                        "x": 1.5,
+                        "y": 1.5
                     }
                 },
                 {
@@ -88,6 +88,17 @@
                 {
                     "name": "slideSpeed",
                     "data": 5.0
+                }
+            ]
+        },
+        {
+            "compName": "PaintGaugeController",
+            "id": 115,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "pStageController",
+                    "data": 68
                 }
             ]
         }
