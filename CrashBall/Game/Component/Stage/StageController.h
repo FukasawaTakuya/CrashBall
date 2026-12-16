@@ -145,7 +145,7 @@ private:
 	}
 
 	// 面を塗る
-	void Paint(const DirectX::SimpleMath::Color& color, int id);
+	void Paint(const DirectX::SimpleMath::Color& color, float scale, int id);
 
 	// 衝突点からUV座標を求める
 	DirectX::SimpleMath::Vector2 CalcUV(

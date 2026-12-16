@@ -41,6 +41,7 @@ void GameManager::Start(const GameContext& gameContext)
 	// イージングの初期化
 	m_easeTimeScale.Initialize([](float s, float e, float t) {return std::lerp(s, e, t); });
 	m_easeTimeScale.Set(Ease::Linear, 1.0f, 0.0f, 1.0f);
+
 }
 
 /**
@@ -70,6 +71,14 @@ void GameManager::Update(const GameContext& gameContext)
 	// タイマーが０になった時
 	if (m_pGameTimer->GetTimer() == 0.0f)
 	{
-		m_changeSceneScreen->SceneOut("TitleScene");
+		//m_changeSceneScreen->SceneOut("TitleScene");
+
+		m_easeTimeScale.DoEase(Time::GetElapsedTime());
+		Time::GenaratoTimeScale(-Time::GetUnscaleElapsedTime());
+
+		if (Time::GetTimeScale() == 0.0f)
+		{
+			//m_changeSceneScreen->SceneOut("TitleScene");
+		}
 	}
 }

@@ -76,7 +76,7 @@
             "properties": [
                 {
                     "name": "gameTime",
-                    "data": 300.0
+                    "data": 30.0
                 }
             ]
         },

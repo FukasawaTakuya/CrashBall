@@ -114,7 +114,7 @@ void StageController::Start(const GameContext& gameContext)
 			// 衝突オブジェクトがプレイヤーの時の処理
 			if (tag == ObjectTag::Player)
 			{
-				Paint(m_gameColor->m_gameColor[0], 0);
+				Paint(m_gameColor->m_gameColor[0], 1.0f, 0);
 			}
 			// 衝突オブジェクトが敵の時の処理
 			else if (tag == ObjectTag::Enemy)
@@ -123,7 +123,7 @@ void StageController::Start(const GameContext& gameContext)
 				// 敵が睡眠状態でないなら塗る
 				if (!enemyController->GetIsSleep())
 				{
-					Paint(enemyController->GetEnemyColor(), enemyController->GetEnemyID());
+					Paint(enemyController->GetEnemyColor(), 1.0f, enemyController->GetEnemyID());
 				}
 			}
 		});
@@ -203,7 +203,7 @@ void StageController::ErasePaint(int id, int eraseNum)
  * 
  * \param color 色
  */
-void StageController::Paint(const DirectX::SimpleMath::Color& color, int id)
+void StageController::Paint(const DirectX::SimpleMath::Color& color, float scale, int id)
 {
 	auto& faces = m_meshCollider->GetFace();
 	auto& indexList = m_model->GetIndexList();
@@ -221,7 +221,7 @@ void StageController::Paint(const DirectX::SimpleMath::Color& color, int id)
 		SimpleMath::Vector2 uv = CalcUV(collisionPos, v0, v1, v2);
 
 		// 塗り
-		Paint::Paint(uv, color, id);
+		Paint::Paint(uv, color, scale, id);
 	}
 }
 

@@ -26,6 +26,7 @@ public:
 	virtual void RegisterRenderCommnad(
 		const DirectX::SimpleMath::Vector2& position,
 		const DirectX::SimpleMath::Color& color,
+		float scale,
 		int id) = 0;
 
 	// ペイントのクリア

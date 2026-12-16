@@ -21,8 +21,8 @@
                     "name": "localRotate",
                     "data": {
                         "x": 0.6958561539649963,
-                        "y": 1.0195481777191162,
-                        "z": 0.5303502678871155
+                        "y": 1.0195482969284058,
+                        "z": 0.5303503274917603
                     }
                 },
                 {
@@ -126,7 +126,7 @@
                 },
                 {
                     "name": "revivalTime",
-                    "data": 15.0
+                    "data": 20.0
                 },
                 {
                     "name": "sleepDiffuse",
@@ -139,7 +139,7 @@
                 },
                 {
                     "name": "acceleration",
-                    "data": 40.0
+                    "data": 45.0
                 },
                 {
                     "name": "avoidDoomDistance",

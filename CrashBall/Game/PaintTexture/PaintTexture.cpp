@@ -40,9 +40,10 @@ PaintTexture::PaintTexture(RenderTextureMangaer* renderTextureManager)
 void PaintTexture::RegisterRenderCommnad(
 	const DirectX::SimpleMath::Vector2& position, 
 	const DirectX::SimpleMath::Color& color,
+	float scale,
 	int id)
 {
-	m_paintCommands.emplace_back(position, color, id);
+	m_paintCommands.emplace_back(position, color, scale, id);
 }
 
 /**
@@ -117,7 +118,7 @@ void PaintTexture::Draw(
 			paintCommand.color,
 			0.0f,
 			SimpleMath::Vector2(m_inkSpriteWidth / 2.0f, m_inkSpriteHeight / 2.0f),
-			INKSPRITE_SCALE);
+			INKSPRITE_SCALE * paintCommand.scale);
 	}
 
 	// 描画終了

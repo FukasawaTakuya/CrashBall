@@ -9,12 +9,13 @@ namespace Paint
 	inline void Paint(
 		const DirectX::SimpleMath::Vector2& position,
 		const DirectX::SimpleMath::Color& color,
+		float scale,
 		int id)
 	{
 		IPaintTexture* paintTexture = ServiceLocator::Get<IPaintTexture>();
 		if (paintTexture != nullptr)
 		{
-			paintTexture->RegisterRenderCommnad(position, color, id);
+			paintTexture->RegisterRenderCommnad(position, color, scale, id);
 		}
 	}
 
