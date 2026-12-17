@@ -13,6 +13,7 @@
 #include "Game/Component/Default/Renderer/SpriteRenderer.h"
 
 #include "Game/Common/Easing.h"
+#include "Game/Common/EventTimer.h"
 
 /**
  * @brief リザルトパネル
@@ -23,17 +24,22 @@ class  ResultController : public Component {
 
 	bool m_isResult = false;
 
-	RectTransform* m_pMinimapTrans = nullptr;
-	SpriteRenderer* m_pResultPanelRenderer = nullptr;
+	RectTransform* m_pMinimapTrans = nullptr;			// ミニマップのトランスフォーム
+	SpriteRenderer* m_pResultPanelRenderer = nullptr;	// リザルトパネルのスプライトレンダラー
 
-	DirectX::SimpleMath::Vector2 m_minimapPos;
+	DirectX::SimpleMath::Vector2 m_minimapPos;	
 	DirectX::SimpleMath::Vector2 m_minimapScale;
 	float m_resultPanelAlpha;
 	float m_minimapEaseTime;
 
+	float m_eventTriggerTime;
+
 	Easing<DirectX::SimpleMath::Vector2> m_easeMinimapPos;
 	Easing<DirectX::SimpleMath::Vector2> m_easeMinimapScale;
 	Easing<float>						 m_easePanelAlpha;
+
+	// イベントタイマー
+	EventTimer m_resultEvent;
 
 	// プロパティの設定
 	BeginProperty()
@@ -43,6 +49,7 @@ class  ResultController : public Component {
 		AddProperty(m_pResultPanelRenderer, PropertyType::Component)
 		AddProperty(m_resultPanelAlpha,		PropertyType::Float)
 		AddProperty(m_minimapEaseTime,		PropertyType::Float)
+		AddProperty(m_eventTriggerTime,		PropertyType::Float)
 	EndProperty()
 
 		// コンポーネント名の設定

@@ -45,6 +45,7 @@ void ResultController::Awake()
  */
 void ResultController::Start(const GameContext& gameContext)
 {
+	m_resultEvent.Reset();
 }
 
 /**
@@ -64,6 +65,8 @@ void ResultController::Update(const GameContext& gameContext)
 		m_pMinimapTrans->SetLocalScale(m_easeMinimapScale.GetValue());
 		m_pResultPanelRenderer->SetAlpha(m_easePanelAlpha.GetValue());
 	}
+
+	m_resultEvent.Tick(Time::GetUnscaleElapsedTime());
 }
 
 /**
@@ -72,9 +75,16 @@ void ResultController::Update(const GameContext& gameContext)
  */
 void ResultController::ActiveResult()
 {
-	m_isResult = true;
+	// イベントの設定
+	m_resultEvent.SetEvent([&]()
+		{
+			m_isResult = true;
 
-	m_easeMinimapPos.Set(Ease::OutCubic, m_pMinimapTrans->GetLocalPosition(), m_minimapPos, m_minimapEaseTime);
-	m_easeMinimapScale.Set(Ease::OutCubic, m_pMinimapTrans->GetLocalScale(), m_minimapScale, m_minimapEaseTime);
-	m_easePanelAlpha.Set(Ease::OutCubic, m_pResultPanelRenderer->GetColor().w, m_resultPanelAlpha, m_minimapEaseTime);
+			m_easeMinimapPos.Set(Ease::OutCubic, m_pMinimapTrans->GetLocalPosition(), m_minimapPos, m_minimapEaseTime);
+			m_easeMinimapScale.Set(Ease::OutCubic, m_pMinimapTrans->GetLocalScale(), m_minimapScale, m_minimapEaseTime);
+			m_easePanelAlpha.Set(Ease::OutCubic, m_pResultPanelRenderer->GetColor().w, m_resultPanelAlpha, m_minimapEaseTime);
+		}, m_eventTriggerTime);
+
+	// イベント発火
+	m_resultEvent.TriggerEvent();
 }
