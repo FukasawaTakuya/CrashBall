@@ -26,38 +26,40 @@ InputSystem::InputSystem()
 	using Keys = DirectX::Keyboard::Keys;
 
 	// 移動
-	m_bindings.emplace_back(InputAction::MoveX, PadButton::LeftStickX);
-	m_bindings.emplace_back(InputAction::MoveX, KeyboadAxis(Keys::D, Keys::A));
-	m_bindings.emplace_back(InputAction::MoveY, PadButton::LeftStickY);
-	m_bindings.emplace_back(InputAction::MoveY, KeyboadAxis(Keys::W, Keys::S));
+	m_gameBindings.emplace_back(InputAction::MoveX, PadButton::LeftStickX);
+	m_gameBindings.emplace_back(InputAction::MoveX, KeyboadAxis(Keys::D, Keys::A));
+	m_gameBindings.emplace_back(InputAction::MoveY, PadButton::LeftStickY);
+	m_gameBindings.emplace_back(InputAction::MoveY, KeyboadAxis(Keys::W, Keys::S));
 
 	// カメラ回転
-	m_bindings.emplace_back(InputAction::CameraRotateX, PadButton::RightStickX);
-	m_bindings.emplace_back(InputAction::CameraRotateX, KeyboadAxis(Keys::Right, Keys::Left));
-	m_bindings.emplace_back(InputAction::CameraRotateY, PadButton::RightStickY);
-	m_bindings.emplace_back(InputAction::CameraRotateY, KeyboadAxis(Keys::Up, Keys::Down));
+	m_gameBindings.emplace_back(InputAction::CameraRotateX, PadButton::RightStickX);
+	m_gameBindings.emplace_back(InputAction::CameraRotateX, KeyboadAxis(Keys::Right, Keys::Left));
+	m_gameBindings.emplace_back(InputAction::CameraRotateY, PadButton::RightStickY);
+	m_gameBindings.emplace_back(InputAction::CameraRotateY, KeyboadAxis(Keys::Up, Keys::Down));
 
 	// 攻撃
-	m_bindings.emplace_back(InputAction::Attack, PadButton::A);
-	m_bindings.emplace_back(InputAction::Attack, Keys::Space);
+	m_gameBindings.emplace_back(InputAction::Attack, PadButton::A);
+	m_gameBindings.emplace_back(InputAction::Attack, Keys::Space);
 
 	// 終了
-	m_bindings.emplace_back(InputAction::Exit, PadButton::Start);
-	m_bindings.emplace_back(InputAction::Exit, Keys::Escape);
+	m_gameBindings.emplace_back(InputAction::Exit, PadButton::Start);
+	m_gameBindings.emplace_back(InputAction::Exit, Keys::Escape);
 
 	// 戻る
-	m_bindings.emplace_back(InputAction::Back, PadButton::B);
-	m_bindings.emplace_back(InputAction::Back, Keys::Escape);
+	m_uiBindings.emplace_back(InputAction::Back, PadButton::B);
+	m_uiBindings.emplace_back(InputAction::Back, Keys::Escape);
 
 	// UI移動
-	m_bindings.emplace_back(InputAction::UIMoveX, PadButton::LeftStickX);
-	m_bindings.emplace_back(InputAction::UIMoveX, KeyboadAxis(Keys::A, Keys::D));
-	m_bindings.emplace_back(InputAction::UIMoveY, PadButton::LeftStickY);
-	m_bindings.emplace_back(InputAction::UIMoveY, KeyboadAxis(Keys::W, Keys::S));
+	m_uiBindings.emplace_back(InputAction::UIMoveX, PadButton::LeftStickX);
+	m_uiBindings.emplace_back(InputAction::UIMoveX, KeyboadAxis(Keys::D, Keys::A));
+	m_uiBindings.emplace_back(InputAction::UIMoveX, KeyboadAxis(Keys::Right, Keys::Left));
+	m_uiBindings.emplace_back(InputAction::UIMoveY, PadButton::LeftStickY);
+	m_uiBindings.emplace_back(InputAction::UIMoveY, KeyboadAxis(Keys::W, Keys::S));
+	m_uiBindings.emplace_back(InputAction::UIMoveY, KeyboadAxis(Keys::Up, Keys::Down));
 
 	// 決定
-	m_bindings.emplace_back(InputAction::Deside, PadButton::A);
-	m_bindings.emplace_back(InputAction::Deside, Keys::Space);
+	m_uiBindings.emplace_back(InputAction::Deside, PadButton::A);
+	m_uiBindings.emplace_back(InputAction::Deside, Keys::Space);
 }
 
 
@@ -84,7 +86,7 @@ void InputSystem::Update()
 	}
 
 	// 入力評価
-	for (auto& binding : m_bindings)
+	for (auto& binding : *m_actuveBinding)
 	{
 		int index = static_cast<int>(binding.action);
 		InputActionState& state = m_inputStates[index];
@@ -130,6 +132,30 @@ bool InputSystem::CheckHoverScreen() const
 	else
 	{
 		return false;
+	}
+}
+
+/**
+ * \brief 入力評価の有効化
+ * 
+ * \param activeInput
+ */
+void InputSystem::EnableInputBind(AcviveInput activeInput)
+{
+	switch (activeInput)
+	{
+	case None:
+		m_actuveBinding = nullptr;
+		break;
+	case GamePlay:
+		m_actuveBinding = &m_gameBindings;
+		break;
+	case UI:
+		m_actuveBinding = &m_uiBindings;
+		break;
+	default:
+		m_actuveBinding = nullptr;
+		break;
 	}
 }
 

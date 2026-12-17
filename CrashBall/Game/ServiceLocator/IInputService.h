@@ -34,6 +34,9 @@ public:
 	// ‘€ì
 public:
 
+	// “ü—Í•]‰¿‚Ì—LŒø‰»
+	virtual void EnableInputBind(AcviveInput activeInput) = 0;
+
 	// æ“¾/İ’è
 public:
 

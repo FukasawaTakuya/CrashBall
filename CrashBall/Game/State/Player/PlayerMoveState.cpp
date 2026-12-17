@@ -12,6 +12,7 @@
 
 #include "Game/Framework/Input.h"
 #include "Game/Framework/Time.h"
+#include "Game/Component/Enemy/EnemyController.h"
 
 using namespace DirectX;
 
@@ -182,6 +183,8 @@ void PlayerMoveState::FindTargetEnemy()
     for (auto enemy : playerController->GetEnemies())
     {
         if (enemy == nullptr) continue;
+        // 睡眠状態ならcontinue
+        if (enemy->GetComponent<EnemyController>()->GetIsSleep()) continue;
 
         BoundingFrustum frustum;
         BoundingSphere sphere;

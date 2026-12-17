@@ -28,9 +28,12 @@ private:
 	DirectX::SimpleMath::Vector2 m_mousePos;		// マウス座標
 	DirectX::SimpleMath::Vector2 m_prevMousePos;	// 前フレームのマウス座標
 
-
 	std::array<InputActionState, static_cast<int>(InputAction::ActionConut)> m_inputStates;	// 入力状態
-	std::vector<InputBinding> m_bindings;	// 入力評価用
+
+	std::vector<InputBinding> m_gameBindings;	// ゲーム入力評価用
+	std::vector<InputBinding> m_uiBindings;		// UI入力評価用
+
+	std::vector<InputBinding>* m_actuveBinding = nullptr;	// 有効入力評価
 
 		// メンバ関数の宣言 -------------------------------------------------
 	// コンストラクタ/デストラクタ
@@ -53,10 +56,14 @@ public:
 	// スクリーン上にマウスが存在するかチェック
 	bool CheckHoverScreen() const;
 
+	// ホイール値をリセット
 	void ResetWheelValue()
 	{
 		DirectX::Mouse::Get().ResetScrollWheelValue();
 	}
+
+	// 入力評価の有効化
+	void EnableInputBind(AcviveInput activeInput) override;
 
 public:
 

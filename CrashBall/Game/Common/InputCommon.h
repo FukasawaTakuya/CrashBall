@@ -101,3 +101,10 @@ struct InputActionState
 		value = 0.0f;
 	}
 };
+
+enum AcviveInput
+{
+	None,
+	GamePlay,
+	UI,
+};

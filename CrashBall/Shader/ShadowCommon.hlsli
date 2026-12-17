@@ -8,7 +8,7 @@ float CalcShadow(float4 lightPosition, SamplerState Sampler)
     
     // シャドウマップのuv
     float2 shadowUV;
-    shadowUV.x = lightcoord.x * 0.5f + 0.5f;
+    shadowUV.x =  lightcoord.x * 0.5f + 0.5f;
     shadowUV.y = -lightcoord.y * 0.5f + 0.5f;
     
     // シャドウマップの深度

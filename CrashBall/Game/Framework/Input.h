@@ -16,6 +16,19 @@
 
 namespace Input
 {
+	// 入力評価の有効化
+	inline void EnableInputBind(AcviveInput activeInput)
+	{
+		// 入力システム
+		static IInputService* input = ServiceLocator::Get<IInputService>();
+		// 入力システムが存在すれば有効化
+		if (input != nullptr)
+		{
+			input->EnableInputBind(activeInput);
+		}
+
+	}
+
 	// キーの状態を取得
 	inline bool GetKeyDown(DirectX::Keyboard::Keys key)
 	{

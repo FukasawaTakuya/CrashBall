@@ -40,8 +40,10 @@ void GameManager::Start(const GameContext& gameContext)
 	m_changeSceneScreen->SceneIn();
 	// イージングの初期化
 	m_easeTimeScale.Initialize([](float s, float e, float t) {return std::lerp(s, e, t); });
-	m_easeTimeScale.Set(Ease::Linear, 1.0f, 0.0f, 1.0f);
+	m_easeTimeScale.Set(Ease::Linear, 1.0f, 0.0f, 1.5f);
 
+	// 入力の有効化
+	Input::EnableInputBind(AcviveInput::GamePlay);
 }
 
 /**
