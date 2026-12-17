@@ -44,6 +44,8 @@ void GameManager::Start(const GameContext& gameContext)
 
 	// 入力の有効化
 	Input::EnableInputBind(AcviveInput::GamePlay);
+
+	m_resultPanel = GetGameObject()->GetComponent<ResultController>();
 }
 
 /**
@@ -56,6 +58,9 @@ void GameManager::Update(const GameContext& gameContext)
 	if (Input::GetInputState(InputAction::Exit).isTrigger)
 	{
 		m_changeSceneScreen->SceneOut("TitleScene");
+
+		// TODO:ポーズメニュー
+		//Input::EnableInputBind(AcviveInput::UI); ポーズメニュー側で行うかこっちで行うか　どっちかに入力を寄せる
 	}
 
 	//// 敵の体力がなくなった時
@@ -75,12 +80,16 @@ void GameManager::Update(const GameContext& gameContext)
 	{
 		//m_changeSceneScreen->SceneOut("TitleScene");
 
+		// 入力切替
+		Input::EnableInputBind(AcviveInput::UI);
+
 		m_easeTimeScale.DoEase(Time::GetElapsedTime());
 		Time::GenaratoTimeScale(-Time::GetUnscaleElapsedTime());
 
 		if (Time::GetTimeScale() == 0.0f)
 		{
 			//m_changeSceneScreen->SceneOut("TitleScene");
+			m_resultPanel->ActiveResult();
 		}
 	}
 }

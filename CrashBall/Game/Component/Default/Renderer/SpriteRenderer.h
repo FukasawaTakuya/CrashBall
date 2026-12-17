@@ -162,6 +162,12 @@ public:
 		}
 	}
 
+	// 
+	DirectX::SimpleMath::Color GetColor() const
+	{
+		return m_color;
+	}
+
 	// 切り取り量を取得
 	float GetFillAmount() const
 	{
@@ -245,7 +251,7 @@ public:
 	// 透明度の設定
 	void SetAlpha(float alpha)
 	{
-		m_color.w = std::clamp(alpha, 0.0f, 1.0f);;
+		m_color.w = std::clamp(alpha, 0.0f, 1.0f);
 	}
 
 	// キーの設定

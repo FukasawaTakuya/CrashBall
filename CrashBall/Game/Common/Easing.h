@@ -37,6 +37,8 @@ public:
     void Initialize(std::function<T(const T&, const T&, float)> lerp)
     {
         m_lerp = lerp;
+
+        m_current = 0.0f;
     }
 
     // 設定

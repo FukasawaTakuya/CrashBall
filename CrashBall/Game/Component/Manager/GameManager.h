@@ -11,8 +11,8 @@
 #include "Game/Component/Default/Component.h"
 #include "Game/Component/Enemy/EnemyController.h"
 #include "Game/Component/GameTimer.h"
-#include "Game/Component/ResultPanel.h"
 #include "Game/Component/ChangeSceneScreen/ChangeSceneScreen.h"
+#include "Game/Component/ResultController.h"
 
 /**
  * @brief ゲームマネージャー
@@ -29,6 +29,8 @@ private:
 	GameObject* m_pMiniMap = nullptr;
 
 	Easing<float> m_easeTimeScale;
+
+	ResultController* m_resultPanel = nullptr;
 
 	// プロパティの設定
 	BeginProperty()

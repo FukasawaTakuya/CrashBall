@@ -1,0 +1,85 @@
+{
+    "name": "ResultPanel",
+    "tag": "Default",
+    "id": 43,
+    "isActive": true,
+    "components": [
+        {
+            "compName": "RectTransform",
+            "id": 117,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "localPosition",
+                    "data": {
+                        "x": 0.0,
+                        "y": 0.0
+                    }
+                },
+                {
+                    "name": "localRotate",
+                    "data": 0.0
+                },
+                {
+                    "name": "localScale",
+                    "data": {
+                        "x": 1.5,
+                        "y": 1.5
+                    }
+                },
+                {
+                    "name": "origin",
+                    "data": 3
+                }
+            ]
+        },
+        {
+            "compName": "SpriteRenderer",
+            "id": 118,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "spriteKey",
+                    "data": "Screen"
+                },
+                {
+                    "name": "pixelShaderKey",
+                    "data": "Sprite_PS"
+                },
+                {
+                    "name": "color",
+                    "data": {
+                        "a": 0.0,
+                        "b": 1.0,
+                        "g": 1.0,
+                        "r": 1.0
+                    }
+                },
+                {
+                    "name": "spriteScale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "name": "layerDepth",
+                    "data": 0.800000011920929
+                },
+                {
+                    "name": "fillOrigin",
+                    "data": 3
+                },
+                {
+                    "name": "fillAmount",
+                    "data": 1.0
+                },
+                {
+                    "name": "spriteEffects",
+                    "data": 0
+                }
+            ]
+        }
+    ],
+    "children": null
+}

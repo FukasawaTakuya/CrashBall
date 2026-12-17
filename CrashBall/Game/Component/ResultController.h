@@ -1,5 +1,5 @@
 ﻿/*****************************************************************//**
- * \file   ResultPanel.h
+ * \file   ResultController.h
  * \brief  リザルトパネル
  * 
  * \author 深沢拓矢
@@ -9,41 +9,54 @@
 #pragma once
 
 #include "Game/Component/Default/Component.h"
-#include "Default/Renderer/TextRenderer.h"
-#include "Default/Renderer/SpriteRenderer.h"
+#include "Game/Component/Default/Renderer/TextRenderer.h"
+#include "Game/Component/Default/Renderer/SpriteRenderer.h"
+
+#include "Game/Common/Easing.h"
 
 /**
  * @brief リザルトパネル
  */
-class  ResultPanel : public Component {
+class  ResultController : public Component {
 
 	// メンバ変数の宣言 -------------------------------------------------
 
-	float m_alpha = 0.0f;
-	bool m_startResult = false;
+	bool m_isResult = false;
 
-	TextRenderer* m_resultText = nullptr;
-	TextRenderer* m_buttonText = nullptr;
-	SpriteRenderer* m_backGround = nullptr;
+	RectTransform* m_pMinimapTrans = nullptr;
+	SpriteRenderer* m_pResultPanelRenderer = nullptr;
+
+	DirectX::SimpleMath::Vector2 m_minimapPos;
+	DirectX::SimpleMath::Vector2 m_minimapScale;
+	float m_resultPanelAlpha;
+	float m_minimapEaseTime;
+
+	Easing<DirectX::SimpleMath::Vector2> m_easeMinimapPos;
+	Easing<DirectX::SimpleMath::Vector2> m_easeMinimapScale;
+	Easing<float>						 m_easePanelAlpha;
 
 	// プロパティの設定
 	BeginProperty()
-		AddProperty(m_resultText, PropertyType::Component)
-		AddProperty(m_buttonText, PropertyType::Component)
+		AddProperty(m_pMinimapTrans,		PropertyType::Component)
+		AddProperty(m_minimapPos,			PropertyType::Vector2)
+		AddProperty(m_minimapScale,			PropertyType::Vector2)
+		AddProperty(m_pResultPanelRenderer, PropertyType::Component)
+		AddProperty(m_resultPanelAlpha,		PropertyType::Float)
+		AddProperty(m_minimapEaseTime,		PropertyType::Float)
 	EndProperty()
 
 		// コンポーネント名の設定
-	SetCompName("ResltPanel")
+	SetCompName("ResultController")
 
 		// メンバ関数の宣言 -------------------------------------------------
 		// コンストラクタ/デストラクタ
 public:
 
 	// コンストラクタ
-	ResultPanel(IGameObject* gameObject);
+	ResultController(IGameObject* gameObject);
 
 	// デストラクタ
-	~ResultPanel() = default;
+	~ResultController() = default;
 
 	// 操作
 public:
@@ -56,6 +69,9 @@ public:
 
 	// 更新
 	void Update(const GameContext& gameContext) override;
+
+	// リザルトの有効化
+	void ActiveResult();
 
 	// 内部実装
 private:
