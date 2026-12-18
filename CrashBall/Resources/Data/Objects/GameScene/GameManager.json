@@ -61,6 +61,26 @@
                 {
                     "name": "eventTriggerTime",
                     "data": 0.75
+                },
+                {
+                    "name": "pStageController",
+                    "data": 68
+                },
+                {
+                    "name": "pPlayerGauge",
+                    "data": 120
+                },
+                {
+                    "name": "pEnemyGauge1",
+                    "data": null
+                },
+                {
+                    "name": "pEnemyGauge2",
+                    "data": null
+                },
+                {
+                    "name": "pEnemyGauge3",
+                    "data": null
                 }
             ]
         }

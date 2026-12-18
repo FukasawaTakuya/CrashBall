@@ -1,12 +1,41 @@
 {
-    "name": "MeshGaugeTrack",
+    "name": "PlayerGauge",
     "tag": "Default",
-    "id": 17,
+    "id": 44,
     "isActive": true,
     "components": [
         {
+            "compName": "RectTransform",
+            "id": 119,
+            "isActive": true,
+            "properties": [
+                {
+                    "name": "localPosition",
+                    "data": {
+                        "x": -15.0,
+                        "y": 170.0
+                    }
+                },
+                {
+                    "name": "localRotate",
+                    "data": 0.0
+                },
+                {
+                    "name": "localScale",
+                    "data": {
+                        "x": 2.0,
+                        "y": 1.5
+                    }
+                },
+                {
+                    "name": "origin",
+                    "data": 4
+                }
+            ]
+        },
+        {
             "compName": "SpriteRenderer",
-            "id": 52,
+            "id": 120,
             "isActive": true,
             "properties": [
                 {
@@ -22,8 +51,8 @@
                     "data": {
                         "a": 1.0,
                         "b": 1.0,
-                        "g": 1.0,
-                        "r": 1.0
+                        "g": 0.6509804129600525,
+                        "r": 0.08627451211214066
                     }
                 },
                 {
@@ -35,7 +64,7 @@
                 },
                 {
                     "name": "layerDepth",
-                    "data": 0.10000000149011612
+                    "data": 0.8999999761581421
                 },
                 {
                     "name": "fillOrigin",
@@ -43,40 +72,11 @@
                 },
                 {
                     "name": "fillAmount",
-                    "data": 1.0
+                    "data": 0.0
                 },
                 {
                     "name": "spriteEffects",
                     "data": 0
-                }
-            ]
-        },
-        {
-            "compName": "RectTransform",
-            "id": 53,
-            "isActive": true,
-            "properties": [
-                {
-                    "name": "localPosition",
-                    "data": {
-                        "x": 0.0,
-                        "y": 29.0
-                    }
-                },
-                {
-                    "name": "localRotate",
-                    "data": 0.0
-                },
-                {
-                    "name": "localScale",
-                    "data": {
-                        "x": 0.9375,
-                        "y": 0.30000001192092896
-                    }
-                },
-                {
-                    "name": "origin",
-                    "data": 1
                 }
             ]
         }

@@ -232,7 +232,7 @@ void StageController::Paint(const DirectX::SimpleMath::Color& color, float scale
  * \param a 三角形の頂点
  * \param b 三角形の頂点
  * \param c 三角形の頂点
- * \return 
+ * \return UV座標
  */
 DirectX::SimpleMath::Vector2 StageController::CalcUV(
 	const DirectX::SimpleMath::Vector3& p, 

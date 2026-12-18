@@ -54,7 +54,7 @@ void AttackGaugeController::Start(const GameContext& gameContext)
  */
 void AttackGaugeController::Update(const GameContext& gameContext)
 {
-	int playerMeshCount = m_pStageController->GetPlayerMeshCount();			// プレイヤーの面の数
+	int playerMeshCount = m_pStageController->GetPlayerPixelCount();			// プレイヤーの面の数
 	int playerAttackCost = m_pPlayerStatusController->GetAttacckCost();		// プレイヤーの攻撃コスト
 	int playerAttackPower = m_pPlayerStatusController->GetAttackPower();	// プレイヤーの攻撃力
 

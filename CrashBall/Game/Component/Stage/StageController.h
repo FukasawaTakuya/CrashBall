@@ -57,7 +57,6 @@ private:
 
 	int m_playerMeshCount = 0;	// プレイヤーが塗った面の数
 	int m_enemyMeshCount = 0;	// 敵が塗ったの面の数
-	int m_normalMeshCount = 0;	// 何も塗られていない面の数
 
 	int m_prevFps;	// 前フレームのFPS
 
@@ -106,27 +105,15 @@ public:
 	}
 
 	// プレイヤーが塗った面の数の取得
-	int GetPlayerMeshCount() const
+	int GetPlayerPixelCount() const
 	{
 		return m_pixelCount[0];
 	}
 
-	// 敵が塗ったの面の数の取得
-	int GetEnemyMeshCount() const
-	{
-		return m_pixelCount[1];
-	}
-
-	// 何も塗られていない面の数の取得
-	int GetNormalMeshCount() const
-	{
-		return m_normalMeshCount;
-	}
-
 	// 面の合計の取得
-	int GetTotalMeshCount() const
+	int GetTotalPixelCount() const
 	{
-		return 2048 * 2048;
+		return std::accumulate(m_pixelCountArray.begin(), m_pixelCountArray.end(), 0);
 	}
 
 	// 内部実装
@@ -154,6 +141,7 @@ private:
 		const Vertex& b,
 		const Vertex& c);
 
+	// 2D座標に直す
 	DirectX::SimpleMath::Vector2 To2DPosition(
 		const DirectX::SimpleMath::Vector3& axisX,
 		const DirectX::SimpleMath::Vector3& axisY,
